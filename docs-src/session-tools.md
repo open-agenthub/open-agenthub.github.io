@@ -32,29 +32,31 @@ with the chart value `spawnMcpEnabled: false`, which also removes the helper con
 
 ## What agents know about AgentHub
 
-A new session's agent is told about these tools without you having to mention them. That is
-why it opens the [browser](/browser) for a web page or a sign-in, asks for a credential with
-`secret_request` instead of asking you to paste it into the conversation, shows its results
-with `present_file` in [Files](/files), and asks for a [network port](/network-ports) when a
-connection is blocked.
+A new session's agent is told about these tools without you having to mention them. The note
+tells it when to use the [browser](/browser) for a web page or a sign-in, to ask for a credential
+with `secret_request` instead of asking you to paste it into the conversation, to show its
+results with `present_file` in [Files](/files), and to ask for a [network port](/network-ports)
+when a connection is blocked. Whether a model then uses the tools on its own was not measured.
 
 It learns this in two ways:
 
 - **A short note in its system prompt.** A few lines, headed "AgentHub session", list the
   built-in servers this session actually has and when to use each. A server that is switched
   off, blocked by the [MCP sharing policy](/mcp-servers) or not shipped in the runtime image is
-  left out, so the agent is never pointed at a tool it cannot call.
+  left out, so servers omitted by these configuration checks are not listed. The runtime or a policy can
+  still refuse a call later.
 - **Instructions from each server.** `agenthub_browser`, `agenthub_sessions`, `agenthub_files`
   and `agenthub_network` describe when to use them, in the way MCP lets a server describe
   itself. Agents that support this show it to the model once the server is connected.
 
-Your own **System prompt** comes after the note, unchanged. Where the two disagree, your
-instructions win: "do not use the browser" in your system prompt is followed.
+Your own **System prompt** follows the note, unchanged. This does not guarantee that the model
+follows either instruction; use the supported [MCP restrictions](/mcp-servers) when you need to
+block a tool.
 
 Limits:
 
-- **OpenClaw** does not pass the note, your own system prompt or the servers' instructions to
-  its model yet. Mention the tools in your message to an OpenClaw agent.
+- **OpenClaw** includes the note and your own system prompt in its model request (from 1.29.0),
+  but does not pass the servers' instructions to its model.
 - **Cursor** receives the note as an always-applied rule; whether Cursor shows server
   instructions to its model has not been verified.
 - The note is added when the session starts or resumes. A session that is already running
