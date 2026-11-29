@@ -8,10 +8,13 @@ and in your messenger if you set one up. **Auto approve** answers those prompts 
 
 **For a new session** — tick *Auto approve* in the new-session dialog.
 
+**From the composer** — click **Auto-approve** next to the model in the Workspace composer.
+It asks first, with the warning below (including the root warning for a *Run as root* session);
+**Turn on** confirms, **Cancel** or Esc leaves it off.
+
 **Straight from a prompt** — when the agent asks for permission, the prompt offers
-**Allow everything** next to *Allow* and *Allow (don't ask again)*. This is the quickest
-path: you are already looking at the prompt, and it answers this one along with every
-prompt after it.
+**Allow everything** next to *Allow* and *Always allow*. It asks the same question first; once
+confirmed, it answers this request along with every request after it.
 
 **For a session that is already running** — the *Auto approve* toggle in *Edit session*.
 
@@ -22,8 +25,13 @@ Switching it on also clears the prompts that are already waiting. Without that t
 keep the agent blocked for the rest of its poll window, because auto approve only
 short-circuits *new* requests.
 
-While it is on, a banner sits above the terminal with a **Turn off** button. The next
-request after that prompts as usual.
+While it is on, the composer shows **⚠ Auto-approve on** in the warning colour; its tooltip
+repeats the warning. In the Terminal and Shell tabs the same badge sits in the session bar. Click
+it to turn auto approve off; that takes effect at once, without a question, and the next request
+prompts as usual.
+
+Only the session owner can switch it. A Collaborator on a [shared session](/sharing) sees the badge
+while it is on, without the switch; a share link shows neither.
 
 ## When to use it
 
