@@ -117,7 +117,7 @@ but cannot be resumed and have no history.
 | `s3.publicUrl` | empty | Leave empty to stream browser uploads and downloads through the API. |
 | `agent.storageEgress.cidrs` | `[]` | Destination networks for external storage reached **by DNS name on a port other than 80 or 443**. |
 | `agent.extraEgressPorts` | `[]` | Extra TCP ports session pods may reach, to **any** destination. Ports 53, 80, 443 and 22 are always open. |
-| `agent.trustedCaConfigMap` | empty | ConfigMap in the sessions namespace with a PEM bundle under `ca.crt`, for storage or other endpoints behind a private CA. Applies when a session pod starts; pause and resume running sessions to pick it up. |
+| `agent.trustedCaConfigMap` | empty | ConfigMap in the sessions namespace with your organisation's PEM CA bundle under `ca.crt`. Trust is configured for the agent container, the repository clone, helper containers and the integrated browser, in addition to the public roots of `agent.gitCloneImage`; images or tools that ignore these settings are not covered. See [Your organisation's CA](/trusted-ca). Applies when a session pod, browser or helper starts. |
 
 Session pods talk to object storage directly. The chart opens the bundled store and an external
 store at a literal IP address automatically. A Kubernetes network policy cannot match a DNS name,
@@ -180,7 +180,7 @@ existing ConfigMap in the release namespace with a PEM bundle at `ca.crt` to tru
 private issuer or another outbound TLS service. The chart mounts the bundle read-only
 and sets `SSL_CERT_FILE` for the backend process. Restart the backend after replacing
 the bundle. This cluster-operator setting is available in both editions; it does not
-configure browser or session-pod trust. See [team login](/getting-started#move-the-quickstart-to-team-login).
+configure browser or session-pod trust; that is [`agent.trustedCaConfigMap`](/trusted-ca). See [team login](/getting-started#move-the-quickstart-to-team-login).
 
 ## Telemetry collectors
 

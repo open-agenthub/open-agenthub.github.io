@@ -83,6 +83,7 @@ export default defineConfig({
         text: 'Operators',
         items: [
           { text: 'Chart values', link: '/chart-values' },
+          { text: "Your organisation's CA", link: '/trusted-ca' },
           { text: 'Upgrading', link: '/upgrading' },
           { text: 'Support bundle', link: '/support-bundle' }
         ]
