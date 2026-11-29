@@ -62,4 +62,4 @@ agent CLIs as well), Go and other OpenSSL-based tools.
 - `backend.trustedCaConfigMap` makes the **backend** trust a private CA, for example for your
   identity provider. It is a separate ConfigMap in the release namespace; see
   [Chart values](/chart-values#backend-private-ca-trust).
-- Up to release 1.28.1, `agent.trustedCaConfigMap` was used by Node.js only.
+- Up to release 1.29.0, `agent.trustedCaConfigMap` was used by Node.js only.
