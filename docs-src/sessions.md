@@ -50,7 +50,7 @@ repositories and prompts you trust while credentials are present.
 | **Title**, **Description** | The description tells the other agents of the project what this one is for. |
 | **Interface** | **Workspace** (conversation view) or **Terminal** (the agent's own console). The default comes from **Settings → Interface**. |
 | **Task** | Required for Autonomous and Scheduled; an optional first message for an Interactive Workspace session. |
-| **System prompt** | Standing rules appended to the agent's own instructions. |
+| **System prompt** | Standing rules appended to the agent's own instructions, after a short note on the [built-in tools](/session-tools#what-agents-know-about-agenthub) this session has. |
 | **Project** | Puts the session in a [project](/projects); **New project…** creates one on the spot. |
 | **Secrets** | Which stored [secrets](/secrets) this session receives. |
 | **Repositories** | One or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
