@@ -21,11 +21,11 @@ bar, without restarting the agent.
 
 ## The session bar
 
-The bar above the conversation stays on one line on desktop and tablet widths; on a phone it
-uses two (title and **⋯** first, the controls below). It always shows:
+The bar above the conversation is a single slim row on desktop and tablet widths, with the title
+and the session's details on one line; on a phone it uses two rows (title and **⋯** first, the
+controls below). It always shows:
 
 - the session's title and status,
-- the **Model** chip (see [Models](/models)),
 - a small dot for the connection to the agent; hover it, or read it with a screen reader, for
   the words (*connected*, *connecting…*, *disconnected*),
 - the **Workspace / Terminal / Shell** switch,
@@ -50,9 +50,12 @@ menu with Enter, move with Tab or the arrow keys, and close it with Esc.
 A Viewer, and anyone opening a share link, sees the view switch, a **Read-only** mark and a menu
 with **Files** (and **Browser**) only.
 
-In the Workspace, **⌘ Agent terminal** opens the agent's console in a drawer below the
-conversation, and **›_ Shell** opens a separate shell in the session's container. The shell is
-only offered to the session owner.
+In the Workspace, **⌘ Terminal** in the conversation's toolbar (next to **Find in conversation…**)
+opens the agent's console in a drawer below the conversation, and **›_ Shell** opens a separate
+shell in the session's container. The shell is only offered to the session owner.
+
+The model and auto approve are not in the session bar: they sit at the bottom, in the composer
+(see below).
 
 ## The conversation
 
@@ -95,8 +98,18 @@ Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter
   files are uploaded to the session's [files](/files) and the agent receives them with your
   message; images show as thumbnails in the conversation.
 - **◼ Stop** interrupts the agent's current turn.
+- **Model**: the model the session runs on. Click it (or Tab to it and press Enter) to switch;
+  the picker opens upwards. See [Models](/models#switching-the-model-of-a-running-session).
+- **Auto-approve**: whether tools run without asking. Off, it is a quiet toggle; on, it reads
+  **⚠ Auto-approve on** in the warning colour. See [Auto approve](/auto-approve).
 
-Your draft is kept per session while you look at another one.
+The input starts two lines high and grows with what you type. Your draft is kept per session
+while you look at another one.
+
+Where there is no composer, the model and the auto-approve state move to the conversation's
+toolbar: a Viewer sees the model there, read-only; a stopped or autonomous session shows both
+there. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
+it stays in sight on every tab; the model is switched there with the CLI's own command.
 
 ## Messages that wait
 
@@ -145,8 +158,8 @@ conversation.
 - If a CLI needs a sign-in, a sign-in card appears in the conversation; see
   [Provider login](/provider-login).
 
-Questions and permission requests from the agent appear in the Workspace as well; see
-[Questions and approvals](/questions-approvals).
+Questions and permission requests from the agent appear in the Workspace as well, right above the
+composer; see [Questions and approvals](/questions-approvals).
 
 ## A turn that makes no progress
 

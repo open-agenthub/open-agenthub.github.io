@@ -21,9 +21,11 @@ the middle of a conversation, use the **Model** button of the running session (b
 
 ## Switching the model of a running session
 
-The session bar in the Workspace shows the model the session runs on (**CLI default** until one was
-chosen). Click it to pick another model from the account's list, or type an id, then press
-**Switch** or **Save for restart**. The picker says which of the two happens before you press it.
+The Workspace composer shows the model the session runs on (**CLI default** until one was chosen),
+next to **Stop** and **Send**. Click it to pick another model from the account's list, or type an
+id, then press **Switch** or **Save for restart**. The picker opens upwards and says which of the
+two happens before you press it; Esc closes it. Where there is no composer (a stopped session, a
+Viewer) the model is in the conversation's toolbar instead.
 
 **Edition:** Community · **Who:** the session owner and, in a [shared](/sharing) session
 (Enterprise), collaborators. Viewers see the current model but cannot change it.

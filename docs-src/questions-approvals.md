@@ -36,15 +36,22 @@ The marker was checked with Claude Code and Codex; OpenCode uses the same questi
 
 ## Permission requests
 
-In an Interactive session, a tool the agent wants to run raises a permission request, shown above
-the conversation with what the agent wants to do:
+In an Interactive session, a tool the agent wants to run raises a permission request. In the
+Workspace it is one row right above the composer, in the warning colour: the tool and what the
+agent wants to run, cut to one line. Click that text to read all of it before you decide.
 
 | Button | Effect |
 | --- | --- |
 | **Allow** | Runs the tool this once |
-| **Allow (don't ask again)** | Runs it and allows that tool for the rest of the session |
-| **Allow everything** | Turns on [auto approve](/auto-approve) for the session and answers this request |
+| **Always allow** | Runs it and allows that tool for the rest of the session |
+| **Allow everything** | Asks for confirmation, then turns on [auto approve](/auto-approve) for the session and answers this request |
 | **Deny** | Refuses the tool; the agent is told and continues |
+
+Once you decide, the row leaves a single line in the conversation, such as *Allowed · The agent
+wants to use Bash. — npm test*. These lines exist only in the browser tab where you decided; after a
+reload they are gone.
+
+Only the session owner gets the buttons; a Viewer or Collaborator sees no approval rows.
 
 The same request is sent to your linked [Telegram, Signal](/chat) or [Slack](/slack) chat, where
 you can answer it as well. Whichever answer arrives first counts. A request nobody answers expires
