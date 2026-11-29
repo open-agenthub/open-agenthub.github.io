@@ -778,3 +778,9 @@ code {
 .workflow-link { margin: 8px 0 0; font-size: 13px; }
 .workflow-link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 .trust-strip p { text-align: center; }
+
+/* Black Week 2026 promotion (#586): remove after the campaign. */
+.promo-banner{border-bottom:1px solid var(--line);background:var(--surface);font-size:.92rem}
+.promo-banner p{margin:.5rem 0}
+.promo-banner a{color:var(--accent)}
+.promo-banner .promo-terms{color:var(--muted);font-size:.82rem}
