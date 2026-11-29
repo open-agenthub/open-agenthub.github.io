@@ -41,7 +41,7 @@ Updating the certificates later works the same way: replace the ConfigMap, then 
 | Integrated browser | Chromium's `CACertificates` policy, as a managed policy the page cannot change. |
 
 In the agent container this covers curl, git, Python (`urllib`, `requests`, `pip`), Node.js (the
-agent CLIs as well), Go and other OpenSSL-based tools.
+agent CLIs as well) and other tools that read these variables. Java and Go tools were not tested.
 
 ## Limits
 
