@@ -144,10 +144,24 @@ Not tested: group shares with a real OIDC provider. Group membership was simulat
 
 ## "Shared with me"
 
-Sessions shared with you, directly or through a project, appear in the sidebar and on the
-**Sessions** page in the group **Shared with me**. Child sessions are nested under their parent
-("child of …"). Each row shows your role, the owner ("by …") and, where it applies, "via project
-…". The list updates every five seconds.
+Sessions shared with you, directly or through a project, appear in the sidebar, on Home and on
+the **Sessions** page in the group **Shared with me**. Child sessions are nested under their
+parent ("child of …"). Each row shows your role, the owner ("by …"), the repository and, where it
+applies, "via project …". With **Group by → Repository** a shared session sits under its
+repository like your own.
+
+The list updates every five seconds without a reload: a new share appears, and a revoked one
+disappears, while the page is open.
+
+**Search (Ctrl+K / ⌘K)** finds shared sessions by title, repository, the person who shared them
+and the project they were shared through. A shared result says "shared by …".
+
+**Desktop notification:** if you turned on desktop notifications under **Settings →
+Notifications**, your browser tells you when someone shares a session with you ("alice shared
+session … with you") while the tab is in the background. A project share gives one notification
+for the project, not one per session, and a later session in an already shared project gives
+none. Clicking the notification opens the session. With the tab in the foreground there is no
+extra notice; the session appears in the list.
 
 Status filters such as **Question open** and **Waiting** find shared sessions for every role.
 **Needs you** on Home and the **SESSIONS** badge count a shared session only if you are
