@@ -54,8 +54,7 @@ In the Workspace, **⌘ Terminal** in the conversation's toolbar (next to **Find
 opens the agent's console in a drawer below the conversation, and **›_ Shell** opens a separate
 shell in the session's container. The shell is only offered to the session owner.
 
-The model and auto approve are not in the session bar: they sit at the bottom, in the composer
-(see below).
+The model, account and auto-approve controls sit together in the composer.
 
 ## The conversation
 
@@ -100,13 +99,19 @@ Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter
 - **◼ Stop** interrupts the agent's current turn.
 - **Model**: the model the session runs on. Click it (or Tab to it and press Enter) to switch;
   the picker opens upwards. See [Models](/models#switching-the-model-of-a-running-session).
+- **Account** appears beside the model in both editions. Owners see the short login name.
+  Hover over it for the full email when available. With multiple logins on a running
+  subscription session, select another login and confirm to restart the agent and resume
+  the conversation. With one login there is no switch. API keys and custom endpoints
+  show their type. On named shares, Collaborators and Viewers see only the account type
+  and cannot switch accounts. Share links show no account information.
 - **Auto-approve**: whether tools run without asking. Off, it is a quiet toggle; on, it reads
   **⚠ Auto-approve on** in the warning colour. See [Auto approve](/auto-approve).
 
 The input starts two lines high and grows with what you type. Your draft is kept per session
 while you look at another one.
 
-Where there is no composer, the model and the auto-approve state move to the conversation's
+Where there is no composer, the model, account and auto-approve state move to the conversation's
 toolbar: a Viewer sees the model there, read-only; a stopped or autonomous session shows both
 there. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
 it stays in sight on every tab; the model is switched there with the CLI's own command.

@@ -74,10 +74,10 @@ Limits:
 | `session_convert` | Turns a finished or paused autonomous descendant into an interactive session that a person can take over |
 
 `session_create` starts a **Claude**, **Codex** or **Cursor** child. The default mode is
-**Interactive**: a person can watch the child and answer its questions, and tool requests
-outside its allow list wait for approval. **Autonomous** is meant for unattended work, where
-such requests are approved automatically. `autoApprove: true` approves them in an
-interactive child without making it unattended. See [Auto approve](/auto-approve).
+**Interactive** so a person can watch and answer questions. New sessions run tools
+without asking unless auto-approve is turned off. Pass `autoApprove: false` to review
+tool requests. Make sure someone can respond if the child is **Autonomous**.
+See [Auto approve](/auto-approve).
 
 The child joins its parent's project and gets the same MCP servers, unless the call names
 others. It can also be given:
