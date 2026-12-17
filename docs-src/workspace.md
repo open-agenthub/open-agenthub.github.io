@@ -60,6 +60,12 @@ The model, account and auto-approve controls sit together in the composer.
 
 - New messages appear live while the agent works. Long conversations open with the most recent
   part; **Load earlier messages** goes further back.
+- A session's readable history is its newest 8 MiB of transcript by default, about 1,400 messages
+  (the administrator sets it, see [chart values](/chart-values#sessions)). Beyond that, the
+  conversation starts with "Earlier messages are not shown". The same limit applies to shared
+  links, the API and the MCP tools. The agent itself keeps its whole conversation: a resumed
+  session continues with everything, and so does one you [continue locally](/local-sessions).
+  The terminal history is limited separately, to its last 1 MB.
 - **Find in conversation…** searches the messages that are loaded.
 - Each message has **Copy** and **Quote** actions; **Quote** puts the text into your draft.
 - Hover a time stamp for the full date and time.
@@ -115,6 +121,67 @@ Where there is no composer, the model, account and auto-approve state move to th
 toolbar: a Viewer sees the model there, read-only; a stopped or autonomous session shows the
 model, the account and the auto-approve state there. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
 it stays in sight on every tab; the model is switched there with the CLI's own command.
+
+## Dictate a message
+
+In Workspace, select the microphone beside the message field. On a keyboard,
+Tab to **Dictate message** and press Space or Enter. On a phone, tap it. Read
+the processing notice before you agree, then allow microphone access. Speak
+in your browser’s language.
+
+Select the microphone again to finish. With browser recognition, pausing can
+also finish a phrase. **Discard** cancels a recording. Switching sessions or
+hiding the tab cancels unfinished input. Cancellation cannot recall audio a
+service has already received.
+
+The transcript appears at the end of your draft. **Review and edit it before
+choosing Send or Queue.** Dictation never sends or queues a message for you.
+
+### Where your audio goes
+
+Check **Settings → Interface → Workspace dictation** for your hub’s policy.
+The first use of each mode in a tab asks for your consent.
+
+- **Hub transcription** sends a recording through the hub to the service your
+  operator chose. It may be private or external. Ask your operator about
+  processing and retention. Record up to 45 seconds at a time, with a 1 MiB
+  upload limit. If transcription fails, try a shorter phrase or type instead.
+- **Browser speech recognition** sends speech directly to your browser’s
+  speech service, which may process it on the vendor’s servers outside your
+  hub. The hub receives no recording in this mode. Decline the notice and
+  type instead if you do not want that processing.
+
+Both editions support dictation for signed-in users who can write in the
+composer, including named Enterprise Collaborators. Viewers and share links
+have no microphone. Use HTTPS and a supported browser. If the microphone is
+disabled, check the explanation beside it and your site permissions. Browser
+recognition support varies by device and language.
+
+### Enable dictation as an operator
+
+Both options are off by default. To keep audio within your infrastructure,
+configure a private service reachable from the backend. Set these chart
+values and apply the upgrade.
+
+```yaml
+dictation:
+  endpoint: https://example.com/v1/audio/transcriptions
+  model: local
+  existingSecret: speech-credentials
+```
+
+Use the full endpoint URL and the model name your service accepts. For bearer
+authentication, put the token in the `apiKey` key of an existing Secret in the
+release namespace. Omit `existingSecret` for a service without authentication.
+The service must accept multipart `file`, `model` and `language` fields and
+return JSON with a `text` string. Allow the audio format your browsers record
+(WebM, MP4 or Ogg). Use TLS for traffic across networks.
+
+To allow browser speech recognition without operating a service, leave
+`dictation.endpoint` empty and set `dictation.browserSpeechRecognition: true`.
+A configured endpoint takes precedence. Service failures never switch users
+to browser recognition. To hide the microphone, clear the endpoint and set
+the browser option to false. Reload Workspace after configuration changes.
 
 ## Messages that wait
 
