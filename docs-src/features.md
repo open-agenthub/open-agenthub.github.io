@@ -60,6 +60,7 @@ Roles used on these pages:
 | Feature | Edition | Who | Page |
 | --- | --- | --- | --- |
 | Share a session with a named user, as Viewer or Collaborator | Enterprise | Owner | [Sharing](/sharing#share-with-a-named-user) |
+| Share a session with a group (AgentHub or identity provider), as Viewer or Collaborator | Enterprise | Owner | [Sharing](/sharing#share-with-a-group) |
 | Share links with role and expiry | Enterprise | Owner | [Sharing](/sharing#share-links) |
 | Child sessions inherit the parent's share | Enterprise | Owner | [Sharing](/sharing#child-sessions-inherit-the-share) |
 | Share a whole project with a user or group | Enterprise | Project owner | [Sharing](/sharing#share-a-whole-project) |
