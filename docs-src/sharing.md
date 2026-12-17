@@ -154,7 +154,8 @@ The list updates every five seconds without a reload: a new share appears, and a
 disappears, while the page is open.
 
 **Search (Ctrl+K / ⌘K)** finds shared sessions by title, repository, the person who shared them
-and the project they were shared through. A shared result says "shared by …".
+and the project they were shared through. A shared result says "shared by …" under its title;
+see [Find sessions](/projects#find-sessions).
 
 **Desktop notification:** if you turned on desktop notifications under **Settings →
 Notifications**, your browser tells you when someone shares a session with you ("alice shared
