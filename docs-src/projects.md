@@ -86,7 +86,12 @@ until the move is finished.
 
 ## Find sessions
 
-- **Find a session…** in the top bar searches your sessions as you type.
+- **Find a session…** in the top bar (Ctrl+K / ⌘K) searches your sessions as you type: by title,
+  repository and, for a shared session, the person who shared it or its project. Each result
+  shows the session's title on the first line, wrapped onto a second line when it is long, and
+  below it in smaller text the status, "shared by …" for a shared session, the agent and sign-in,
+  the repository and the date it was created. Arrow keys and Enter open a result. On a phone the results
+  use the full width of the screen.
 - The **Sessions** page groups the list by **Project**, **Repository**, **Status** or **None**, and
   filters it by **All**, **Running**, **Question open**, **Waiting**, **Scheduled**, **Paused**,
   **Done** or **Failed**.
