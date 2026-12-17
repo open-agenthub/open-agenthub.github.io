@@ -35,6 +35,7 @@ export default defineConfig({
           { text: 'Projects', link: '/projects' },
           { text: 'Workspace', link: '/workspace' },
           { text: 'Questions and approvals', link: '/questions-approvals' },
+          { text: 'Needs you', link: '/needs-you' },
           { text: 'Auto approve', link: '/auto-approve' },
           { text: 'Provider login', link: '/provider-login' },
           { text: 'Switch provider', link: '/provider-switching' },
