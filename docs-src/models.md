@@ -44,6 +44,20 @@ A switch that happens right away is done by the agent's own CLI, and the picker 
 confirmation, for example *Now on gpt-6-luna. The agent said: "Model changed to gpt-6-luna"*. The
 model is also stored with the session, so a later restart stays on it.
 
+### OpenCode on restricted networks
+
+OpenCode's two background installs of its plugin SDK, in `~/.config/opencode` and
+`~/.opencode`, run offline, so they no longer hold up the next prompt when the npm
+registry is slow or unreachable. An existing `.npmrc` in these folders is kept; npm in
+the workspace and OpenCode plugins you add yourself still use the registry as configured.
+Other waits at start or from npm are not covered. If the cache is empty, the
+CLI may log a background install warning. The built-in approval plugin works without
+the SDK.
+
+The model endpoint still needs to be reachable. Workspace installs and npm plugins
+listed in your project configuration use their usual registry settings. An existing
+`.npmrc` in either session directory takes precedence in that directory.
+
 ### When a switch is refused
 
 A model is only switched between turns. The picker refuses, and says why, while:
