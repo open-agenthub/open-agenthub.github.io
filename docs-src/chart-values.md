@@ -168,6 +168,12 @@ The API key, rotation and GitOps setup are described in [Upgrading](/upgrading#i
 | `mcp.publicUrl` | empty | External HTTPS origin of that endpoint. Empty means it is derived from `ingress.host`. |
 | `sharing.userSuggestionsEnabled` | `true` | Enterprise. The share dialog suggests users after two typed characters. `false` allows only an exact username or email. |
 | `ee.admins` | empty | Comma-separated usernames that are always admins. With OIDC, set at least one: nobody is an admin by default. See [Administration](/admin#designating-the-first-admin). |
+| `ee.groups.source` | `accessToken` | Where identity-provider groups are read from: `accessToken`, `idToken` or `userinfo`. Anything else fails the install. See [Groups](/admin#groups). |
+| `ee.groups.claim` | `groups` | The top-level claim that holds the groups. |
+| `ee.groups.refreshSeconds` | `300` | How often a user's groups are read again (at most). |
+| `ee.groups.userinfoTimeoutSeconds` | `5` | How long a userinfo call may take. |
+| `ee.groups.userinfoEndpoint` | empty | Overrides the userinfo endpoint from your provider's discovery document. |
+| `ee.groups.maxStaleMinutes` | `60` | How long the last identity-provider groups stay in force while the source cannot be read. `0` drops them at the first failure. |
 
 ## Licence report warning
 
