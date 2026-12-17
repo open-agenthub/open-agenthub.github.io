@@ -1,12 +1,28 @@
 # Auto approve
 
-Normally every tool a session wants to use raises a permission prompt — in the web app,
-and in your messenger if you set one up. **Auto approve** answers those prompts with
-"allow" automatically, so the agent works without stopping to ask.
+**New sessions run tools without asking unless auto-approve is turned off.**
+This applies to Interactive, Autonomous and Scheduled sessions in both editions.
+Existing sessions keep their own setting.
 
-## Turning it on
+## Choose before starting
 
-**For a new session** — tick *Auto approve* in the new-session dialog.
+In **Give an agent a task**, clear **Auto approve** to review tool requests.
+Check this before enabling **Advanced → Run as root**. With both options selected,
+the agent can run commands as root inside its container without waiting for you.
+An unattended task can stall or fail if nobody answers its requests.
+
+## Set the instance default
+
+Administrators can open **Settings → Session defaults** and choose **On**, **Off**
+or **Use chart default**. The choice saves immediately. Reopen an already open
+creation form to pick up a change. The chart value `agent.defaultAutoApprove`
+defaults to `true`. An explicit admin choice takes precedence across upgrades
+until you select **Use chart default** again.
+
+API and MCP callers can pass `autoApprove: false` for one session. Omitting the
+field uses the instance default. A duplicate inherits its source session's choice.
+
+## Change a running session
 
 **From the composer** — click **Auto-approve** next to the model in the Workspace composer.
 It asks first, with the warning below (including the root warning for a *Run as root* session);
@@ -14,12 +30,13 @@ It asks first, with the warning below (including the root warning for a *Run as 
 
 **Straight from a prompt** — when the agent asks for permission, the prompt offers
 **Allow everything** next to *Allow* and *Always allow*. It asks the same question first; once
-confirmed, it answers this request along with every request after it.
+confirmed, it answers this request along with every later tool-approval request AgentHub handles for
+this session. The agents' own checks and configured MCP restrictions still apply.
 
 **For a session that is already running** — the *Auto approve* toggle in *Edit session*.
 
-Either way it takes effect immediately, with no restart: the backend evaluates the flag on
-every permission request rather than baking it into the pod.
+Claude Code, Codex and OpenCode check the setting on each request. Cursor and
+OpenClaw need a restart for a change to take effect. See [Questions and approvals](/questions-approvals).
 
 Switching it on also clears the prompts that are already waiting. Without that they would
 keep the agent blocked for the rest of its poll window, because auto approve only
@@ -27,8 +44,7 @@ short-circuits *new* requests.
 
 While it is on, the composer shows **⚠ Auto-approve on** in the warning colour; its tooltip
 repeats the warning. In the Terminal and Shell tabs the same badge sits in the session bar. Click
-it to turn auto approve off; that takes effect at once, without a question, and the next request
-prompts as usual.
+it to turn auto approve off without a confirmation step.
 
 Only the session owner can switch it. A Collaborator on a [shared session](/sharing) sees the badge
 while it is on, without the switch; a share link shows neither.
