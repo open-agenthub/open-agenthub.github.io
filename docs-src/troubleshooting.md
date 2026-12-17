@@ -16,6 +16,11 @@ needed files before deleting the session.
 
 ## Helm
 
+### Backend remains unready after a node restart
+
+If the bundled database stays in recovery and sessions cannot resume, check for
+[AppArmor signal denials on the node](/guide/k3s-version.md#postgres-stays-in-recovery-after-a-node-restart).
+
 ### `nil pointer evaluating interface {}.enabled`
 
 An upgrade with `--reuse-values` did not pick up a chart key that was added after your
