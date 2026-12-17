@@ -29,6 +29,13 @@ of the agent's work (see [Workspace](/workspace)).
 | Files pane | **Upload**, or drop files anywhere in the pane |
 | Workspace composer | **＋** (*Attach files*), paste an image, or drag and drop |
 | Agent terminal | Paste an image: it is uploaded and its path is pasted into the CLI |
+| [Telegram](/chat#send-a-photo-or-document) | Reply privately to the bot with a photo or document as the owner |
+| [Slack](/slack#send-files-in-a-thread) | Attach files to a session thread reply as the owner or a Collaborator (Enterprise) |
+
+For chat replies, send a format the hub can verify from its contents, such as a
+JPEG, PNG or PDF. Use the Files pane for other formats such as ZIP archives.
+Chat uploads count towards the same session quota. If the bot reports a failed
+delivery, check Files before resending. A file may already have arrived.
 
 Composer attachments are sent with your next message, so the agent sees them as part of the turn.
 In the terminal, Claude Code, Codex, OpenCode and OpenClaw turn the pasted path into an image of

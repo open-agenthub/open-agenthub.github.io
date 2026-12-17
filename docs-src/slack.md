@@ -59,18 +59,31 @@ and save. This leaves [Telegram](/chat) unchanged.
   The message then shows the decision and who clicked. A prompt expires after about 30
   minutes. After that, answer in the web terminal.
 
+### Send files in a thread
+
+Attach a file to a reply in the session thread. Add instructions in the same
+message or send the file alone. The owner and Collaborators with write access
+can do this in Enterprise. Viewers cannot. Files appear in the session’s
+[Files pane](/files#uploading-files). The agent receives their paths together
+with your message.
+
+An administrator must add the **files:read** bot scope and reinstall the app
+to grant it. Keep the existing message event subscriptions for the conversations
+you use. A file notification alone does not identify a session thread. Use a
+file uploaded to Slack. Links to external storage are not downloaded.
+
 ### Continue a finished run
 
-Reply with text in the thread of an autonomous session that succeeded or failed.
+Reply with text or files in the thread of an autonomous session that succeeded or failed.
 The owner or a recognised Collaborator with write access can restart it. Slack
 confirms the restart privately. The session switches to interactive mode, resumes
-its saved conversation when available and receives your text as the first prompt.
+its saved conversation when available and receives your reply as the first prompt.
 Several quick replies share one restart.
 
 Replying to a finished scheduled run starts a fresh interactive copy. The schedule
 stays in place. Replies to the schedule within three minutes use that copy.
 
-Only text is supported. Resume paused sessions in the web app. The Enterprise
+Resume paused sessions in the web app. The Enterprise
 licence, allowed agents, usage and running-session limits still apply. If delivery
 is uncertain, check the session before sending the same message again.
 
