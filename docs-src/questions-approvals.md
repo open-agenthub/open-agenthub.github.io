@@ -3,6 +3,8 @@
 An agent stops and waits for a person in two situations. It **asks a question**: a choice or
 some free text, such as which of two approaches to take. Or it **asks for permission** to run a
 tool. This page explains where both appear, who can answer, and how to reduce the interruptions.
+An agent can also ask you to make a decision with `decision_request`. Those decisions, approvals
+and questions of all sessions are collected on the home page under [Needs you](/needs-you).
 
 **Edition:** Community · **Who:** the session owner answers permission requests. A Collaborator
 on a [shared session](/sharing) (Enterprise) can answer questions too, but not permission

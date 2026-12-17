@@ -14,6 +14,14 @@ sharing roles or grant access to failure details beyond the session's existing p
 A failure status does not reconstruct missing native state or workspace files. Preserve
 needed files before deleting the session.
 
+### Sessions did not come back after an outage
+
+Sessions come back on their own after a node or server outage; see
+[After a server or node outage](/sessions#after-a-server-or-node-outage). A session that stays
+**Paused** with *Paused after an interruption* shows why the hub gave up, for example a usage limit or
+a restart that kept failing. Fix the cause and press **Resume**. A session that shows **Failed**
+ended on its own before or during the outage and is not restarted automatically.
+
 ## Helm
 
 ### `nil pointer evaluating interface {}.enabled`

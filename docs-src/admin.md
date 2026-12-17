@@ -184,18 +184,71 @@ Admins can set a monthly API budget for everyone (**Global limit**), for a group
 user. The strictest limit that applies wins, and personal limits still apply. Details are on
 [Usage and cost](/usage#organisation-wide-limits).
 
-## Groups from the OIDC token
+## Groups
 
-With Enterprise, the hub reads each user's groups from the access token at sign-in. The claim is
-`groups` by default. A leading `/` in a group path is dropped, so `/team/platform` is stored as
-`team/platform`.
+**Edition:** Enterprise · **Who:** admin (groups and members), operator (where identity-provider groups are read from)
 
-Under **Usage limits & groups → Groups & roles**, groups appear once a member has signed in. Map a
-group to **admin** or **user**, or type a group name nobody has signed in with yet and click
-**Map**. Its first member is then an admin from their first request. Groups are also used for
-group limits, for project shares (see [Sharing](/sharing)) and for sharing skills and MCP servers.
+Groups give admin roles, usage limits, project shares and skill or MCP-server shares to several
+people at once. They come from two places:
 
-Not tested: group membership was seeded in tests, not read from a real OIDC provider.
+- **Identity-provider groups** are read from the user's sign-in. A leading `/` in a group path is
+  dropped, so `/team/platform` becomes `team/platform`.
+- **AgentHub groups** are created by an admin in the web app, with members picked from users who
+  have signed in at least once.
+
+The two are always separate groups, even when they have the same name. The web app shows the
+source next to the name, for example **finance · AgentHub** and **finance · identity provider**, and
+every share, role or limit refers to exactly one of them. A group your identity provider adds
+later under the same name gets nothing that was given to the AgentHub group, and the other way round.
+
+### Where identity-provider groups come from
+
+The operator chooses the source with `ee.groups.source` (see [Chart values](/chart-values)):
+
+| Source | The hub reads the groups claim from | Use it when |
+|---|---|---|
+| `accessToken` (default) | the access token the web app sends | your provider puts groups into the access token |
+| `idToken` | the ID token, which the web app then also sends | your provider puts groups only into the ID token |
+| `userinfo` | your provider's userinfo endpoint, called with the user's access token | your provider returns groups only from userinfo |
+
+The claim is `groups` unless you set `ee.groups.claim`; it has to be a top-level claim. An ID token
+is only accepted for this app's client id and for the same user as the access token. A userinfo
+answer is only accepted for the same user, and only as JSON.
+
+Each user's groups are read again at most every 5 minutes (`ee.groups.refreshSeconds`), on their
+next request. If the source cannot be read (userinfo slow or down, no valid ID token), the hub keeps
+the groups it last read and tries again a minute later. After 60 minutes without a successful read
+(`ee.groups.maxStaleMinutes`) it drops the identity-provider groups until the source answers again;
+AgentHub groups are not affected. A userinfo call waits at most 5 seconds (`ee.groups.userinfoTimeoutSeconds`).
+
+### Create and manage AgentHub groups
+
+1. Open **Settings → Usage limits & groups → Groups & roles**.
+2. Type a name under **new AgentHub group** and click **Create group**.
+3. In the member list that opens, type the username of someone who has signed in and click
+   **Add member**. Click **Remove** to take someone out.
+
+Click the member count of any group to see its members. Identity-provider groups list who signed in
+with them; their members can only be changed at your provider.
+
+Changes take effect on the member's next request; they do not need to sign in again.
+
+**Delete** removes an AgentHub group together with its role, its usage limit and every project or
+library share made with it. A group you create again under the same name starts empty. Deleting a
+group, or removing a member, that would leave nobody as admin is refused.
+
+### Map groups to roles
+
+Pick **admin** or **user** next to any group. Members of an admin group can open the admin area; a
+user group only labels its members. To map an identity-provider group nobody has signed in with
+yet, type its name in the last row and click **Map**; its first member is then an admin from their
+first request. Groups are also used for [group limits](/usage#organisation-wide-limits), for
+[project shares](/sharing#share-a-whole-project) and for sharing skills and MCP servers.
+
+Without a valid licence, groups are not read or applied; they come back when the licence does.
+
+Not tested: a real external identity provider. The sources were tested with real signed tokens and
+a real userinfo endpoint from a local test provider.
 
 ## Allowed agents
 

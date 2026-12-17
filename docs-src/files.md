@@ -15,6 +15,10 @@ list on the left and a preview on the right. Drag the seam between the pane and 
 to resize it (25 to 75 %), and close it with the **×** on its tab or Esc. On a phone the panes
 become tabs: **Files**, **Browser**, **Agent**.
 
+Your browser remembers whether you opened or closed Files for each session, even after
+you switch sessions or reload. If you close it, new files and presentations leave it closed.
+Choose **⋯ → Files** to see them. Clearing site data resets the choice.
+
 Above the list, **Files** and **Changes** switch between the session's files and the per-file diff
 of the agent's work (see [Workspace](/workspace)).
 
@@ -50,6 +54,18 @@ The defaults, which your operator can change in the chart (`files.*`):
 Uploads from the browser go through the ingress and the upload queue, which holds every file to
 the 50 MiB message limit — a larger video can only come from the agent, which uploads inside the
 cluster.
+
+### When a pasted screenshot is too large
+
+A full-page capture can be much larger than a selection. If the composer shows the **20 MiB**
+image limit, remove the attachment and paste a smaller selection or attach a compressed image.
+If it says the file is **too large for the server**, a proxy or the server may have a lower limit.
+Retrying the same image will not reduce its size.
+
+Operators can check the upload request for HTTP 413. Check the ingress controller and any
+proxy in front of it. The chart sets `ingress.bodySize` to `55m` by default for the nginx
+ingress annotation. Another controller may require its own setting. Raising a proxy limit
+does not change the composer's per-image or per-message limits.
 
 ## Previews
 
@@ -121,8 +137,7 @@ Every supported agent gets the same `agenthub_files` MCP tools:
 | `list_project_files` | Files of the other sessions in this project |
 | `fetch_project_file` | Copies one of those files onto this pod's disk |
 
-When the agent **presents** a file, the Files pane opens with that file selected for everyone who
-has the session open. The owner and Collaborators can close it for all with **Dismiss for
+When the agent **presents** a file, the pane shows that file unless you have closed Files. The owner and Collaborators can close it for all with **Dismiss for
 everyone**.
 
 ## Sharing files between sessions of a project
