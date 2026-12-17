@@ -188,8 +188,8 @@ user. The strictest limit that applies wins, and personal limits still apply. De
 
 **Edition:** Enterprise · **Who:** admin (groups and members), operator (where identity-provider groups are read from)
 
-Groups give admin roles, usage limits, project shares and skill or MCP-server shares to several
-people at once. They come from two places:
+Groups give admin roles, usage limits, session and project shares and skill or MCP-server shares to
+several people at once. They come from two places:
 
 - **Identity-provider groups** are read from the user's sign-in. A leading `/` in a group path is
   dropped, so `/team/platform` becomes `team/platform`.
@@ -233,8 +233,8 @@ with them; their members can only be changed at your provider.
 
 Changes take effect on the member's next request; they do not need to sign in again.
 
-**Delete** removes an AgentHub group together with its role, its usage limit and every project or
-library share made with it. A group you create again under the same name starts empty. Deleting a
+**Delete** removes an AgentHub group together with its role, its usage limit and every session,
+project or library share made with it. A group you create again under the same name starts empty. Deleting a
 group, or removing a member, that would leave nobody as admin is refused.
 
 ### Map groups to roles
@@ -243,7 +243,7 @@ Pick **admin** or **user** next to any group. Members of an admin group can open
 user group only labels its members. To map an identity-provider group nobody has signed in with
 yet, type its name in the last row and click **Map**; its first member is then an admin from their
 first request. Groups are also used for [group limits](/usage#organisation-wide-limits), for
-[project shares](/sharing#share-a-whole-project) and for sharing skills and MCP servers.
+[session shares](/sharing#share-with-a-group), [project shares](/sharing#share-a-whole-project) and for sharing skills and MCP servers.
 
 Without a valid licence, groups are not read or applied; they come back when the licence does.
 
