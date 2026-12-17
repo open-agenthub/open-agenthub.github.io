@@ -92,7 +92,7 @@ see it, with a hint when the endpoint is off. See [MCP clients](/mcp).
 
 | Section | Shown when | What it does |
 | --- | --- | --- |
-| **Desktop notifications** | Always | Your browser notifies you when a session waits or finishes while the tab is in the background. No server setup needed. |
+| **Desktop notifications** | Always | Your browser notifies you when a session waits or finishes, or when someone shares a session or project with you (Enterprise), while the tab is in the background. No server setup needed. |
 | **Telegram notifications** | Telegram is enabled on the instance | Link your Telegram account or a forum group with a link code, then get session updates and reply from Telegram. See [Chat](/chat). |
 | **Signal notifications** | Signal is enabled on the instance | Enter your phone number and verify it with a one-time code. See [Chat](/chat). |
 | **Slack notifications** | Slack is enabled (Enterprise) | A Slack thread when a session waits for input, answered from Slack. By default sent to you directly; a channel can be set instead. See [Slack](/slack). |
