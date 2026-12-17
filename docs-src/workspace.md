@@ -25,20 +25,23 @@ The session's controls are in one slim bar at the **bottom** of the page, under 
 and the composer, so the full height above goes to the conversation or the terminal. There is no
 header above the session. The bar shows:
 
+- on a wide window, the session's status and title (**● Running · Refactor billing module**),
 - the **Workspace / Terminal / Shell** switch,
-- a small dot for the connection to the agent; hover it, or read it with a screen reader, for
-  the words (*connected*, *connecting…*, *disconnected*),
-- **Read-only** when you can only watch the session,
+- the connection to the agent, only while it is not working: **Connecting…** or
+  **Disconnected** with an icon (a healthy connection shows nothing),
+- **Read-only** when you can only watch the session; behind a share link also your role and who
+  shared it (*Viewer · shared by alice*),
 - in the **Terminal** tab: the auto-approve badge and **＋ Attach**,
 - **Files**, and **Browser** while the agent's browser runs, each opening or closing its pane in
   one click,
 - **Pause** or **Resume**, and **↗ Share** (owner),
 - the **⋯** menu.
 
-The session's title and status are in the sidebar. The bar repeats the title only where no
-sidebar is shown: when you collapse the sidebar, on a phone, and behind a share link.
+The session's title and status are also in the sidebar. On narrower windows the bar shows the
+title only where no sidebar is shown: when you collapse the sidebar, on a phone, and behind a
+share link.
 
-The **⋯** menu opens upwards. It starts with the session's details — title, status, mode, agent
+The **⋯** menu (*Session details and actions*) opens upwards. It starts with the session's details — title, status, mode, agent
 and sign-in, repository, schedule, when it expires, and who shared it — followed by:
 
 | Entry | Who sees it |
@@ -53,11 +56,12 @@ A dot on the **⋯** button means something inside wants attention: open message
 image, or a provider switch in progress. On narrow windows **Pause**, **Files** and **Share** show
 only their icon; their names stay available as tooltips and to screen readers. On a phone,
 **Pause**, **Resume**, **Share**, **Files** and **Browser** move into the **⋯** menu so the bar
-stays one row.
+stays one row and the session's name keeps its room.
 
 With the keyboard, Tab reaches the conversation, then the composer, then the bar. The **⋯** menu,
 **Share** and the other panels that open from the bar take the focus, keep Tab inside, and close
-with Esc, which returns the focus to the button that opened them.
+with Esc, which returns the focus to the button that opened them. In the **⋯** menu the arrow
+keys move between its entries.
 
 A Viewer, and anyone opening a share link, sees the view switch, a **Read-only** mark, **Files**
 (and **Browser**), and the **⋯** menu with the session's details.
@@ -65,16 +69,21 @@ A Viewer, and anyone opening a share link, sees the view switch, a **Read-only**
 ### The sidebar
 
 The sidebar holds **+ Give an agent a task**, **Find a session…** (Ctrl+K / ⌘K), Home, Usage, your
-sessions and projects, and at the bottom your profile, **⚙ Settings** and **⎋ Sign out**. Drag its
+sessions and projects, and at the bottom your profile, **⚙ Settings** and **Sign out**. Drag its
 edge to resize it. **«** collapses it to a narrow rail that keeps **»** (show the sidebar again),
 **⌕** search, Home with its Needs-you count, Settings and your profile.
 
 ### On a phone
 
-The sidebar is hidden while a session is open. **☰** at the start of the bar opens it, with your
-sessions, search, Settings and your profile. The bar and the composer stay above the on-screen
-keyboard while you type; the conversation gets smaller instead of being covered. All buttons in
-the bar are at least 44 px high.
+The sidebar opens as a drawer over the page. Tap **☰** at the bottom left: in a session it sits in
+the bar together with the session's name, and on Home, Settings and other pages it has a bar of
+its own. Tap outside the drawer, press Esc, or pick something in it to close it. On a touch screen
+a project's controls (move, rename, colour, secrets, share, delete) show under its name.
+
+The bar and the composer stay above the on-screen keyboard while you type; the conversation gets
+smaller instead of being covered. Every button is at least 44 px high. To keep the composer to
+one row, **Auto approve** reads **Auto**, **Send**, **Queue** and **Stop** show only their mark, and
+the account the session runs on is in the **⋯** menu.
 
 In the Workspace, **⌘ Terminal** in the conversation's toolbar (next to **Find in conversation…**)
 opens the agent's console in a drawer below the conversation, and **›_ Shell** opens a separate
@@ -157,7 +166,12 @@ separate message line below it. To give the agent a file:
 - click **＋ Attach** in the session bar and pick one or more files.
 
 Either way the file is uploaded to the session and its path is pasted into the CLI's input
-without pressing Enter, so you can add your words and send. Attaching needs write access to a
+without pressing Enter, so you can add your words and send.
+
+On a touch screen a row of keys sits above the bar: **Esc**, **Tab**, **Ctrl-C**, **↑** and **↓**,
+the keys a phone keyboard does not have. Use them to leave a CLI menu, complete a path, interrupt
+a command or go through earlier input; the on-screen keyboard stays open. The row works in the
+**Shell** tab too. On a phone it also holds **Auto** approve and **＋ Attach**. Attaching needs write access to a
 running session; Viewers and share links do not get the button. Dictation is offered in the
 Workspace composer only.
 
