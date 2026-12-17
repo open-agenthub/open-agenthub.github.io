@@ -129,8 +129,11 @@ you belong to are listed as soon as you click into the field:
 
 - The share opens every session of yours in the project, including sessions created later and
   their child sessions, even children outside the project.
-- **Group** offers only identity-provider groups you belong to. Recipients' group membership is
-  updated each time they sign in.
+- **Group** offers only groups you belong to, identity-provider and AgentHub groups alike, each
+  shown with its source (for example **finance · AgentHub**). Two groups with the same name are
+  different groups; the share goes to the one you picked. Identity-provider memberships are read
+  again every few minutes; a change to an AgentHub group applies on the member's next request.
+  See [Groups](/admin#groups).
 - A share on a single session adds to the project share, never reduces it. To keep someone out
   of one session, move it out of the project.
 - Removing a project share, moving a session out of the project or deleting the project closes
@@ -140,7 +143,8 @@ you belong to are listed as soon as you click into the field:
 Project shares are managed only in the web app. Personal API tokens and the MCP tools cannot
 create or change them, but recipients can still reach the sessions through both.
 
-Not tested: group shares with a real OIDC provider. Group membership was simulated in testing.
+Not tested: group shares with a real external identity provider. Groups were read from real signed
+tokens of a local test provider.
 
 ## "Shared with me"
 
