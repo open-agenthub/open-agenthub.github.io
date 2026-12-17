@@ -51,6 +51,18 @@ Uploads from the browser go through the ingress and the upload queue, which hold
 the 50 MiB message limit — a larger video can only come from the agent, which uploads inside the
 cluster.
 
+### When a pasted screenshot is too large
+
+A full-page capture can be much larger than a selection. If the composer shows the **20 MiB**
+image limit, remove the attachment and paste a smaller selection or attach a compressed image.
+If it says the file is **too large for the server**, a proxy or the server may have a lower limit.
+Retrying the same image will not reduce its size.
+
+Operators can check the upload request for HTTP 413. Check the ingress controller and any
+proxy in front of it. The chart sets `ingress.bodySize` to `55m` by default for the nginx
+ingress annotation. Another controller may require its own setting. Raising a proxy limit
+does not change the composer's per-image or per-message limits.
+
 ## Previews
 
 | Type | Preview |
