@@ -204,11 +204,12 @@ written to disk and no transcript is logged.
 
 | Model | CPU limit | Memory limit | 20 s of speech | Quality |
 |---|---|---|---|---|
-| `small` (default) | 2 | 1Gi | about 6 s | reliable in German and English |
+| `small` (default) | 2 | 1Gi | about 6–8 s | reliable in German and English |
 | `small` | 4 | 1Gi | about 4 s | same |
 | `base` | 1 | 512Mi | about 4 s | English good, about one German word in five wrong |
 
-Measured on a laptop-class CPU; server cores are often slower per core.
+Measured on a laptop-class CPU and, for the default, on a cloud CI runner;
+server cores are often slower per core.
 Larger models are more accurate but too slow on CPU for dictation.
 
 ```yaml
