@@ -112,8 +112,8 @@ The input starts two lines high and grows with what you type. Your draft is kept
 while you look at another one.
 
 Where there is no composer, the model, account and auto-approve state move to the conversation's
-toolbar: a Viewer sees the model there, read-only; a stopped or autonomous session shows both
-there. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
+toolbar: a Viewer sees the model there, read-only; a stopped or autonomous session shows the
+model, the account and the auto-approve state there. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
 it stays in sight on every tab; the model is switched there with the CLI's own command.
 
 ## Messages that wait

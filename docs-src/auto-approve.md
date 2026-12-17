@@ -30,7 +30,8 @@ It asks first, with the warning below (including the root warning for a *Run as 
 
 **Straight from a prompt** — when the agent asks for permission, the prompt offers
 **Allow everything** next to *Allow* and *Always allow*. It asks the same question first; once
-confirmed, it answers this request along with every request after it.
+confirmed, it answers this request along with every later tool-approval request AgentHub handles for
+this session. The agents' own checks and configured MCP restrictions still apply.
 
 **For a session that is already running** — the *Auto approve* toggle in *Edit session*.
 
