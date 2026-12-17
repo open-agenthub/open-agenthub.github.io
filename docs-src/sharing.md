@@ -129,8 +129,11 @@ you belong to are listed as soon as you click into the field:
 
 - The share opens every session of yours in the project, including sessions created later and
   their child sessions, even children outside the project.
-- **Group** offers only identity-provider groups you belong to. Recipients' group membership is
-  updated each time they sign in.
+- **Group** offers only groups you belong to, identity-provider and AgentHub groups alike, each
+  shown with its source (for example **finance · AgentHub**). Two groups with the same name are
+  different groups; the share goes to the one you picked. Identity-provider memberships are read
+  again every few minutes; a change to an AgentHub group applies on the member's next request.
+  See [Groups](/admin#groups).
 - A share on a single session adds to the project share, never reduces it. To keep someone out
   of one session, move it out of the project.
 - Removing a project share, moving a session out of the project or deleting the project closes
@@ -140,14 +143,30 @@ you belong to are listed as soon as you click into the field:
 Project shares are managed only in the web app. Personal API tokens and the MCP tools cannot
 create or change them, but recipients can still reach the sessions through both.
 
-Not tested: group shares with a real OIDC provider. Group membership was simulated in testing.
+Not tested: group shares with a real external identity provider. Groups were read from real signed
+tokens of a local test provider.
 
 ## "Shared with me"
 
-Sessions shared with you, directly or through a project, appear in the sidebar and on the
-**Sessions** page in the group **Shared with me**. Child sessions are nested under their parent
-("child of …"). Each row shows your role, the owner ("by …") and, where it applies, "via project
-…". The list updates every five seconds.
+Sessions shared with you, directly or through a project, appear in the sidebar, on Home and on
+the **Sessions** page in the group **Shared with me**. Child sessions are nested under their
+parent ("child of …"). Each row shows your role, the owner ("by …"), the repository and, where it
+applies, "via project …". With **Group by → Repository** a shared session sits under its
+repository like your own.
+
+The list updates every five seconds without a reload: a new share appears, and a revoked one
+disappears, while the page is open.
+
+**Search (Ctrl+K / ⌘K)** finds shared sessions by title, repository, the person who shared them
+and the project they were shared through. A shared result says "shared by …" under its title;
+see [Find sessions](/projects#find-sessions).
+
+**Desktop notification:** if you turned on desktop notifications under **Settings →
+Notifications**, your browser tells you when someone shares a session with you ("alice shared
+session … with you") while the tab is in the background. A project share gives one notification
+for the project, not one per session, and a later session in an already shared project gives
+none. Clicking the notification opens the session. With the tab in the foreground there is no
+extra notice; the session appears in the list.
 
 Status filters such as **Question open** and **Waiting** find shared sessions for every role.
 **Needs you** on Home and the **SESSIONS** badge count a shared session only if you are

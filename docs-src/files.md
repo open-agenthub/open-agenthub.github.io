@@ -15,6 +15,10 @@ list on the left and a preview on the right. Drag the seam between the pane and 
 to resize it (25 to 75 %), and close it with the **×** on its tab or Esc. On a phone the panes
 become tabs: **Files**, **Browser**, **Agent**.
 
+Your browser remembers whether you opened or closed Files for each session, even after
+you switch sessions or reload. If you close it, new files and presentations leave it closed.
+Choose **⋯ → Files** to see them. Clearing site data resets the choice.
+
 Above the list, **Files** and **Changes** switch between the session's files and the per-file diff
 of the agent's work (see [Workspace](/workspace)).
 
@@ -133,8 +137,7 @@ Every supported agent gets the same `agenthub_files` MCP tools:
 | `list_project_files` | Files of the other sessions in this project |
 | `fetch_project_file` | Copies one of those files onto this pod's disk |
 
-When the agent **presents** a file, the Files pane opens with that file selected for everyone who
-has the session open. The owner and Collaborators can close it for all with **Dismiss for
+When the agent **presents** a file, the pane shows that file unless you have closed Files. The owner and Collaborators can close it for all with **Dismiss for
 everyone**.
 
 ## Sharing files between sessions of a project

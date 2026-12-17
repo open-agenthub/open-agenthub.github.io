@@ -60,6 +60,12 @@ The model, account and auto-approve controls sit together in the composer.
 
 - New messages appear live while the agent works. Long conversations open with the most recent
   part; **Load earlier messages** goes further back.
+- A session's readable history is its newest 8 MiB of transcript by default, about 1,400 messages
+  (the administrator sets it, see [chart values](/chart-values#sessions)). Beyond that, the
+  conversation starts with "Earlier messages are not shown". The same limit applies to shared
+  links, the API and the MCP tools. The agent itself keeps its whole conversation: a resumed
+  session continues with everything, and so does one you [continue locally](/local-sessions).
+  The terminal history is limited separately, to its last 1 MB.
 - **Find in conversation…** searches the messages that are loaded.
 - Each message has **Copy** and **Quote** actions; **Quote** puts the text into your draft.
 - Hover a time stamp for the full date and time.
