@@ -30,8 +30,24 @@ As on Telegram and Signal, only some sessions report that they are waiting:
 | Cursor | yes, in interactive sessions (generic text) | no, Cursor uses its own allowlist |
 | OpenClaw | never | no |
 
-Autonomous and scheduled sessions never open a thread themselves. The exception is a
-session started with `!new`. Its thread opens at once.
+### Completion messages
+
+Autonomous and scheduled runs, including OpenClaw, send a completion even if
+the agent never asked a question. Look in the session thread, your configured
+Slack conversation or your DM. A new job summary does not use the instance
+fallback channel. Only the owner's notification settings are used. Sharing a
+session does not sign up collaborators or viewers.
+
+After you reply in a thread, an interactive agent with a turn hook can finish
+without answering there. AgentHub then posts **done**, **failed** or **waiting
+for you** with the title, a short assistant summary if available, the failure
+reason for failed jobs and a link when the web address is configured. Rapid
+updates are combined over a few seconds. A successful relay answer replaces
+the notice. A message sent through an agent's own bot token or external API
+cannot be detected, so a notice may arrive as well.
+
+To opt out, clear **Send me Slack notifications** in **Settings → Notifications**
+and save. This leaves [Telegram](/chat) unchanged.
 
 ## Answering in a thread
 
@@ -43,8 +59,20 @@ session started with `!new`. Its thread opens at once.
   The message then shows the decision and who clicked. A prompt expires after about 30
   minutes. After that, answer in the web terminal.
 
-A reply to a session that is not running gets "Session is not running — cannot deliver the
-reply."
+### Continue a finished run
+
+Reply with text in the thread of an autonomous session that succeeded or failed.
+The owner or a recognised Collaborator with write access can restart it. Slack
+confirms the restart privately. The session switches to interactive mode, resumes
+its saved conversation when available and receives your text as the first prompt.
+Several quick replies share one restart.
+
+Replying to a finished scheduled run starts a fresh interactive copy. The schedule
+stays in place. Replies to the schedule within three minutes use that copy.
+
+Only text is supported. Resume paused sessions in the web app. The Enterprise
+licence, allowed agents, usage and running-session limits still apply. If delivery
+is uncertain, check the session before sending the same message again.
 
 ### Who can answer
 
@@ -85,6 +113,12 @@ Each user decides under **Settings → Notifications → Slack notifications**:
   section shows **✓ connected** when a Slack user with that email exists.
 - **Channel override**: a channel or DM id such as `C0123ABCD`, to use instead of your
   direct messages.
+
+Select **Save** to apply your choice to existing sessions too. If you change the
+channel, the next agent question starts a thread in the new conversation. A session
+started with `!new` uses the conversation where you started it until you change the
+override. Turning notifications off stops updates, including edits to earlier prompts.
+Use [Needs you](/needs-you) to check which requests still need an answer.
 
 The operator can also set a fallback channel (`ee.slack.channel`). It is used only for users
 whose account has no email and who set no override.

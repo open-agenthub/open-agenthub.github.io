@@ -206,9 +206,27 @@ The first use of each mode in a tab asks for your consent.
 
 Both editions support dictation for signed-in users who can write in the
 composer, including named Enterprise Collaborators. Viewers and share links
-have no microphone. Use HTTPS and a supported browser. If the microphone is
-disabled, check the explanation beside it and your site permissions. Browser
-recognition support varies by device and language.
+have no microphone. In an interactive session, use the **Workspace** tab.
+Both chat and terminal sessions support dictation there. The raw terminal
+and shell have no dictation control.
+
+### When browser dictation does not work
+
+- **Disabled microphone** — Open Workspace directly over HTTPS. If the page
+  blocks microphone access, ask your operator to check the proxy’s
+  `Permissions-Policy` header. If your browser lacks speech recognition or
+  blocks its speech service, check browser settings or try another browser.
+- **Permission denied** — Allow microphone access for this site and for the
+  browser in your device settings, then try again.
+- **Capture failed** — Check your input device. If the speech service cannot
+  open it directly, Workspace tries once with a microphone track from the
+  same browser. You may see a site permission prompt.
+- **Service unreachable** — A working microphone alone does not guarantee
+  speech recognition. Check your connection. Some browsers expose the
+  control without a working service. Try another browser or ask your
+  operator about hub transcription.
+- **No speech or no transcript** — Check your input level and browser
+  language, then try a short phrase. You can continue typing in your draft.
 
 ### Enable dictation as an operator
 
@@ -235,6 +253,61 @@ To allow browser speech recognition without operating a service, leave
 A configured endpoint takes precedence. Service failures never switch users
 to browser recognition. To hide the microphone, clear the endpoint and set
 the browser option to false. Reload Workspace after configuration changes.
+
+### Run the bundled speech service
+
+The chart can run a speech-to-text service inside your cluster, so recordings
+never leave it and you operate no separate server. It is off by default.
+
+```yaml
+dictation:
+  bundled:
+    enabled: true
+```
+
+This starts a whisper.cpp server next to the backend and points dictation at
+it; leave `dictation.endpoint` empty, the chart refuses both at once. On first
+start the pod downloads the model (about 490 MB for the default `small`) into
+a 2 GiB volume and checks it against a pinned checksum, so the first start
+takes a few minutes. Only the backend can connect to the service. The
+recording is converted in memory and deleted after the request; nothing is
+written to disk and no transcript is logged.
+
+| Model | CPU limit | Memory limit | 20 s of speech | Quality |
+|---|---|---|---|---|
+| `small` (default) | 2 | 1Gi | about 6–8 s | reliable in German and English |
+| `small` | 4 | 1Gi | about 4 s | same |
+| `base` | 1 | 512Mi | about 4 s | English good, about one German word in five wrong |
+
+Measured on a laptop-class CPU and, for the default, on a cloud CI runner;
+server cores are often slower per core.
+Larger models are more accurate but too slow on CPU for dictation.
+
+```yaml
+dictation:
+  bundled:
+    enabled: true
+    model: base
+    resources:
+      requests: { cpu: 500m, memory: 512Mi }
+      limits: { cpu: "1", memory: 512Mi }
+```
+
+The service transcribes one recording at a time. When several people dictate
+at once, later recordings wait; a request that waits longer than 45 seconds
+fails and the user can try again. If that happens, raise the CPU limit first.
+More than one replica needs `persistence.accessMode: ReadWriteMany` or
+`persistence.enabled: false`.
+
+**Without internet access**, the model download needs HTTPS to the model
+host. Set `dictation.bundled.modelUrl` to an HTTPS mirror of the same file, or
+set `downloadModel: false` and copy `ggml-small.bin` (or `ggml-base.bin`) into
+the `agenthub-speech-models` volume yourself. For any other model, set
+`model`, `modelUrl` and `modelSha256`. For a GPU node, set `image` to a CUDA
+build of the server, add the GPU to `resources`, and set `nodeSelector` and
+`tolerations`; this setup was not measured.
+
+The bundled service is part of both editions.
 
 ## Messages that wait
 
