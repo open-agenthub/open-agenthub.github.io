@@ -153,9 +153,27 @@ The first use of each mode in a tab asks for your consent.
 
 Both editions support dictation for signed-in users who can write in the
 composer, including named Enterprise Collaborators. Viewers and share links
-have no microphone. Use HTTPS and a supported browser. If the microphone is
-disabled, check the explanation beside it and your site permissions. Browser
-recognition support varies by device and language.
+have no microphone. In an interactive session, use the **Workspace** tab.
+Both chat and terminal sessions support dictation there. The raw terminal
+and shell have no dictation control.
+
+### When browser dictation does not work
+
+- **Disabled microphone** — Open Workspace directly over HTTPS. If the page
+  blocks microphone access, ask your operator to check the proxy’s
+  `Permissions-Policy` header. If your browser lacks speech recognition or
+  blocks its speech service, check browser settings or try another browser.
+- **Permission denied** — Allow microphone access for this site and for the
+  browser in your device settings, then try again.
+- **Capture failed** — Check your input device. If the speech service cannot
+  open it directly, Workspace tries once with a microphone track from the
+  same browser. You may see a site permission prompt.
+- **Service unreachable** — A working microphone alone does not guarantee
+  speech recognition. Check your connection. Some browsers expose the
+  control without a working service. Try another browser or ask your
+  operator about hub transcription.
+- **No speech or no transcript** — Check your input level and browser
+  language, then try a short phrase. You can continue typing in your draft.
 
 ### Enable dictation as an operator
 
