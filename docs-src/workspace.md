@@ -264,6 +264,45 @@ Operators set both times with
 [`agent.stalledTurnNoticeMinutes` and `agent.stalledTurnInterruptMinutes`](/chart-values#sessions).
 For now this applies to Codex sessions only.
 
+## When the connection drops
+
+The Workspace, the Terminal and Shell tabs, the browser view (also when popped out) and the Files
+pane reconnect on their own. You do not need to reload the page:
+
+- **Back from another tab or window.** When the page becomes visible again, a connection that is
+  down tries again at once. Browsers slow down a hidden tab's timers, so waiting for the next
+  scheduled retry could take a minute.
+- **Network back.** When the browser reports that it is online again, every connection is
+  replaced, including one that still looks connected but stopped receiving data when the network
+  went away.
+- **Away for a minute or longer, or the page was suspended.** Connections are replaced when you
+  come back, even if the browser did not notice the network change, for example after a laptop
+  slept on the same Wi-Fi. A page restored with the back button reconnects as well.
+- **Backend restart or update.** The page keeps retrying every few seconds until the backend
+  answers.
+
+After a reconnect the agent's terminal and the conversation are redrawn from its history, so
+nothing is shown twice. This works the same in every edition and for everyone who can open the
+session, including people it is shared with.
+
+### Notices
+
+Short-lived problems, such as a failed refresh of the session list while the backend restarts,
+appear as a notice in the top right corner, below the top bar. A notice:
+
+- says what happened in words rather than as a raw server response,
+- closes on its own after about six seconds; while you point at it or move the keyboard focus
+  onto it, it stays open,
+- can be closed with **✕**,
+- appears once per problem. A list refresh that keeps failing does not show it again until the
+  problem is over and comes back.
+
+Notices that need you to act stay until you close them, for example a license that could not be
+activated after checkout.
+
+Warnings about the installation itself, such as insecure development mode or a missing
+administrator, stay as bars under the top bar.
+
 ## Limits
 
 - The message-by-message conversation is available for Claude, Codex and OpenCode, which keep a
