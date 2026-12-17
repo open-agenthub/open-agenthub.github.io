@@ -1,0 +1,109 @@
+# Needs you: one place to supervise your agents
+
+Several agents running at once means several places where one of them may be waiting for you.
+**Needs you** on the home page collects all of them: decisions an agent asked you to make,
+tool approvals, open questions in a CLI, sessions that failed, and agents waiting for your reply.
+You answer most of them right there, or from Telegram and Slack.
+
+**Edition:** Community. Slack is Enterprise, and so is sharing a session with Collaborators and
+Viewers. **Who:** see [Who can answer](#who-can-answer).
+
+## Agents ask you to decide
+
+An agent that needs you to choose calls the built-in tool `decision_request`. It might ask you to
+approve a plan, pick between two designs, or confirm a step that cannot be undone. It sends:
+
+- a **question** of one line,
+- up to 10 **options**, or none if you should answer in your own words (it can also accept your
+  own words besides the options),
+- **context**: what it found, the trade-offs, what it recommends,
+- an **urgency**: low, normal or high,
+- an optional **deadline**, after which the request closes as *expired*.
+
+The agent then waits for your answer, up to 30 minutes per call (10 by default). If nobody answers
+in that time, the request stays open and the agent can keep waiting with `decision_wait`, or go on
+with other work and check back later. It can withdraw a request it no longer needs with
+`decision_cancel`. Asking the same question again does not post it twice.
+
+Every agent gets the tool: Claude Code, Codex, Cursor, OpenCode and OpenClaw. It is part of the
+[built-in tools](/session-tools), and the agent is told to use it instead of asking in its output,
+where nobody may be watching. A session's tool policy does not need to allow it: asking you is
+what an approval would do anyway.
+
+## The inbox on the home page
+
+**Needs you** lists every item across all your sessions and the sessions shared with you. The
+most pressing comes first: urgent items, then tool approvals (they stop the agent mid-step), then
+the item that has waited longest. Each item shows its session, how long it has waited, and for a
+decision the question, context, urgency and deadline.
+
+| Item | Answer in place |
+| --- | --- |
+| Decision | Click an option, or type your answer and press **Send** |
+| Tool approval | **Allow**, **Always allow** or **Deny** |
+| Question open in a CLI | **Open** the session and answer it there |
+| Failed session | **Open** the session |
+| Agent waiting for your reply | **Open** the session |
+
+The number next to **Home** in the sidebar counts the items. The list refreshes every few seconds
+and right after you answer. Something answered elsewhere disappears; if you answer it at the same
+moment, you are told it was *already answered elsewhere*.
+
+A decision also appears above the conversation of its session. A link from Telegram or Slack
+opens the session with the request highlighted.
+
+### Keyboard
+
+When the list has focus:
+
+| Key | Action |
+| --- | --- |
+| `j` / `k` or ↓ / ↑ | Move between items |
+| `1` … `9` | Choose that option of a decision |
+| `t` | Type an answer to a decision |
+| `a` / `A` / `d` | Allow / always allow / deny a tool approval |
+| `o` or Enter | Open the item's session |
+
+Shortcuts are ignored while you type. On a phone, every answer is a full-width button.
+
+## In Telegram and Slack
+
+When you have [Telegram](/chat#telegram) or [Slack](/slack) linked, a decision is posted there
+too, in the session's conversation or your direct messages. Tool approvals go to the same place.
+
+- **Telegram:** one button per option. To answer in your own words, *reply* to the message.
+- **Slack:** one button per option, and **Type an answer…**, which opens a small form.
+
+The first answer counts, wherever it is given. Once a request is answered, expires or is
+withdrawn, every copy in the web app, Telegram and Slack says how, and its buttons disappear.
+Signal shows the request with a link to answer it in the web app.
+
+A Telegram group linked to your account answers as you: anyone in the group can press the buttons.
+
+## Who can answer {#who-can-answer}
+
+| | Decisions | Tool approvals | Questions, failures, waiting agents |
+| --- | --- | --- | --- |
+| **Owner** | Answer | Answer | Listed |
+| **Collaborator** (Enterprise) | Answer | Not listed | Listed |
+| **Viewer** (Enterprise) | See, cannot answer | Not listed | Not listed |
+
+Tool approvals stay with the owner: allowing a tool call changes what the session may do with the
+owner's credentials. A decision is the agent's question to a person, which a Collaborator, who can
+already type into the session, may answer too.
+
+## History
+
+Every decision keeps who answered, what, when and where (web app, Telegram or Slack). The
+session's decisions are listed by `GET /api/sessions/{id}/decisions` for anyone who can see the
+session. They are deleted with the session.
+
+## Limits
+
+- At most 5 open requests per session.
+- A question of up to 500 characters, up to 10 options of up to 100 characters each.
+- Context and typed answers of up to 4,000 characters. Telegram and Slack show the first 1,200
+  characters of the context.
+- A deadline of at most one week.
+- Questions inside a CLI (such as Claude Code's own question dialog) are answered in the
+  session, not in the inbox.
