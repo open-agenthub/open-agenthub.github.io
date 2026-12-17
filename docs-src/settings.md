@@ -28,6 +28,34 @@ Your identity at your OIDC provider is not affected: signing in again starts an 
 
 ## Interface
 
+### Theme
+
+Choose how the web app looks:
+
+- **System** (the default): follows your operating system's light or dark setting, and switches
+  with it while the page is open.
+- **Light** or **Dark**: always that theme, whatever the system says.
+
+The theme changes as soon as you pick it; there is nothing to save. Every page uses it, including
+the Workspace, the terminal, Files and changes, the browser pane, settings, administration and the
+sign-in page. Warnings (for example auto approve), errors and success messages keep their colours'
+meaning in both themes, and text meets the WCAG AA contrast ratio in both.
+
+The choice is stored in this browser, like the preferred interface: another browser or device
+starts with System until you choose there too. If the browser blocks site storage, the theme still
+applies for the current visit and Settings says that it could not be kept.
+
+Limits:
+
+- Agent CLIs in the terminal choose their own colours. The terminal raises any text colour that
+  would be too faint on its background, but a CLI that paints its own background blocks (for
+  example a dark diff) still paints them. Many CLIs have their own light/dark setting.
+- A diagram in the conversation is drawn in the theme that was active when it appeared, and keeps
+  it until the conversation is opened again.
+- Pages inside the browser pane and HTML files previewed in Files are shown as they are.
+
+### Preferred interface
+
 Choose the **Preferred interface** for your sessions and the new-session dialog:
 
 - **Workspace**: conversation, tasks and tools in one view (the default). See [Workspace](/workspace).
