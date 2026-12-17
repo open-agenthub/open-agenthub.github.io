@@ -114,8 +114,8 @@ never reaches another user's sessions, except shared ones in the Enterprise Edit
 | `agent_send` | Sends a message or task of up to 4,000 characters. `to` is a session id or a unique title. |
 | `agent_inbox` | Fetches new messages, up to four per call. `waitSeconds` (up to 60) waits for new ones. |
 
-By default a message waits in the receiver's inbox until the receiver calls `agent_inbox`.
-Two flags change that:
+For a normal message, call `agent_send` with the destination and message text. The
+receiver’s runtime determines when it picks up the message. Two flags change the timing.
 
 - **`priority: true`** pushes the message straight into the receiver's running agent.
 - **`interrupt: true`** first stops the receiver's current work, then pushes the message.
@@ -128,12 +128,16 @@ The result's `deliveredVia` says where the message ended up:
 | `inbox` | Stored. The receiver reads it with `agent_inbox`. A priority message also ends up here when it could not be pushed, for example because the receiver is not running. |
 | `injected` | Typed or written straight into the running agent |
 | `mod` | Handed to Claude Code's fleet mod, which adds it to the running turn or submits it as the next prompt |
-| `next_turn` | Accepted by the pod and handed over when the receiver's current turn ends |
+| `next_turn` | Queued for the next turn, which can start immediately at an idle prompt |
 
-How a message is delivered depends on the receiver's runtime and mode. Interactive Codex
-and OpenCode sessions get even normal messages at the end of their turn. In autonomous
-sessions without the Claude mod, messages wait in the inbox. Delivery does not guarantee that
-the receiving model acts on the message.
+In both editions, an interactive Codex or OpenCode session can pick up a normal
+message as soon as its empty prompt is ready, including after **Resume** or automatic
+recovery. You can leave the terminal closed. You don’t need to press Enter or use priority.
+If the agent is working, the message waits for the turn to finish. A draft or an open
+menu can delay delivery so the message doesn’t overwrite your input.
+
+In autonomous sessions without the Claude mod, messages wait in the inbox. Delivery
+doesn’t guarantee that the receiving model acts on the message.
 
 ### The ✉ Messages panel
 
@@ -151,6 +155,9 @@ Dismissing a tile only hides it in your browser. The agent still receives the me
 | `account_switch` | Moves this session or a running descendant to another stored account. The agent restarts with that login and resumes its conversation. |
 | `secrets_list` | Names this session's secrets and where to find each, as an environment variable or a file in `~/.secrets`. Never the values. |
 | `secret_request` | Asks you for a secret the agent needs. You enter the value in the web app. The agent never sees it in the conversation. |
+| `decision_request` | Asks you to decide: a question, options or free text, context, urgency and an optional deadline. Waits for your answer and returns it with who answered. See [Needs you](/needs-you). |
+| `decision_wait` | Keeps waiting for a decision that was still open when `decision_request` returned |
+| `decision_cancel` | Withdraws a decision request the agent no longer needs |
 
 The Workspace keeps earlier turns above a **Conversation cleared** line, and memory and
 skills stay. `context_clear` works with Claude, Codex (`/clear`) and OpenCode (`/new`). Not
