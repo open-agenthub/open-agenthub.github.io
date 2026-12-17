@@ -43,8 +43,20 @@ session started with `!new`. Its thread opens at once.
   The message then shows the decision and who clicked. A prompt expires after about 30
   minutes. After that, answer in the web terminal.
 
-A reply to a session that is not running gets "Session is not running — cannot deliver the
-reply."
+### Continue a finished run
+
+Reply with text in the thread of an autonomous session that succeeded or failed.
+The owner or a recognised Collaborator with write access can restart it. Slack
+confirms the restart privately. The session switches to interactive mode, resumes
+its saved conversation when available and receives your text as the first prompt.
+Several quick replies share one restart.
+
+Replying to a finished scheduled run starts a fresh interactive copy. The schedule
+stays in place. Replies to the schedule within three minutes use that copy.
+
+Only text is supported. Resume paused sessions in the web app. The Enterprise
+licence, allowed agents, usage and running-session limits still apply. If delivery
+is uncertain, check the session before sending the same message again.
 
 ### Who can answer
 

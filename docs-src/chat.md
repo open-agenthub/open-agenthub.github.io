@@ -132,6 +132,22 @@ Plain messages are typed into a session's terminal. The session is chosen in thi
 `/use` keeps its choice even when other sessions post. `/new` moves an existing `/use` choice
 to the session it just started.
 
+### Continue a finished run in Telegram
+
+In your linked private chat, reply to the bot's completion message with text. As
+the owner you can continue an autonomous session after success or failure. The bot
+confirms the restart, switches the session to interactive mode and delivers your
+text when the agent is ready. It resumes the saved conversation when available.
+Several quick replies share one restart.
+
+For a scheduled run, the bot starts a fresh interactive copy. The schedule stays in
+place. Replies to the schedule within three minutes use that copy.
+
+Group chats cannot restart sessions. Use your private chat or the web app. Resume
+paused sessions in the web app. Only text is supported. Running-session and usage
+limits and the administrator's agent settings still apply. If delivery is uncertain,
+check the session before sending the same message again.
+
 ### Deleted sessions
 
 When a session is deleted, its chat links are removed. A message meant for it gets a reply
