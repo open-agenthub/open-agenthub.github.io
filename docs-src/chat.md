@@ -4,12 +4,9 @@ Telegram and Signal notify you when a session waits for input or finishes, and l
 reply, approve permission prompts and start new sessions from your phone. Both are part of
 the free core — [Slack](/slack) is an Enterprise feature.
 
-A session shows up in chat only after one of its hooks reports that it is waiting for input.
-That happens in **interactive** Claude, Codex, Cursor and OpenCode sessions. Autonomous and
-scheduled sessions do not wait for input, so they never open a conversation on their own.
-The exception is a session you started from the chat with `/new`. **OpenClaw sessions never
-show up in chat** because OpenClaw has no hook for it. Cursor sessions show up, but their
-permission prompts are not sent to chat: Cursor decides approvals from its own allowlist.
+Interactive Claude, Codex, Cursor and OpenCode sessions can ask for input in chat.
+Cursor handles permissions with its own allowlist. OpenClaw has no interactive turn
+hook. Signal still needs a conversation before it can announce the end of a session.
 
 **Edition:** Community · **Who:** the operator enables the bots; each user links their own chat.
 
@@ -91,6 +88,26 @@ Each user links themselves: **Settings → Notifications → Telegram notificati
 Generate link code**, then click **Open in Telegram**, or send `/link <code>` to the bot
 directly. The code expires after 10 minutes.
 
+### Completion messages
+
+Leave **Send me Telegram notifications** checked to hear when your autonomous or
+scheduled runs finish, even if they never asked a question. This includes OpenClaw.
+AgentHub uses your linked chat or the session topic. Sharing a session does not
+subscribe anyone else. To stop Telegram updates, clear the checkbox and save.
+[Slack](/slack) has its own switch.
+
+When you reply in Telegram and the interactive agent finishes a turn without
+answering through the relay, look for a short update after a few seconds. It gives
+the session name, **done**, **failed** or **waiting for you**, a failure reason
+when applicable, and a link if your operator configured the web address. When
+available, the summary uses the last nonempty line of the assistant's answer,
+masked for session secrets and shortened to 200 characters. Open the session
+to read the full answer.
+
+Rapid updates can arrive together as one notice. A successful answer through
+the same relay replaces the notice. AgentHub cannot detect messages sent with
+an agent's own bot token or through an external API, so you may receive both.
+
 ### Per-session forum topics
 
 Optional, and worth it if you run several sessions at once. Create a Telegram group, turn
@@ -131,6 +148,22 @@ Plain messages are typed into a session's terminal. The session is chosen in thi
 
 `/use` keeps its choice even when other sessions post. `/new` moves an existing `/use` choice
 to the session it just started.
+
+### Continue a finished run in Telegram
+
+In your linked private chat, reply to the bot's completion message with text. As
+the owner you can continue an autonomous session after success or failure. The bot
+confirms the restart, switches the session to interactive mode and delivers your
+text when the agent is ready. It resumes the saved conversation when available.
+Several quick replies share one restart.
+
+For a scheduled run, the bot starts a fresh interactive copy. The schedule stays in
+place. Replies to the schedule within three minutes use that copy.
+
+Group chats cannot restart sessions. Use your private chat or the web app. Resume
+paused sessions in the web app. Only text is supported. Running-session and usage
+limits and the administrator's agent settings still apply. If delivery is uncertain,
+check the session before sending the same message again.
 
 ### Deleted sessions
 
