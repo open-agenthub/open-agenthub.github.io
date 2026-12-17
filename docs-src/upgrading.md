@@ -268,6 +268,23 @@ state; stored objects remain. Watch for the warning in the `helm upgrade` output
 
 Deploy the new backend and frontend. Running sessions need no runtime update.
 
+### 1.32.0
+
+- **Back up before upgrading** (database and object storage) if you want to keep long session
+  histories as they are. With `agent.historyTrimExisting` on (the default), the backend trims
+  every stored session history longer than `agent.historyMaxMiB` (8 MiB) to its newest part.
+  It starts two minutes after start-up and repeats daily. The older messages of those sessions
+  can no longer be shown in the Workspace, in shared links, through the API or in the MCP tools.
+  Raising the limit later does not bring them back.
+- Not cut: the agent's own conversation in the session's saved state. Resume continues with the
+  whole conversation, and so does [continuing a session locally](/local-sessions). The terminal
+  history was already limited to 1 MB and is unchanged.
+- To keep stored histories untouched, set `agent.historyTrimExisting=false`. Since 1.31.1, they
+  are shown only up to the limit anyway.
+- Restart running sessions to get the new runtime images. Sessions on a custom image built from
+  an older runtime resume correctly, but cannot recover the last turns their saved state missed
+  from a trimmed history.
+
 ### Archive cleanups after 1.3.0 and 1.4.0
 
 Releases up to 1.3.0 could store provider login data in session state archives in object storage:

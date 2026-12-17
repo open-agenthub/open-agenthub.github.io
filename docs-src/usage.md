@@ -97,8 +97,9 @@ With an Enterprise licence, admins set limits under **Settings → Usage limits 
 
 - **Global limit**: an amount per user and month that applies to everyone.
 - **Per-user and per-group limits**: choose **user** or **group**, enter the username or group
-  name and the amount, then click **Add**. Groups come from your OIDC provider's groups claim
-  (see [Administration](/admin#groups-from-the-oidc-token)).
+  name and the amount, then click **Add**. For a group, pick it from the suggestions: an AgentHub
+  group is keyed `agenthub:<name>`, an identity-provider group by its plain name (see
+  [Groups](/admin#groups)).
 
 For each user, the **strictest** limit wins: the lowest of the global limit, the limits of their
 groups, their own user limit and their personal limit. Each limit applies to that user's own spend;

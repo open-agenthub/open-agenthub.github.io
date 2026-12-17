@@ -14,6 +14,14 @@ sharing roles or grant access to failure details beyond the session's existing p
 A failure status does not reconstruct missing native state or workspace files. Preserve
 needed files before deleting the session.
 
+### Sessions did not come back after an outage
+
+Sessions come back on their own after a node or server outage; see
+[After a server or node outage](/sessions#after-a-server-or-node-outage). A session that stays
+**Paused** with *Paused after an interruption* shows why the hub gave up, for example a usage limit or
+a restart that kept failing. Fix the cause and press **Resume**. A session that shows **Failed**
+ended on its own before or during the outage and is not restarted automatically.
+
 ## Helm
 
 ### Backend remains unready after a node restart
@@ -145,6 +153,13 @@ model response that never finished, and on a model service it could not reach. A
 **No progress for N min** with an **Interrupt** button. Click it, or press Esc in the terminal:
 in our tests the turn stopped, and once the CLI was ready again it took the waiting messages. See
 [A turn that makes no progress](/workspace#a-turn-that-makes-no-progress).
+
+### The terminal looks connected but nothing moves
+
+The page replaces a connection when the browser comes back online, when the tab becomes visible after a minute or more, and after a suspended page resumes;
+see [When the connection drops](/workspace#when-the-connection-drops). If the network changed
+while the tab stayed in front and the browser did not notice, switching to another tab and back
+after a minute, or reloading the page, starts a new connection.
 
 ## Provider login
 

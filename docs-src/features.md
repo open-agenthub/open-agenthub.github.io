@@ -43,12 +43,15 @@ Roles used on these pages:
 | Feature | Edition | Who | Page |
 | --- | --- | --- | --- |
 | Workspace and Terminal views | Community | Owner, Collaborator | [Workspace](/workspace#workspace-or-terminal) |
+| Light and dark theme, following the system by default | Community | Every user | [Settings](/settings#theme) |
 | Composer: slash commands, suggestions, attachments | Community | Owner, Collaborator | [Workspace](/workspace#the-composer) |
 | Pending messages, Send now, Interrupt and send, queue | Community | Owner, Collaborator | [Workspace](/workspace#messages-that-wait) |
 | Messages panel for messages between sessions | Community | Owner | [Workspace](/workspace#messages-from-other-sessions) |
 | Changes view (Git diff) | Community | Owner, Collaborator, Viewer | [Workspace](/workspace#files-changes-and-the-browser) |
 | Agent questions, “Question open” marker | Community | Owner, Collaborator | [Questions and approvals](/questions-approvals#questions-from-the-agent) |
 | Permission requests: allow, allow always, deny | Community | Owner | [Questions and approvals](/questions-approvals#permission-requests) |
+| Decision requests from agents (`decision_request`), answered in the web app, Telegram or Slack | Community; Slack Enterprise | Owner, Collaborator | [Needs you](/needs-you) |
+| Needs you inbox: decisions, approvals, questions and failures of all sessions | Community | Owner, Collaborator | [Needs you](/needs-you#the-inbox-on-the-home-page) |
 | Auto approve | Community | Owner | [Auto approve](/auto-approve) |
 | Sign in to an agent provider | Community | Owner | [Provider login](/provider-login) |
 
@@ -57,6 +60,7 @@ Roles used on these pages:
 | Feature | Edition | Who | Page |
 | --- | --- | --- | --- |
 | Share a session with a named user, as Viewer or Collaborator | Enterprise | Owner | [Sharing](/sharing#share-with-a-named-user) |
+| Share a session with a group (AgentHub or identity provider), as Viewer or Collaborator | Enterprise | Owner | [Sharing](/sharing#share-with-a-group) |
 | Share links with role and expiry | Enterprise | Owner | [Sharing](/sharing#share-links) |
 | Child sessions inherit the parent's share | Enterprise | Owner | [Sharing](/sharing#child-sessions-inherit-the-share) |
 | Share a whole project with a user or group | Enterprise | Project owner | [Sharing](/sharing#share-a-whole-project) |

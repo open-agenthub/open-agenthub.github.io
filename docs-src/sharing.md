@@ -1,8 +1,8 @@
 # Sharing a session
 
 Sharing lets other people open a session you own: they follow what the agent does and, if you
-allow it, type into it as well. You can share one session with a named user, hand out a secret
-link, or share a whole project, so that every session in it opens for a user or a group. Child
+allow it, type into it as well. You can share one session with a named user or a group, hand out
+a secret link, or share a whole project, so that every session in it opens for a user or a group. Child
 sessions follow their parent's share. You stay the owner either way: settings, lifecycle and
 sharing remain yours.
 
@@ -76,6 +76,48 @@ shared with this account".
 To turn them off, set `sharing.userSuggestionsEnabled: false` in the chart (default `true`).
 Owners then have to enter the exact username or email.
 
+## Share with a group
+
+In the same **Share session** dialog, the field also offers the groups you belong to. They are
+listed as soon as you click into the field and narrowed as you type, each with its source:
+**ops · AgentHub** for a group created in the admin area, **ops · identity provider** for a group
+from your sign-in. See [Groups](/admin#groups).
+
+1. Click into the field and select a group (or type part of its name first). The line below the
+   field then reads "Selected group …".
+2. Choose **Viewer** or **Collaborator** and click **Add**.
+
+Everyone in that group opens the session with that role, people who join the group later
+included. A share names exactly one group: two groups with the same name are different groups,
+so a share for **ops · AgentHub** gives nothing to members of **ops · identity provider**, and the
+other way round. Text you type without selecting a suggestion is always treated as a username,
+never as a group.
+
+The dialog lists group shares with a **#** avatar, the group's name and its source. Change the role
+or pick **Remove** there; you can remove a group share even after you have left the group.
+
+Access follows membership, on every request:
+
+- Someone removed from an AgentHub group loses the session on their next request.
+- Deleting an AgentHub group removes its session shares. A group created again under the same name
+  starts empty.
+- For an identity-provider group, the change applies when the hub next reads the member's groups
+  (at most every 5 minutes by default). If the provider cannot be reached for longer than
+  `ee.groups.maxStaleMinutes` (60 by default), the member's identity-provider groups are dropped
+  and the session closes until the provider answers again.
+
+You can only pick groups you belong to, so you cannot hand a session to a group you have nothing to
+do with. People who share a session with you through a group find it under
+[Shared with me](#shared-with-me), marked "via group …", and get the same desktop notification as
+for any other share. The [MCP restrictions](#mcp-restrictions-for-the-whole-session) apply to them
+as to everyone else.
+
+Group shares are managed only in the web app. Personal API tokens and the MCP tools cannot create
+or change them; members can still reach the session through both.
+
+Not tested: a real external identity provider. Groups were read from a local test provider's
+userinfo endpoint, with real signed tokens.
+
 ## Share links
 
 Under **Share by link**, pick the link's role in **Link role** and, optionally, an expiry date,
@@ -129,8 +171,11 @@ you belong to are listed as soon as you click into the field:
 
 - The share opens every session of yours in the project, including sessions created later and
   their child sessions, even children outside the project.
-- **Group** offers only identity-provider groups you belong to. Recipients' group membership is
-  updated each time they sign in.
+- **Group** offers only groups you belong to, identity-provider and AgentHub groups alike, each
+  shown with its source (for example **finance · AgentHub**). Two groups with the same name are
+  different groups; the share goes to the one you picked. Identity-provider memberships are read
+  again every few minutes; a change to an AgentHub group applies on the member's next request.
+  See [Groups](/admin#groups).
 - A share on a single session adds to the project share, never reduces it. To keep someone out
   of one session, move it out of the project.
 - Removing a project share, moving a session out of the project or deleting the project closes
@@ -140,14 +185,30 @@ you belong to are listed as soon as you click into the field:
 Project shares are managed only in the web app. Personal API tokens and the MCP tools cannot
 create or change them, but recipients can still reach the sessions through both.
 
-Not tested: group shares with a real OIDC provider. Group membership was simulated in testing.
+Not tested: group shares with a real external identity provider. Groups were read from real signed
+tokens of a local test provider.
 
 ## "Shared with me"
 
-Sessions shared with you, directly or through a project, appear in the sidebar and on the
-**Sessions** page in the group **Shared with me**. Child sessions are nested under their parent
-("child of …"). Each row shows your role, the owner ("by …") and, where it applies, "via project
-…". The list updates every five seconds.
+Sessions shared with you, directly, through a group or through a project, appear in the sidebar, on Home and on
+the **Sessions** page in the group **Shared with me**. Child sessions are nested under their
+parent ("child of …"). Each row shows your role, the owner ("by …"), the repository and, where it
+applies, "via group …" or "via project …". With **Group by → Repository** a shared session sits under its
+repository like your own.
+
+The list updates every five seconds without a reload: a new share appears, and a revoked one
+disappears, while the page is open.
+
+**Search (Ctrl+K / ⌘K)** finds shared sessions by title, repository, the person who shared them
+and the project they were shared through. A shared result says "shared by …" under its title;
+see [Find sessions](/projects#find-sessions).
+
+**Desktop notification:** if you turned on desktop notifications under **Settings →
+Notifications**, your browser tells you when someone shares a session with you ("alice shared
+session … with you") while the tab is in the background. A project share gives one notification
+for the project, not one per session, and a later session in an already shared project gives
+none. Clicking the notification opens the session. With the tab in the foreground there is no
+extra notice; the session appears in the list.
 
 Status filters such as **Question open** and **Waiting** find shared sessions for every role.
 **Needs you** on Home and the **SESSIONS** badge count a shared session only if you are
