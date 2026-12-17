@@ -118,6 +118,7 @@ but cannot be resumed and have no history.
 | `s3.publicUrl` | empty | Leave empty to stream browser uploads and downloads through the API. |
 | `agent.storageEgress.cidrs` | `[]` | Destination networks for external storage reached **by DNS name on a port other than 80 or 443**. |
 | `agent.extraEgressPorts` | `[]` | Extra TCP ports session pods may reach, to **any** destination. Ports 53, 80, 443 and 22 are always open. |
+| `trustedCa.pem` | empty | Inline PEM CA bundle for the backend and all session workloads. Use it alone or leave it empty to reference existing maps. See [Your organisation’s CA](/trusted-ca). |
 | `agent.trustedCaConfigMap` | empty | ConfigMap in the sessions namespace with your organisation's PEM CA bundle under `ca.crt`. Trust is configured for the agent container, the repository clone, helper containers and the integrated browser, in addition to the public roots of `agent.gitCloneImage`; images or tools that ignore these settings are not covered. See [Your organisation's CA](/trusted-ca). Applies when a session pod, browser or helper starts. |
 
 Session pods talk to object storage directly. The chart opens the bundled store and an external
@@ -175,6 +176,8 @@ expires the Admin license page warns (default `7`, range `0`–`365`). Zero warn
 It does not change entitlement validity or report frequency. See [renewal health](/admin#check-renewal-health).
 
 ## Backend private CA trust
+
+To share one bundle with sessions and the integrated browser, use [`trustedCa.pem`](/trusted-ca).
 
 `backend.trustedCaConfigMap` defaults to empty (runtime trust unchanged). Set it to an
 existing ConfigMap in the release namespace with a PEM bundle at `ca.crt` to trust a
