@@ -12,6 +12,9 @@ bookmark or share a link to it.
 
 ## Profile
 
+Open it from your name and avatar at the bottom left of the sidebar (or the avatar on the
+collapsed sidebar). **⚙** next to it opens Settings, **⎋** signs you out.
+
 Your display name, email and the username you are **Signed in as**, with **Sign out**. **About**
 shows the running Open AgentHub version, with links to the source and the documentation.
 
