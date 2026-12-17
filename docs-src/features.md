@@ -43,6 +43,7 @@ Roles used on these pages:
 | Feature | Edition | Who | Page |
 | --- | --- | --- | --- |
 | Workspace and Terminal views | Community | Owner, Collaborator | [Workspace](/workspace#workspace-or-terminal) |
+| Light and dark theme, following the system by default | Community | Every user | [Settings](/settings#theme) |
 | Composer: slash commands, suggestions, attachments | Community | Owner, Collaborator | [Workspace](/workspace#the-composer) |
 | Pending messages, Send now, Interrupt and send, queue | Community | Owner, Collaborator | [Workspace](/workspace#messages-that-wait) |
 | Messages panel for messages between sessions | Community | Owner | [Workspace](/workspace#messages-from-other-sessions) |
