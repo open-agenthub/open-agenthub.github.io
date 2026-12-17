@@ -46,9 +46,11 @@ model is also stored with the session, so a later restart stays on it.
 
 ### OpenCode on restricted networks
 
-You can switch models without opening access to the npm registry. OpenCode checks its
-local cache for the plugin SDK in `~/.config/opencode` and `~/.opencode` so the next
-prompt can proceed even when the registry is unreachable. If the cache is empty, the
+OpenCode's two background installs of its plugin SDK, in `~/.config/opencode` and
+`~/.opencode`, run offline, so they no longer hold up the next prompt when the npm
+registry is slow or unreachable. An existing `.npmrc` in these folders is kept; npm in
+the workspace and OpenCode plugins you add yourself still use the registry as configured.
+Other waits at start or from npm are not covered. If the cache is empty, the
 CLI may log a background install warning. The built-in approval plugin works without
 the SDK.
 
