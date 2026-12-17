@@ -141,6 +141,13 @@ model response that never finished, and on a model service it could not reach. A
 in our tests the turn stopped, and once the CLI was ready again it took the waiting messages. See
 [A turn that makes no progress](/workspace#a-turn-that-makes-no-progress).
 
+### The terminal looks connected but nothing moves
+
+The page replaces a connection when the browser comes back online, when the tab becomes visible after a minute or more, and after a suspended page resumes;
+see [When the connection drops](/workspace#when-the-connection-drops). If the network changed
+while the tab stayed in front and the browser did not notice, switching to another tab and back
+after a minute, or reloading the page, starts a new connection.
+
 ## Provider login
 
 ### `/login` is unavailable in the Workspace interface
