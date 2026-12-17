@@ -55,7 +55,8 @@ repositories and prompts you trust while credentials are present.
 | **Secrets** | Which stored [secrets](/secrets) this session receives. |
 | **Repositories** | One or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
 | **Auto-delete** | Delete the session on its own after a number of hours or days, counted from its start or from its last activity. |
-| **Advanced** | Tool policy, [MCP servers](/mcp-servers), container image, resources, **Run as root**, **Auto approve**. |
+| **Advanced** | Tool policy, [MCP servers](/mcp-servers), container image, resources, **Run as root**. |
+| **Auto approve** | New sessions run tools without asking by default. Clear this before starting to review requests. |
 
 ### Tool policy for unattended sessions
 
@@ -66,9 +67,8 @@ Codex and the others; Cursor has no shell list). Empty fields allow nothing in t
 When **Auto approve** is on, the allow list is a head start, not a boundary: a tool that is not on
 it becomes an approval request, which auto approve then answers. With auto approve off, a tool
 outside the allow list waits for your approval in the web app or in [chat](/chat); if nobody
-answers before the wait ends, it is denied. Nobody watches an unattended session, so tick
-**Auto approve** when it should not stop on such a request. Sessions created through the API or
-an MCP client without an explicit choice get auto approve on for Autonomous and Scheduled mode.
+answers before the wait ends, it is denied. Check who will answer before turning auto approve off
+for an unattended session. When API and MCP callers omit the choice, all modes use the instance default.
 See [Auto approve](/auto-approve).
 
 The hub's own tools that only read the session's state or clean up after it do not need to be on
