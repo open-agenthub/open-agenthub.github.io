@@ -151,6 +151,8 @@ The API key, rotation and GitOps setup are described in [Upgrading](/upgrading#i
 | `agent.minCpu` / `agent.minMemory` | `50m` / `256Mi` | Smallest request a session may ask for. A new session requests 500m CPU and 1Gi memory unless its owner changes that. |
 | `agent.stalledTurnNoticeMinutes` | `20` | After this many minutes without observed progress signals, the Workspace says a Codex turn may be stuck and offers Interrupt ([details](/workspace#a-turn-that-makes-no-progress)). `0` turns off this notice. Codex sessions only for now; applies to sessions on the new runtime (from 1.26.0). |
 | `agent.stalledTurnInterruptMinutes` | `60` | After this many minutes without observed progress signals, an autonomous or scheduled Codex run is interrupted and ends as failed; this can also stop legitimate quiet work. Interactive sessions are never interrupted by this watcher. `0` turns off the automatic interruption. Codex sessions only for now; applies to sessions on the new runtime (from 1.26.0). |
+| `agent.historyMaxMiB` | `8` | MiB of each session's transcript kept as its readable history in the [Workspace](/workspace#the-conversation), shared links, the API and the MCP tools (1–64; 8 MiB is about 1,400 messages). Pods upload only this newest part, and the backend reads no more than this. Larger values cost the backend memory on every read: at 8 MiB and the default 512 Mi backend limit, eight people opening a long session at once peaked at about 430 MB. Lowering it trims stored history further; raising it later does not bring trimmed history back. The agent's own state, which resume uses, is never cut. |
+| `agent.historyTrimExisting` | `true` | Trims stored histories above `historyMaxMiB` to their newest part: two minutes after the backend starts, then daily, one replica at a time. Sessions with a running pod or a schedule are skipped and retried. Each trimmed session is logged. `false` keeps stored copies as they are; they are still shown only up to `historyMaxMiB`. |
 | `maxRunningSessionsPerOwner` | `50` | Concurrent non-terminal sessions per user. More are refused with HTTP 429. |
 | `agent.allowRootSessions` | `true` | Lets users run a session as root, to install tools. It needs Pod Security "baseline" on the sessions namespace; set `false` to allow "restricted". |
 | `agent.allowCustomImage` | `true` | Lets users pick their own container image per session. |
@@ -168,6 +170,12 @@ The API key, rotation and GitOps setup are described in [Upgrading](/upgrading#i
 | `mcp.publicUrl` | empty | External HTTPS origin of that endpoint. Empty means it is derived from `ingress.host`. |
 | `sharing.userSuggestionsEnabled` | `true` | Enterprise. The share dialog suggests users after two typed characters. `false` allows only an exact username or email. |
 | `ee.admins` | empty | Comma-separated usernames that are always admins. With OIDC, set at least one: nobody is an admin by default. See [Administration](/admin#designating-the-first-admin). |
+| `ee.groups.source` | `accessToken` | Where identity-provider groups are read from: `accessToken`, `idToken` or `userinfo`. Anything else fails the install. See [Groups](/admin#groups). |
+| `ee.groups.claim` | `groups` | The top-level claim that holds the groups. |
+| `ee.groups.refreshSeconds` | `300` | How often a user's groups are read again (at most). |
+| `ee.groups.userinfoTimeoutSeconds` | `5` | How long a userinfo call may take. |
+| `ee.groups.userinfoEndpoint` | empty | Overrides the userinfo endpoint from your provider's discovery document. |
+| `ee.groups.maxStaleMinutes` | `60` | How long the last identity-provider groups stay in force while the source cannot be read. `0` drops them at the first failure. |
 
 ## Licence report warning
 
