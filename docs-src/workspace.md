@@ -201,6 +201,61 @@ A configured endpoint takes precedence. Service failures never switch users
 to browser recognition. To hide the microphone, clear the endpoint and set
 the browser option to false. Reload Workspace after configuration changes.
 
+### Run the bundled speech service
+
+The chart can run a speech-to-text service inside your cluster, so recordings
+never leave it and you operate no separate server. It is off by default.
+
+```yaml
+dictation:
+  bundled:
+    enabled: true
+```
+
+This starts a whisper.cpp server next to the backend and points dictation at
+it; leave `dictation.endpoint` empty, the chart refuses both at once. On first
+start the pod downloads the model (about 490 MB for the default `small`) into
+a 2 GiB volume and checks it against a pinned checksum, so the first start
+takes a few minutes. Only the backend can connect to the service. The
+recording is converted in memory and deleted after the request; nothing is
+written to disk and no transcript is logged.
+
+| Model | CPU limit | Memory limit | 20 s of speech | Quality |
+|---|---|---|---|---|
+| `small` (default) | 2 | 1Gi | about 6–8 s | reliable in German and English |
+| `small` | 4 | 1Gi | about 4 s | same |
+| `base` | 1 | 512Mi | about 4 s | English good, about one German word in five wrong |
+
+Measured on a laptop-class CPU and, for the default, on a cloud CI runner;
+server cores are often slower per core.
+Larger models are more accurate but too slow on CPU for dictation.
+
+```yaml
+dictation:
+  bundled:
+    enabled: true
+    model: base
+    resources:
+      requests: { cpu: 500m, memory: 512Mi }
+      limits: { cpu: "1", memory: 512Mi }
+```
+
+The service transcribes one recording at a time. When several people dictate
+at once, later recordings wait; a request that waits longer than 45 seconds
+fails and the user can try again. If that happens, raise the CPU limit first.
+More than one replica needs `persistence.accessMode: ReadWriteMany` or
+`persistence.enabled: false`.
+
+**Without internet access**, the model download needs HTTPS to the model
+host. Set `dictation.bundled.modelUrl` to an HTTPS mirror of the same file, or
+set `downloadModel: false` and copy `ggml-small.bin` (or `ggml-base.bin`) into
+the `agenthub-speech-models` volume yourself. For any other model, set
+`model`, `modelUrl` and `modelSha256`. For a GPU node, set `image` to a CUDA
+build of the server, add the GPU to `resources`, and set `nodeSelector` and
+`tolerations`; this setup was not measured.
+
+The bundled service is part of both editions.
+
 ## Messages that wait
 
 When the agent is busy, a message you send is shown as pending until the agent takes it:
