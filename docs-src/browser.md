@@ -10,6 +10,9 @@ operators enable it and size it
 
 ## Starting a browser
 
+New browser sessions hide the startup warning about command-line flags. You do not need to
+change any settings. This applies only to the integrated browser. Certificate warnings still appear.
+
 There is no start button. Ask the agent to open a page, and it calls `browser_start` itself. While
 the browser pod comes up, the pane says *Preparing browser…* and *The agent requested a browser.
 It appears here automatically.* Once it runs, the pane opens beside the conversation and the
