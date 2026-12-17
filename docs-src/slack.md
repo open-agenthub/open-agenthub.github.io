@@ -30,8 +30,24 @@ As on Telegram and Signal, only some sessions report that they are waiting:
 | Cursor | yes, in interactive sessions (generic text) | no, Cursor uses its own allowlist |
 | OpenClaw | never | no |
 
-Autonomous and scheduled sessions never open a thread themselves. The exception is a
-session started with `!new`. Its thread opens at once.
+### Completion messages
+
+Autonomous and scheduled runs, including OpenClaw, send a completion even if
+the agent never asked a question. Look in the session thread, your configured
+Slack conversation or your DM. A new job summary does not use the instance
+fallback channel. Only the owner's notification settings are used. Sharing a
+session does not sign up collaborators or viewers.
+
+After you reply in a thread, an interactive agent with a turn hook can finish
+without answering there. AgentHub then posts **done**, **failed** or **waiting
+for you** with the title, a short assistant summary if available, the failure
+reason for failed jobs and a link when the web address is configured. Rapid
+updates are combined over a few seconds. A successful relay answer replaces
+the notice. A message sent through an agent's own bot token or external API
+cannot be detected, so a notice may arrive as well.
+
+To opt out, clear **Send me Slack notifications** in **Settings → Notifications**
+and save. This leaves [Telegram](/chat) unchanged.
 
 ## Answering in a thread
 
