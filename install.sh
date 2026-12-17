@@ -22,7 +22,7 @@ NAMESPACE="agenthub"
 CHART="${AGENTHUB_CHART:-agenthub/open-agenthub}"
 OBJECT_STORAGE="${AGENTHUB_OBJECT_STORAGE:-1}"
 CTX="${AGENTHUB_KUBE_CONTEXT:-}"
-K3S_VERSION="${AGENTHUB_K3S_VERSION:-v1.36.5+k3s1}"
+K3S_VERSION="${AGENTHUB_K3S_VERSION:-v1.36.8+k3s1}"
 
 say()  { printf '\033[1;33m[open-agenthub]\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31m[open-agenthub] ERROR:\033[0m %s\n' "$*" >&2; exit 1; }
