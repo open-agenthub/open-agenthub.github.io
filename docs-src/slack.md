@@ -86,6 +86,12 @@ Each user decides under **Settings → Notifications → Slack notifications**:
 - **Channel override**: a channel or DM id such as `C0123ABCD`, to use instead of your
   direct messages.
 
+Select **Save** to apply your choice to existing sessions too. If you change the
+channel, the next agent question starts a thread in the new conversation. A session
+started with `!new` uses the conversation where you started it until you change the
+override. Turning notifications off stops updates, including edits to earlier prompts.
+Use [Needs you](/needs-you) to check which requests still need an answer.
+
 The operator can also set a fallback channel (`ee.slack.channel`). It is used only for users
 whose account has no email and who set no override.
 
