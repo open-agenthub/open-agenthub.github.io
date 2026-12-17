@@ -161,6 +161,45 @@ reach …*. Errors such as *repository not found*, denied authentication or an u
 once. A connection that hangs instead of failing is not covered by the retry. Fix the repository in
 **Edit session** and resume.
 
+## After a server or node outage
+
+Sessions that were running when a node, the cluster or the whole server went down come back on
+their own. After the outage the hub notices that a session's pod is gone and starts the session
+again from its saved state, just as **Resume** would. The conversation continues where it was last
+saved, and the workspace is kept or cloned again exactly as it is on Resume. Meanwhile the session
+list shows **Restarting**, and the Workspace shows *Restarting after an interruption*.
+
+- **What is restarted:** interactive and autonomous sessions whose agent was running and had not
+  ended on its own.
+- **What is not restarted:**
+  - Sessions you paused.
+  - Sessions that finished or failed by themselves, for example an agent that crashed, was killed
+    or exited with an error.
+  - Sessions that ran out of memory: raise the memory limit and resume them.
+  - Sessions in the middle of an agent switch: that switch finishes or rolls back on its own.
+- **Retries:** if a restart does not succeed, the hub tries again with growing waits, five times
+  in total. After that, or right away when the hub refuses the start (a usage limit is reached, the
+  agent is no longer allowed, or no saved conversation exists), the session is left **Paused**. The
+  Workspace shows *Paused after an interruption* with the reason. Press **Resume** to try yourself.
+- **Long outages:** a session last heard from more than 72 hours ago is not restarted
+  automatically. It is left paused for you to resume.
+- **What is lost:** anything the agent did after its last saved state is not in the restored
+  conversation. State is saved every few minutes while the session runs, and on every pause.
+- **Scheduled sessions:** a run missed during the outage starts once after the cluster is back. It
+  is not started once per missed time. A run that the outage interrupted counts as failed, and the
+  next scheduled run starts normally.
+
+This works the same in Community and Enterprise, and with several backend replicas: only one
+replica restarts a given session. Administrators can tune the number of attempts, the waits and
+the 72-hour window with the backend settings under `AgentHub:InterruptionRecovery`:
+
+| Setting | Default |
+|---|---|
+| `MaxAttempts` | `5` (`0` turns automatic restarts off) |
+| `BaseDelaySeconds` | `30`, doubling after each attempt |
+| `MaxDelaySeconds` | `600` |
+| `WindowHours` | `72` |
+
 ## Helper containers
 
 An agent can start helper containers next to its session, for example a database for the
