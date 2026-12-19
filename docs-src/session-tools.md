@@ -141,7 +141,7 @@ doesn’t guarantee that the receiving model acts on the message.
 
 ### The ✉ Messages panel
 
-The **✉ Messages** button in a session's header shows a badge with the messages its agent
+The **⋯ → ✉ Messages** entry in a session's bar shows a badge with the messages its agent
 has not received yet. The panel lists them by kind (message, priority, interrupt), sender
 and time. While the session is live you can send it a message from there yourself.
 Dismissing a tile only hides it in your browser. The agent still receives the message.

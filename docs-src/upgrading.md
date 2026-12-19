@@ -185,7 +185,7 @@ What each release asks of an operator when upgrading to it. Releases not listed 
 beyond a normal `helm upgrade`. When you skip versions, apply the notes of every release in between.
 
 Many releases ship new agent runtime images. A running session keeps its old image until it
-restarts: use **Update now** in the session header, or pause and resume the session. With
+restarts: use **⋯ → Update now** in the session bar, or pause and resume the session. With
 `agent.autoUpdateRuntimeImages` on, idle interactive sessions are updated automatically.
 
 ### 1.0.0
