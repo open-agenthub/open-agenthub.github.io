@@ -52,7 +52,8 @@ with **Files** (and **Browser**) only.
 
 In the Workspace, **⌘ Terminal** in the conversation's toolbar (next to **Find in conversation…**)
 opens the agent's console in a drawer below the conversation, and **›_ Shell** opens a separate
-shell in the session's container. The shell is only offered to the session owner.
+shell in the session's container. The shell is only offered to the session owner. In a legacy chat session,
+**›_ Shell** sits in the composer's row with the other controls.
 
 The model, account and auto-approve controls sit together in the composer.
 
