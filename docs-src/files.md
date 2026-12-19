@@ -10,14 +10,14 @@ Collaborators of a shared session; Viewers read only
 
 ## Opening the Files pane
 
-Open the **⋯** menu in the session bar and choose **Files**. The pane opens beside the Workspace or Terminal, with the file
+Click **Files** in the session bar at the bottom (on a phone, **⋯ → Files**). The pane opens beside the Workspace or Terminal, with the file
 list on the left and a preview on the right. Drag the seam between the pane and the conversation
 to resize it (25 to 75 %), and close it with the **×** on its tab or Esc. On a phone the panes
 become tabs: **Files**, **Browser**, **Agent**.
 
 Your browser remembers whether you opened or closed Files for each session, even after
 you switch sessions or reload. If you close it, new files and presentations leave it closed.
-Choose **⋯ → Files** to see them. Clearing site data resets the choice.
+Click **Files** in the session bar to see them. Clearing site data resets the choice.
 
 Above the list, **Files** and **Changes** switch between the session's files and the per-file diff
 of the agent's work (see [Workspace](/workspace)).
@@ -29,6 +29,13 @@ of the agent's work (see [Workspace](/workspace)).
 | Files pane | **Upload**, or drop files anywhere in the pane |
 | Workspace composer | **＋** (*Attach files*), paste an image, or drag and drop |
 | Agent terminal | Paste an image: it is uploaded and its path is pasted into the CLI |
+| [Telegram](/chat#send-a-photo-or-document) | Reply privately to the bot with a photo or document as the owner |
+| [Slack](/slack#send-files-in-a-thread) | Attach files to a session thread reply as the owner or a Collaborator (Enterprise) |
+
+For chat replies, send a format the hub can verify from its contents, such as a
+JPEG, PNG or PDF. Use the Files pane for other formats such as ZIP archives.
+Chat uploads count towards the same session quota. If the bot reports a failed
+delivery, check Files before resending. A file may already have arrived.
 
 Composer attachments are sent with your next message, so the agent sees them as part of the turn.
 In the terminal, Claude Code, Codex, OpenCode and OpenClaw turn the pasted path into an image of
