@@ -35,6 +35,7 @@ header above the session. The bar shows:
 - **Files**, and **Browser** while the agent's browser runs, each opening or closing its pane in
   one click,
 - **Pause** or **Resume**, and **↗ Share** (owner),
+- **⚠** with a count when the session has problems (see below),
 - the **⋯** menu.
 
 The session's title and status are also in the sidebar. On narrower windows the bar shows the
@@ -65,6 +66,26 @@ keys move between its entries.
 
 A Viewer, and anyone opening a share link, sees the view switch, a **Read-only** mark, **Files**
 (and **Browser**), and the **⋯** menu with the session's details.
+
+### Session problems
+
+A warning triangle (**⚠** with a count) in the bottom bar shows how many problems are current. Select it to
+read them, or press Enter while it has focus; Esc returns to the bar.
+
+- **State not saved** appears only for people who can manage the session. A privacy check
+  found sign-in data or could not finish. Keep the session running until the warning clears.
+  If you pause, restart, update, change the account, convert or move the session while this
+  warning is active, you're asked to confirm. **Cancel** leaves the session alone; the other
+  button is named after the action (for example **Pause anyway**) and may lose progress since the
+  last successful save. Live model changes need no confirmation.
+- **Provider replacement pending** means input is waiting for the handover. The owner
+  can select **View replacement** to check progress.
+- **Context handover delayed** means the new conversation has yet to receive the previous
+  context. Select **Check agent terminal** to see what the agent is waiting for.
+
+The warning indicator is available in Community and Enterprise. On a shared session,
+Viewers and Collaborators can see input and handover problems without gaining management
+controls. Save warnings depend on the session status received in this browser tab.
 
 ### The sidebar
 
