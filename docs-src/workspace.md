@@ -21,15 +21,10 @@ bar, without restarting the agent.
 
 ## The session bar
 
-The bar above the conversation is a single slim row on desktop and tablet widths, with the title
-and the session's details on one line; on a phone it uses two rows (title and **⋯** first, the
-controls below). It always shows:
-
-- the session's title and status,
-- a small dot for the connection to the agent; hover it, or read it with a screen reader, for
-  the words (*connected*, *connecting…*, *disconnected*),
-- the **Workspace / Terminal / Shell** switch,
-- **Pause** or **Resume**, and **Share** (owner).
+The bar at the bottom of the session lets you switch between **Workspace** and **Terminal**.
+Owners can also open **Shell**, **Pause** or **Resume** the session and **Share** it.
+On a phone, open **⋯** for Pause, Resume, Share, Files and Browser. Tap the session name
+beside **☰** to open navigation. On larger screens, Files and Browser have their own buttons.
 
 Everything else is in the **⋯** menu at the end of the bar:
 
@@ -37,18 +32,35 @@ Everything else is in the **⋯** menu at the end of the bar:
 | --- | --- |
 | **Account** — the login the session runs on; see [Provider logins](/provider-login#several-accounts-per-provider) | Owner, subscription sessions with several logins |
 | **Switch provider…** — see [Switch provider](/provider-switching) | Owner |
-| **Files**, and **Browser** while the agent's browser runs | Everyone who can open the session |
+| **Files** and **Browser** on narrow screens | Everyone with access to the pane |
 | **✉ Messages** | Owner |
 | **Edit session**, **Continue locally** (Claude) | Owner |
 | **Update now**, when the session runs an outdated runtime image | Owner |
 
-A dot on the **⋯** button means something inside wants attention: open messages, an outdated
-image, or a provider switch in progress. On narrow windows **Pause** and **Share** show only their
-icon; their names stay available as tooltips and to screen readers. With the keyboard, open the
-menu with Enter, move with Tab or the arrow keys, and close it with Esc.
+A dot on **⋯** flags open messages or an outdated image. Open the menu with Enter, move
+with Tab or the arrow keys, and close it with Esc. Viewers see **Read-only**.
 
-A Viewer, and anyone opening a share link, sees the view switch, a **Read-only** mark and a menu
-with **Files** (and **Browser**) only.
+### Session problems
+
+A warning triangle in the bottom bar shows how many problems are current. Select it to
+read them or press Enter while it has focus. Press Esc to return to the bar.
+
+- **State not saved** appears only for people who can manage the session. A privacy check
+  found sign-in data or could not finish. Keep the session running until the warning clears.
+  If you pause, restart, change provider or account, save a model for restart, or convert the
+  session while this warning is active, you’ll be asked to confirm. **Cancel** leaves the
+  session alone. **Pause anyway** may lose progress since the last successful save when
+  you resume. Live model changes need no confirmation.
+- **Provider replacement pending** means input is waiting for the handover. The owner
+  can select **View replacement** to check progress.
+- **Context handover delayed** means the new conversation has yet to receive the previous
+  context. Select **Check agent terminal** to see what the agent is waiting for.
+
+The warning indicator is available in Community and Enterprise. On a shared session,
+Viewers and Collaborators can see input and handover problems without gaining management
+controls. Save warnings depend on the session status received in this browser tab.
+
+### Conversation controls
 
 In the Workspace, **⌘ Terminal** in the conversation's toolbar (next to **Find in conversation…**)
 opens the agent's console in a drawer below the conversation, and **›_ Shell** opens a separate
