@@ -87,7 +87,8 @@ the account the session runs on is in the **⋯** menu.
 
 In the Workspace, **⌘ Terminal** in the conversation's toolbar (next to **Find in conversation…**)
 opens the agent's console in a drawer below the conversation, and **›_ Shell** opens a separate
-shell in the session's container. The shell is only offered to the session owner.
+shell in the session's container. The shell is only offered to the session owner. In a legacy chat session,
+**›_ Shell** sits in the composer's row with the other controls.
 
 The model, account and auto-approve controls sit together in the composer.
 
@@ -127,17 +128,20 @@ OpenCode's managed tool policy and approval prompts still apply to tools started
 
 ## The composer
 
-Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter** for a new line).
+Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter** for a new line),
+or select the round **Send** button (a paper plane) at the end of the row. While the agent is
+still starting, the same button queues your message: its tooltip says **Queue** and it carries a
+small dot.
 
 - **Slash commands:** type `/` to list the commands of the session's agent CLI, including custom
   commands and, where the CLI offers them, skills. Up and Down move the highlight, Tab or Enter
   complete it, Escape closes the list.
 - **Suggestions:** when the CLI predicts your next message, it appears greyed out in the input.
   **→** or **Tab** accepts it into your draft; you still send it yourself. Typing dismisses it.
-- **Attachments:** paste an image, drop files onto the composer, or use **＋ Attach files**. The
+- **Attachments:** paste an image, drop files onto the composer, or use the **＋** button (**Attach files**). The
   files are uploaded to the session's [files](/files) and the agent receives them with your
   message; images show as thumbnails in the conversation.
-- **◼ Stop** interrupts the agent's current turn.
+- **◼** (**Stop the agent**) interrupts the agent's current turn.
 - **Model**: the model the session runs on. Click it (or Tab to it and press Enter) to switch;
   the picker opens upwards. See [Models](/models#switching-the-model-of-a-running-session).
 - **Account** appears beside the model in both editions. Owners see the short login name.
@@ -147,9 +151,16 @@ Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter
   show their type. On named shares, Collaborators and Viewers see only the account type
   and cannot switch accounts. Share links show no account information.
 - **Auto-approve**: whether tools run without asking. Off, it is a quiet toggle; on, it reads
-  **⚠ Auto-approve on** in the warning colour. See [Auto approve](/auto-approve).
+  **⚠ Auto-approve on** in the warning colour. Where the composer is narrow it reads **Auto**.
+  See [Auto approve](/auto-approve).
 
-The input starts two lines high and grows with what you type. Your draft is kept per session
+All of these sit in one row under the input, at every window width; the model and account names
+are shortened when space is short, and hovering shows them in full. Send, Stop and Attach show
+only their symbol; screen readers announce their names, and hovering shows them. On a touch screen
+the buttons are drawn smaller than the area that reacts to your finger, so each still has a
+44 × 44 px target.
+
+The input starts one line high and grows with what you type. Your draft is kept per session
 while you look at another one.
 
 Where there is no composer, the model, account and auto-approve state move to the conversation's
