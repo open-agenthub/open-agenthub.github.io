@@ -149,19 +149,32 @@ Plain messages are typed into a session's terminal. The session is chosen in thi
 `/use` keeps its choice even when other sessions post. `/new` moves an existing `/use` choice
 to the session it just started.
 
+### Send a photo or document
+
+In your linked **private chat**, reply to a session message with a photo or
+document. Add a caption to tell the agent what to do, or send just the file.
+The bot uses the largest photo version available. Send the original as a
+document if you want to avoid photo compression. Only the owner can send
+files through Telegram. Group chats cannot upload files.
+
+This is included in the free core and uses the existing bot token. The file
+appears in [Files](/files#uploading-files) and the agent gets its path and
+your caption together. The same upload and session limits apply. Telegram
+may also refuse a download. If that happens, use the Workspace composer.
+
 ### Continue a finished run in Telegram
 
-In your linked private chat, reply to the bot's completion message with text. As
+In your linked private chat, reply to the bot's completion message with text or a file. As
 the owner you can continue an autonomous session after success or failure. The bot
 confirms the restart, switches the session to interactive mode and delivers your
-text when the agent is ready. It resumes the saved conversation when available.
+reply when the agent is ready. It resumes the saved conversation when available.
 Several quick replies share one restart.
 
 For a scheduled run, the bot starts a fresh interactive copy. The schedule stays in
 place. Replies to the schedule within three minutes use that copy.
 
 Group chats cannot restart sessions. Use your private chat or the web app. Resume
-paused sessions in the web app. Only text is supported. Running-session and usage
+paused sessions in the web app. Running-session and usage
 limits and the administrator's agent settings still apply. If delivery is uncertain,
 check the session before sending the same message again.
 
