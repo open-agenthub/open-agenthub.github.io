@@ -86,7 +86,7 @@ until the move is finished.
 
 ## Find sessions
 
-- **Find a session…** in the top bar (Ctrl+K / ⌘K) searches your sessions as you type: by title,
+- **Find a session…** at the top of the sidebar (Ctrl+K / ⌘K; on a collapsed sidebar, **⌕** opens it) searches your sessions as you type: by title,
   repository and, for a shared session, the person who shared it or its project. Each result
   shows the session's title on the first line, wrapped onto a second line when it is long, and
   below it in smaller text the status, "shared by …" for a shared session, the agent and sign-in,

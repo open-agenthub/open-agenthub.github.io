@@ -47,7 +47,7 @@ hand the session's credentials to.
 
 ## Share with a named user
 
-Open the session and click **↗ Share** in its top bar, or the **↗** button on its row in the
+Open the session and click **↗ Share** in its session bar at the bottom (on a phone, **⋯ → Share**), or the **↗** button on its row in the
 sidebar. In the **Share session** dialog:
 
 1. Type a name or username (at least two characters) or an exact email address. The dialog

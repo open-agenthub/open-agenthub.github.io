@@ -10,14 +10,14 @@ Collaborators of a shared session; Viewers read only
 
 ## Opening the Files pane
 
-Open the **⋯** menu in the session bar and choose **Files**. The pane opens beside the Workspace or Terminal, with the file
+Click **Files** in the session bar at the bottom (on a phone, **⋯ → Files**). The pane opens beside the Workspace or Terminal, with the file
 list on the left and a preview on the right. Drag the seam between the pane and the conversation
 to resize it (25 to 75 %), and close it with the **×** on its tab or Esc. On a phone the panes
 become tabs: **Files**, **Browser**, **Agent**.
 
 Your browser remembers whether you opened or closed Files for each session, even after
 you switch sessions or reload. If you close it, new files and presentations leave it closed.
-Choose **⋯ → Files** to see them. Clearing site data resets the choice.
+Click **Files** in the session bar to see them. Clearing site data resets the choice.
 
 Above the list, **Files** and **Changes** switch between the session's files and the per-file diff
 of the agent's work (see [Workspace](/workspace)).
