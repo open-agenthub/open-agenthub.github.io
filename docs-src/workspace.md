@@ -21,36 +21,63 @@ bar, without restarting the agent.
 
 ## The session bar
 
-The bar at the bottom of the session lets you switch between **Workspace** and **Terminal**.
-Owners can also open **Shell**, **Pause** or **Resume** the session and **Share** it.
-On a phone, open **⋯** for Pause, Resume, Share, Files and Browser. Tap the session name
-beside **☰** to open navigation. On larger screens, Files and Browser have their own buttons.
+The session's controls are in one slim bar at the **bottom** of the page, under the conversation
+and the composer, so the full height above goes to the conversation or the terminal. There is no
+header above the session. The bar shows:
 
-Everything else is in the **⋯** menu at the end of the bar:
+- on a wide window, the session's status and title (**● Running · Refactor billing module**),
+- the **Workspace / Terminal / Shell** switch,
+- the connection to the agent, only while it is not working: **Connecting…** or
+  **Disconnected** with an icon (a healthy connection shows nothing),
+- **Read-only** when you can only watch the session; behind a share link also your role and who
+  shared it (*Viewer · shared by alice*),
+- in the **Terminal** tab: the auto-approve badge and **＋ Attach**,
+- **Files**, and **Browser** while the agent's browser runs, each opening or closing its pane in
+  one click,
+- **Pause** or **Resume**, and **↗ Share** (owner),
+- **⚠** with a count when the session has problems (see below),
+- the **⋯** menu.
+
+The session's title and status are also in the sidebar. On narrower windows the bar shows the
+title only where no sidebar is shown: when you collapse the sidebar, on a phone, and behind a
+share link.
+
+The **⋯** menu (*Session details and actions*) opens upwards. It starts with the session's details — title, status, mode, agent
+and sign-in, repository, schedule, when it expires, and who shared it — followed by:
 
 | Entry | Who sees it |
 | --- | --- |
 | **Account** — the login the session runs on; see [Provider logins](/provider-login#several-accounts-per-provider) | Owner, subscription sessions with several logins |
 | **Switch provider…** — see [Switch provider](/provider-switching) | Owner |
-| **Files** and **Browser** on narrow screens | Everyone with access to the pane |
 | **✉ Messages** | Owner |
 | **Edit session**, **Continue locally** (Claude) | Owner |
 | **Update now**, when the session runs an outdated runtime image | Owner |
 
-A dot on **⋯** flags open messages or an outdated image. Open the menu with Enter, move
-with Tab or the arrow keys, and close it with Esc. Viewers see **Read-only**.
+A dot on the **⋯** button means something inside wants attention: open messages, an outdated
+image, or a provider switch in progress. On narrow windows **Pause**, **Files** and **Share** show
+only their icon; their names stay available as tooltips and to screen readers. On a phone,
+**Pause**, **Resume**, **Share**, **Files** and **Browser** move into the **⋯** menu so the bar
+stays one row and the session's name keeps its room.
+
+With the keyboard, Tab reaches the conversation, then the composer, then the bar. The **⋯** menu,
+**Share** and the other panels that open from the bar take the focus, keep Tab inside, and close
+with Esc, which returns the focus to the button that opened them. In the **⋯** menu the arrow
+keys move between its entries.
+
+A Viewer, and anyone opening a share link, sees the view switch, a **Read-only** mark, **Files**
+(and **Browser**), and the **⋯** menu with the session's details.
 
 ### Session problems
 
-A warning triangle in the bottom bar shows how many problems are current. Select it to
-read them or press Enter while it has focus. Press Esc to return to the bar.
+A warning triangle (**⚠** with a count) in the bottom bar shows how many problems are current. Select it to
+read them, or press Enter while it has focus; Esc returns to the bar.
 
 - **State not saved** appears only for people who can manage the session. A privacy check
   found sign-in data or could not finish. Keep the session running until the warning clears.
-  If you pause, restart, change provider or account, save a model for restart, or convert the
-  session while this warning is active, you’ll be asked to confirm. **Cancel** leaves the
-  session alone. **Pause anyway** may lose progress since the last successful save when
-  you resume. Live model changes need no confirmation.
+  If you pause, restart, update, change the account, convert or move the session while this
+  warning is active, you're asked to confirm. **Cancel** leaves the session alone; the other
+  button is named after the action (for example **Pause anyway**) and may lose progress since the
+  last successful save. Live model changes need no confirmation.
 - **Provider replacement pending** means input is waiting for the handover. The owner
   can select **View replacement** to check progress.
 - **Context handover delayed** means the new conversation has yet to receive the previous
@@ -60,11 +87,29 @@ The warning indicator is available in Community and Enterprise. On a shared sess
 Viewers and Collaborators can see input and handover problems without gaining management
 controls. Save warnings depend on the session status received in this browser tab.
 
-### Conversation controls
+### The sidebar
+
+The sidebar holds **+ Give an agent a task**, **Find a session…** (Ctrl+K / ⌘K), Home, Usage, your
+sessions and projects, and at the bottom your profile, **⚙ Settings** and **Sign out**. Drag its
+edge to resize it. **«** collapses it to a narrow rail that keeps **»** (show the sidebar again),
+**⌕** search, Home with its Needs-you count, Settings and your profile.
+
+### On a phone
+
+The sidebar opens as a drawer over the page. Tap **☰** at the bottom left: in a session it sits in
+the bar together with the session's name, and on Home, Settings and other pages it has a bar of
+its own. Tap outside the drawer, press Esc, or pick something in it to close it. On a touch screen
+a project's controls (move, rename, colour, secrets, share, delete) show under its name.
+
+The bar and the composer stay above the on-screen keyboard while you type; the conversation gets
+smaller instead of being covered. Every button is at least 44 px high. To keep the composer to
+one row, **Auto approve** reads **Auto**, **Send**, **Queue** and **Stop** show only their mark, and
+the account the session runs on is in the **⋯** menu.
 
 In the Workspace, **⌘ Terminal** in the conversation's toolbar (next to **Find in conversation…**)
 opens the agent's console in a drawer below the conversation, and **›_ Shell** opens a separate
-shell in the session's container. The shell is only offered to the session owner.
+shell in the session's container. The shell is only offered to the session owner. In a legacy chat session,
+**›_ Shell** sits in the composer's row with the other controls.
 
 The model, account and auto-approve controls sit together in the composer.
 
@@ -104,17 +149,20 @@ OpenCode's managed tool policy and approval prompts still apply to tools started
 
 ## The composer
 
-Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter** for a new line).
+Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter** for a new line),
+or select the round **Send** button (a paper plane) at the end of the row. While the agent is
+still starting, the same button queues your message: its tooltip says **Queue** and it carries a
+small dot.
 
 - **Slash commands:** type `/` to list the commands of the session's agent CLI, including custom
   commands and, where the CLI offers them, skills. Up and Down move the highlight, Tab or Enter
   complete it, Escape closes the list.
 - **Suggestions:** when the CLI predicts your next message, it appears greyed out in the input.
   **→** or **Tab** accepts it into your draft; you still send it yourself. Typing dismisses it.
-- **Attachments:** paste an image, drop files onto the composer, or use **＋ Attach files**. The
+- **Attachments:** paste an image, drop files onto the composer, or use the **＋** button (**Attach files**). The
   files are uploaded to the session's [files](/files) and the agent receives them with your
   message; images show as thumbnails in the conversation.
-- **◼ Stop** interrupts the agent's current turn.
+- **◼** (**Stop the agent**) interrupts the agent's current turn.
 - **Model**: the model the session runs on. Click it (or Tab to it and press Enter) to switch;
   the picker opens upwards. See [Models](/models#switching-the-model-of-a-running-session).
 - **Account** appears beside the model in both editions. Owners see the short login name.
@@ -124,15 +172,40 @@ Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter
   show their type. On named shares, Collaborators and Viewers see only the account type
   and cannot switch accounts. Share links show no account information.
 - **Auto-approve**: whether tools run without asking. Off, it is a quiet toggle; on, it reads
-  **⚠ Auto-approve on** in the warning colour. See [Auto approve](/auto-approve).
+  **⚠ Auto-approve on** in the warning colour. Where the composer is narrow it reads **Auto**.
+  See [Auto approve](/auto-approve).
 
-The input starts two lines high and grows with what you type. Your draft is kept per session
+All of these sit in one row under the input, at every window width; the model and account names
+are shortened when space is short, and hovering shows them in full. Send, Stop and Attach show
+only their symbol; screen readers announce their names, and hovering shows them. On a touch screen
+the buttons are drawn smaller than the area that reacts to your finger, so each still has a
+44 × 44 px target.
+
+The input starts one line high and grows with what you type. Your draft is kept per session
 while you look at another one.
 
 Where there is no composer, the model, account and auto-approve state move to the conversation's
 toolbar: a Viewer sees the model there, read-only; a stopped or autonomous session shows the
 model, the account and the auto-approve state there. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
 it stays in sight on every tab; the model is switched there with the CLI's own command.
+
+## The Terminal tab
+
+The **Terminal** tab shows the agent CLI's own console. You type into it directly; there is no
+separate message line below it. To give the agent a file:
+
+- paste an image into the terminal, or
+- click **＋ Attach** in the session bar and pick one or more files.
+
+Either way the file is uploaded to the session and its path is pasted into the CLI's input
+without pressing Enter, so you can add your words and send.
+
+On a touch screen a row of keys sits above the bar: **Esc**, **Tab**, **Ctrl-C**, **↑** and **↓**,
+the keys a phone keyboard does not have. Use them to leave a CLI menu, complete a path, interrupt
+a command or go through earlier input; the on-screen keyboard stays open. The row works in the
+**Shell** tab too. On a phone it also holds **Auto** approve and **＋ Attach**. Attaching needs write access to a
+running session; Viewers and share links do not get the button. Dictation is offered in the
+Workspace composer only.
 
 ## Dictate a message
 
@@ -292,7 +365,8 @@ to stop the current work first. How sessions message each other is described in
 
 ## Files, Changes and the browser
 
-The session bar's **⋯** menu opens companion panes beside the conversation:
+**Files** and **Browser** in the session bar open companion panes beside the conversation (on a
+phone, in the **⋯** menu):
 
 - **Files**: the session's files, with previews. See [Session files](/files).
 - **Changes**, a view inside the Files pane: a per-file Git diff of the agent's work in the
@@ -373,7 +447,7 @@ session, including people it is shared with.
 ### Notices
 
 Short-lived problems, such as a failed refresh of the session list while the backend restarts,
-appear as a notice in the top right corner, below the top bar. A notice:
+appear as a notice in the top right corner, above any open pane. A notice:
 
 - says what happened in words rather than as a raw server response,
 - closes on its own after about six seconds; while you point at it or move the keyboard focus
@@ -386,7 +460,7 @@ Notices that need you to act stay until you close them, for example a license th
 activated after checkout.
 
 Warnings about the installation itself, such as insecure development mode or a missing
-administrator, stay as bars under the top bar.
+administrator, stay as bars at the top of the page.
 
 ## Limits
 
