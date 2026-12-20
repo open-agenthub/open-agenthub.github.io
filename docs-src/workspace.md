@@ -100,6 +100,8 @@ The sidebar opens as a drawer over the page. Tap **☰** at the bottom left: in 
 the bar together with the session's name, and on Home, Settings and other pages it has a bar of
 its own. Tap outside the drawer, press Esc, or pick something in it to close it. On a touch screen
 a project's controls (move, rename, colour, secrets, share, delete) show under its name.
+The session you have open shows its actions (organize, pause or resume, duplicate, edit, share,
+delete) under its title and status; tap another session to open it and reach its actions.
 
 The bar and the composer stay above the on-screen keyboard while you type; the conversation gets
 smaller instead of being covered. Every button is at least 44 px high. To keep the composer to
