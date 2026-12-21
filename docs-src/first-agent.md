@@ -9,11 +9,16 @@ need to be a developer. For a short reference of the guide itself (when it opens
 it, what it stores) see [First steps in the app](/first-steps).
 
 **Edition:** Community. Sharing a project with colleagues and Slack are Enterprise. **Who:** every
-user; no step needs an administrator.
+user. You can follow the guide as a regular user once your instance is set up. Your
+administrator may need to enable an agent or chat integration.
 
 **What you need:** the address of your Open AgentHub (ask your administrator, or
 [install it yourself](/getting-started)) and an account at one AI provider — a Claude plan, a
 ChatGPT plan, or an API key.
+
+Agents that keep working while your laptop is closed need more than the guide: your
+organisation's server and the AI provider must remain available, and the server must run
+independently of your laptop.
 
 ## 1. Choose what you want to get done
 
@@ -70,8 +75,10 @@ The confirmation shows:
 - **How it is billed.** With a plan it counts against your plan's usage limits; with an API key
   you pay per use.
 - **Let the demo act without asking.** This switch starts out the way your administrator set the
-  default for new sessions. On: the agent carries out its steps without asking you each time.
-  Off: it asks you before each step. See [Auto approve](/auto-approve).
+  default for new sessions. On: tool calls that Open AgentHub would ask you to approve are
+  approved automatically; the agent's own checks and restrictions on its tools still apply.
+  Off: tool calls that require approval wait for your approval. The agent can still take steps
+  that do not require approval. See [Auto approve](/auto-approve).
 
 Each demo deletes itself two hours after its last activity, and the last screen of the guide has
 **Remove demo sessions**. A bar above the demo tells you what it is doing and takes you **Back to
@@ -79,8 +86,7 @@ the guide**.
 
 ### The assistant asks you something
 
-The assistant demo shows the most important habit of a good agent: it asks before it decides for
-you. The question appears under **Needs you** on Home. Click an answer (or type your own) and the
+This demo shows how an agent can ask you for a decision. The question appears under **Needs you** on Home. Click an answer (or type your own) and the
 agent carries on.
 
 ![Home with the "Needs you" panel. A decision card from "Demo · Assistant" asks "Which of these do you want first?" with three answers: A short research summary, A draft e-mail, A weekly to-do list, and a field to type your own answer. A bar at the top offers "Back to the guide".](/img/start/needs-you.png)
@@ -93,7 +99,8 @@ on your clipboard, **Continue without starting** moves on.
 
 ![The screen "Your first real task" with the work assistant's task in a text box and the buttons "Edit this task", "Continue without starting" and "Copy".](/img/start/first-task.png)
 
-Each task contains its own guard rails, so the agent asks you before anything that matters:
+These task texts tell the agent when to ask you. Review its work and use tool approvals for
+actions you want to check before they run.
 
 **Work assistant**
 
@@ -172,6 +179,10 @@ decision. These are example roles; you can name and shape your own.
 - **Research** — finds sources and options.
 - **Reviewer** — checks the options for weak points and counter-arguments.
 
+Helpers can only start if starting sessions is among the tools your sessions may use and your
+instance has capacity for them. If not, choose **none** when the lead asks: it then does the
+research and the review itself.
+
 To build it, create a project, start a new session in it, and give it the lead's instructions
 below (or use **Copy the lead's instructions** in the guide). Replace [question] with your own
 question:
@@ -195,8 +206,9 @@ You lead a small team with one job: prepare a well-reasoned decision on
 5. When you are done, delete the helpers and tell me.
 ```
 
-The lead asks you first — for your criteria and how many helpers it may start. That is where you
-control the cost: every helper is another agent on your AI account, so costs add up.
+The lead asks you first — for your criteria and how many helpers it may start. That limits how
+many helpers may start; actual usage still depends on their work. Every helper is another agent
+on your AI account.
 
 ### How far it can go
 
@@ -215,6 +227,7 @@ colleagues is part of the Enterprise edition — see [Sharing](/sharing).
 ## In short
 
 - Pick one outcome, sign in with one account, start one task.
-- Tasks with "ask me before…" keep you in charge; answers wait for you under Needs you.
+- Write into the task when the agent should ask you ("ask me before…"), review its work, and use
+  tool approvals for actions you want to check first. Its questions wait for you under Needs you.
 - Everything runs on your AI account: demos clean up after two hours, schedules and teams cost
   with every run — check [Usage and cost](/usage) early.
