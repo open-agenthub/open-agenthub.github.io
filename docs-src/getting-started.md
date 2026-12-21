@@ -108,7 +108,8 @@ key stays with its user and becomes visible to the OIDC user with the same usern
 ### 3. Follow the guide in the app
 
 After you sign in for the first time, the app opens a short guide: what you want to get done, how
-to connect your AI account, and a first task to copy. See [First steps](/first-steps).
+to connect your AI account, and a first task to copy. See [First steps](/first-steps), or
+[Your first agent, step by step](/first-agent) for a walk-through with screenshots.
 
 ### Move the quickstart to team login
 
