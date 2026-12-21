@@ -158,7 +158,7 @@ are set up.
 >
 
 Start with one agent. When you want more, a [project](/projects) groups related sessions — it
-does not [share](/sharing) them with other people — and its agents can work together as a team,
+does not automatically [share](/sharing) them with other people — and its agents can work together as a team,
 like the guide's example of a lead with a research and a review helper. Helpers need permission
 to start sessions and available capacity, and you can choose none; every helper is another agent
 on your AI account, so grow step by step and check [Usage and cost](/usage).
