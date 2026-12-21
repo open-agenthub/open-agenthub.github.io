@@ -28,6 +28,24 @@ another name.
 **Change** edits a secret, rename included. A renamed secret stays selected wherever it was.
 **Remove** asks again and says how many sessions lose it.
 
+### Add a secret while setting up a session
+
+In **New session**, or when editing a session you own, choose **+ New secret** below
+**Project**. Enter the name, choose how to deliver it and enter the masked value.
+For a multi-line key, paste the complete value at once. Choose **Save secret**.
+
+- **Personal** gives this session access by default. Child sessions do not inherit it.
+- With an existing project selected, choose **Project** to add it to the project's selection
+  immediately. Other sessions following that project and their children can receive it too.
+
+Check the access level, then start the session or save your changes. The secret stays in
+**Settings → Secrets** even if you cancel the session dialog. Cancelling also leaves any
+project selection you saved in place. If the project update fails, check the selection under
+**Projects** before retrying. You can use the stored secret again without re-entering it.
+
+This option is available in Community and Enterprise. Viewers and collaborators cannot
+grant secrets to a shared session. For an existing schedule, manage secrets in Settings.
+
 ### The same name twice
 
 Two secrets may share a name — a production and a staging `API_KEY`, say — as long as no single
@@ -53,8 +71,20 @@ start in it — receive what is allowed here, including secrets you add to the p
 
 ### For a session
 
-The new, edit and duplicate dialogs, and the **Secrets** panel above a running session, have one
-control per secret:
+In **New session** or **⋯ → Edit session**, go to **General → Secrets**. Secrets the session
+can use appear first, including those selected by its project. The duplicate dialog uses the
+same list.
+
+Choose **Add a secret from your library** to see the rest. The number counts secrets still
+available to add. Search by name, then select **This session** or **Also child sessions**.
+The list closes and the secret moves up. Choose **Not allowed** to return it to the library.
+This keeps the stored secret intact. Start the session or save your changes to apply the
+selection. For a schedule, changes apply from the next run.
+
+For a new value, use **+ New secret** above the list when available. Saving it stores it
+immediately, even if you cancel the session dialog.
+
+To change what a running or scheduled session gets, open **⋯ → Edit session** and press **Save**. Each secret has one of three levels:
 
 | Level | The session gets it | Its child sessions get it |
 | --- | --- | --- |
@@ -69,6 +99,14 @@ sessions** can also give a session a secret its project does not select.
 
 A session started by another session never gets more than its parent holds.
 
+For a scheduled session, changes apply from its next run; a run in progress keeps its variables.
+If the hub refuses a choice (for example a secret outside a limited token's scope), Edit session
+says why and saves nothing.
+
+To see what a session holds without changing it, open **⋯** in its bottom bar: **Secrets (n)**
+lists each secret with its delivery, where it comes from and whether child sessions get it.
+Viewers and Collaborators of a shared session do not see this list. A share link never shows it.
+
 ## How the agent receives it
 
 | Delivery | Where | Changes in a running session |
@@ -76,8 +114,10 @@ A session started by another session never gets more than its parent holds.
 | File | `~/.secrets/<name>`, read-only | Appear, change or disappear within about a minute |
 | Environment variable | `$NAME` in the agent's process | Take effect at the next start |
 
-When a variable changed, the session view, the sessions list and Settings → Secrets show a note
-with **Restart now**. A restart interrupts a turn in progress, so it asks once more; the conversation
+When a variable changed, the session's **⚠** indicator lists *Restart to apply secret changes*
+with **Restart now**. The sessions list marks the session, and Settings → Secrets shows a note.
+A restart interrupts a turn in progress, so it asks once more. If recent progress has not been
+saved, it also asks you to confirm. A short message confirms the restart, and the conversation
 continues afterwards. Only a session running interactively is offered the restart. Pausing the session takes a value away at once.
 
 The agent can list what it has with the `secrets_list` tool — names, delivery and location, never

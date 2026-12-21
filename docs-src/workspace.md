@@ -50,6 +50,7 @@ and sign-in, repository, schedule, when it expires, and who shared it — follow
 | **Account** — the login the session runs on; see [Provider logins](/provider-login#several-accounts-per-provider) | Owner, subscription sessions with several logins |
 | **Switch provider…** — see [Switch provider](/provider-switching) | Owner |
 | **✉ Messages** | Owner |
+| **Secrets (n)** — read-only: name, delivery, origin; change them in **Edit session** | Owner |
 | **Edit session**, **Continue locally** (Claude) | Owner |
 | **Update now**, when the session runs an outdated runtime image | Owner |
 
@@ -82,6 +83,19 @@ read them, or press Enter while it has focus; Esc returns to the bar.
   can select **View replacement** to check progress.
 - **Context handover delayed** means the new conversation has yet to receive the previous
   context. Select **Check agent terminal** to see what the agent is waiting for.
+- **Session could not start** shows the full reason (a failed clone, an image that cannot be
+  pulled, …) with **Copy** (owner; people a session is shared with see that it stopped, not
+  why). When the session is
+  stopped, **View startup failure details** in the bottom notice opens it.
+- **Restart to apply secret changes** (owner): a changed secret variable reaches the agent only at
+  its next start. **Restart now** asks once more, then restarts; the conversation continues.
+- **Secrets withdrawn** and **Schedule has old secrets** (owner): an update could not be written.
+  **Write secrets again** or **Update schedule** retries it; see [Secrets](/secrets).
+- **GitLab sign-in expired** (owner, per provider the session's repositories use): select **Sign
+  in to … again**. The running session picks up the new sign-in without a restart.
+
+None of these take a line above the conversation; the result of an action appears as a short
+message at the top right.
 
 The warning indicator is available in Community and Enterprise. On a shared session,
 Viewers and Collaborators can see input and handover problems without gaining management
@@ -158,7 +172,7 @@ OpenCode's managed tool policy and approval prompts still apply to tools started
 ## The composer
 
 Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter** for a new line),
-or select the round **Send** button (a paper plane) at the end of the row. While the agent is
+or select the round **Send** button (an up-arrow, **↑**) at the end of the row. While the agent is
 still starting, the same button queues your message: its tooltip says **Queue** and it carries a
 small dot.
 
@@ -170,7 +184,10 @@ small dot.
 - **Attachments:** paste an image, drop files onto the composer, or use the **＋** button (**Attach files**). The
   files are uploaded to the session's [files](/files) and the agent receives them with your
   message; images show as thumbnails in the conversation.
-- **◼** (**Stop the agent**) interrupts the agent's current turn.
+- **◼** (**Stop the agent**) interrupts the agent's current turn. It appears beside Send only
+  while the agent is working, including while a turn waits for your approval or answer, and is
+  gone when the agent is idle. Cursor and OpenClaw don't report when a turn starts and ends, so
+  for them Stop stays visible while the agent is connected.
 - **Model**: the model the session runs on. Click it (or Tab to it and press Enter) to switch;
   the picker opens upwards. See [Models](/models#switching-the-model-of-a-running-session).
 - **Account** appears beside the model in both editions. Owners see the short login name.
