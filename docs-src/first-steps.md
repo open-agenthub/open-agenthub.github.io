@@ -58,9 +58,10 @@ Tick **Every weekday at … UTC** on a task to open New session in **Scheduled**
 can still change the time there before you start.
 
 - **The time is UTC.** Schedules run in UTC. The guide converts 8:00 in your browser's time zone
-  once, when you create the task — for example 07:00 UTC for Berlin in winter — and shows both. The
-  UTC time stays fixed, so your local run time may change when the clocks change. You can edit the
-  schedule (cron, UTC) in the form.
+  once, when you create the task, and the UTC time then stays fixed. It shows what that means for
+  you now and after the next clock change — for Berlin in winter: "Every weekday at 07:00 UTC ·
+  8:00 your time now, 9:00 after the clocks change". You can edit the schedule (cron, UTC) in the
+  form.
 - **Nobody watches a scheduled run.** With [Auto approve](/auto-approve) on, the agent uses its
   tools without asking; with it off, a step that needs your permission waits under
   [Needs you](/needs-you) for a limited time and is not done if nobody answers. The instructions in
