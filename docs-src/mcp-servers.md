@@ -34,7 +34,7 @@ configuration. Deleting an entry does not affect sessions that already use it.
 
 ## Attaching servers to a session
 
-In the new-session dialog, open **Advanced**:
+In the new-session dialog, open **Developer settings**:
 
 - **Saved MCP servers — from your library**: tick the entries this session should get. Each
   one has a tag: **Mine**, **Org** or **Shared**. The list appears only when your library
@@ -97,7 +97,7 @@ licence lapses or the share is removed.
 
 Two settings narrow what a session may call:
 
-- For autonomous and scheduled sessions, the new-session **Advanced** section has **Full MCP
+- For autonomous and scheduled sessions, the new-session **Developer settings** section has **Full MCP
   tool names and patterns**, an allow list such as `mcp__docs__search` or `mcp__git__*`.
   Whether a tool outside the list is denied or asked about depends on auto-approve. See
   [Auto approve](/auto-approve).

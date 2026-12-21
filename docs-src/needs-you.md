@@ -52,6 +52,11 @@ moment, you are told it was *already answered elsewhere*.
 A decision also appears above the conversation of its session. A link from Telegram or Slack
 opens the session with the request highlighted.
 
+In the inbox and above the conversation, answer buttons and text fields stay compact with
+a mouse. When touch is your primary input, you get larger tap targets, even on a tablet.
+On a touch phone, each option and approval takes a full row. If the agent accepts a written
+answer, type it in the field beside **Send**.
+
 ### Keyboard
 
 When the list has focus:
@@ -64,7 +69,7 @@ When the list has focus:
 | `a` / `A` / `d` | Allow / always allow / deny a tool approval |
 | `o` or Enter | Open the item's session |
 
-Shortcuts are ignored while you type. On a phone, every answer is a full-width button.
+Shortcuts are ignored while you type.
 
 ## In Telegram and Slack
 

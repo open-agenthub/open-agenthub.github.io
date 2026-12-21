@@ -105,6 +105,11 @@ is an admin until one is named. Later admins can be promoted in the app. Data cr
 key stays with its user and becomes visible to the OIDC user with the same username — read
 [Switching from the API key to OIDC](/admin#switching-from-the-api-key-to-oidc) before you switch.
 
+### 3. Follow the guide in the app
+
+After you sign in for the first time, the app opens a short guide: what you want to get done, how
+to connect your AI account, and a first task to copy. See [First steps](/first-steps).
+
 ### Move the quickstart to team login
 
 Team login is available in both editions. Each signed-in user owns their sessions.

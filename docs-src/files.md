@@ -144,6 +144,17 @@ Every supported agent gets the same `agenthub_files` MCP tools:
 | `list_project_files` | Files of the other sessions in this project |
 | `fetch_project_file` | Copies one of those files onto this pod's disk |
 
+**File names from the agent.** `upload_file` and `present_file` with a path take an optional
+`displayName`, the name shown in Files. Characters that file names may not contain
+(`< > : " | ? *`) become `_`, so `Before: main.png` is stored as `Before_ main.png`. A display name
+without an extension takes the extension of the source file: `Login screen` for a PNG is stored
+as `Login screen.png`, so it still gets an image preview. The type always follows the extension,
+and the content has to match it: a PNG named `shot.jpg` is refused.
+
+**When a file tool fails**, the agent gets the error together with the reason and the step that
+failed, for example `content_type_mismatch` during `complete`. It also gets a hint, such as "keep
+the real extension" or "this session has reached its file limit", so it can fix the call itself.
+
 When the agent **presents** a file, the pane shows that file unless you have closed Files. The owner and Collaborators can close it for all with **Dismiss for
 everyone**.
 
