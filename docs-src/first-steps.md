@@ -149,7 +149,7 @@ phone ([Telegram and Signal](/chat), [Slack](/slack) if your administrator enabl
 a **Make it regular** step: **Give an agent a scheduled task** opens New session in Scheduled mode
 with a scheduled version of the task and a title, so you find it on Home the next day: the
 browser task every Monday at 8:00 your time, the assistant's on weekdays at 8:00, shown the same way
-as above. Every run uses your AI account, so start weekly and check
+as above. Every run uses your AI account, so check
 [Usage and cost](/usage) after the first runs.
 
 ## Later: a team of agents
