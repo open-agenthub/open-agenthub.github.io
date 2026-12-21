@@ -172,7 +172,8 @@ small dot.
   message; images show as thumbnails in the conversation.
 - **◼** (**Stop the agent**) interrupts the agent's current turn. It appears beside Send only
   while the agent is working, including while a turn waits for your approval or answer, and is
-  gone when the agent is idle.
+  gone when the agent is idle. Cursor and OpenClaw don't report when a turn starts and ends, so
+  for them Stop stays visible while the agent is connected.
 - **Model**: the model the session runs on. Click it (or Tab to it and press Enter) to switch;
   the picker opens upwards. See [Models](/models#switching-the-model-of-a-running-session).
 - **Account** appears beside the model in both editions. Owners see the short login name.
