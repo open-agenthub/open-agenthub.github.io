@@ -94,6 +94,12 @@ sessions and projects, and at the bottom your profile, **⚙ Settings** and **Si
 edge to resize it. **«** collapses it to a narrow rail that keeps **»** (show the sidebar again),
 **⌕** search, Home with its Needs-you count, Settings and your profile.
 
+In both editions, hover over a session you own or Tab to its title. Press Enter or Space on
+the title to open it. **Pause** or **Resume** appears beside the title when available. Choose
+**⋯ More session actions** to organize, duplicate, edit, share or delete the session. Use the
+arrow keys or Tab to move through the actions. Esc closes the menu and returns focus to **⋯**.
+Viewers and collaborators can open a shared session but cannot manage it from the sidebar.
+
 ### On a phone
 
 The sidebar opens as a drawer over the page. Tap **☰** at the bottom left: in a session it sits in
