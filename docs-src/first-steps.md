@@ -51,7 +51,8 @@ The browser and assistant paths offer a short demo:
   [Needs you](/needs-you) on Home.
 
 A demo only starts after you confirm it, because it uses your AI account (a small amount of cost or
-plan quota). Demos are normal sessions: your administrator's limits apply. Each demo deletes itself
+plan quota). Demos are normal sessions: your administrator's limits and session defaults apply, including
+whether tools are approved automatically ([Auto approve](/auto-approve)). Each demo deletes itself
 two hours after its last activity, and the last screen of the guide has **Remove demo sessions**.
 A bar on the demo session takes you **Back to the guide**.
 
