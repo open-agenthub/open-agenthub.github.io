@@ -30,7 +30,7 @@ another name.
 
 ### Add a secret while setting up a session
 
-In **New session**, or when editing a session you own, choose **+ Add secret** below
+In **New session**, or when editing a session you own, choose **+ New secret** below
 **Project**. Enter the name, choose how to deliver it and enter the masked value.
 For a multi-line key, paste the complete value at once. Choose **Save secret**.
 
@@ -71,8 +71,20 @@ start in it — receive what is allowed here, including secrets you add to the p
 
 ### For a session
 
-The new, edit and duplicate dialogs have one control per secret. To change what a running or
-scheduled session gets, open **⋯ → Edit session** and press **Save**:
+In **New session** or **⋯ → Edit session**, go to **General → Secrets**. Secrets the session
+can use appear first, including those selected by its project. The duplicate dialog uses the
+same list.
+
+Choose **Add a secret from your library** to see the rest. The number counts secrets still
+available to add. Search by name, then select **This session** or **Also child sessions**.
+The list closes and the secret moves up. Choose **Not allowed** to return it to the library.
+This keeps the stored secret intact. Start the session or save your changes to apply the
+selection. For a schedule, changes apply from the next run.
+
+For a new value, use **+ New secret** above the list when available. Saving it stores it
+immediately, even if you cancel the session dialog.
+
+To change what a running or scheduled session gets, open **⋯ → Edit session** and press **Save**. Each secret has one of three levels:
 
 | Level | The session gets it | Its child sessions get it |
 | --- | --- | --- |
