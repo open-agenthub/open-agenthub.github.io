@@ -28,6 +28,24 @@ another name.
 **Change** edits a secret, rename included. A renamed secret stays selected wherever it was.
 **Remove** asks again and says how many sessions lose it.
 
+### Add a secret while setting up a session
+
+In **New session**, or when editing a session you own, choose **+ Add secret** below
+**Project**. Enter the name, choose how to deliver it and enter the masked value.
+For a multi-line key, paste the complete value at once. Choose **Save secret**.
+
+- **Personal** gives this session access by default. Child sessions do not inherit it.
+- With an existing project selected, choose **Project** to add it to the project's selection
+  immediately. Other sessions following that project and their children can receive it too.
+
+Check the access level, then start the session or save your changes. The secret stays in
+**Settings → Secrets** even if you cancel the session dialog. Cancelling also leaves any
+project selection you saved in place. If the project update fails, check the selection under
+**Projects** before retrying. You can use the stored secret again without re-entering it.
+
+This option is available in Community and Enterprise. Viewers and collaborators cannot
+grant secrets to a shared session. For an existing schedule, manage secrets in Settings.
+
 ### The same name twice
 
 Two secrets may share a name — a production and a staging `API_KEY`, say — as long as no single
