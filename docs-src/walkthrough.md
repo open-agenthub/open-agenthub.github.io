@@ -38,7 +38,7 @@ because it needs neither code nor the built-in browser. Words with a dotted unde
   src-dark="/img/walkthrough/connect-your-ai-account-dark.png"
   width="964"
   height="378"
-  alt="The screen “Connect your AI account” with two cards, Claude (marked API key stored) and Codex (OpenAI) (marked Not yet). Each explains signing in with a plan or adding an API key, and shows what you will see in the session. A short explanation of the word session is open above the cards."
+  alt="The screen “Connect your AI account” with two cards, Claude (marked API key stored) and Codex (OpenAI) (marked Not yet). Each explains signing in with a plan or adding an API key, and shows what you will see in the session. Above the cards: “A ChatGPT plan signs in the Codex agent — it is not the ChatGPT app.”"
 >
 
 Agents run on your Open AgentHub server with **your own** AI account. Choose one: a Claude plan
@@ -136,8 +136,8 @@ one manual run and check [Usage and cost](/usage).
   src="/img/walkthrough/answer-from-anywhere.png"
   src-dark="/img/walkthrough/answer-from-anywhere-dark.png"
   width="944"
-  height="188"
-  alt="The screen “Answer from anywhere”: when an agent needs a decision, it asks you under Needs you on Home, and you can also answer from your phone. The button Open Needs you, a short explanation of Needs you, and the note that chat apps such as Telegram or Slack are not set up on this instance."
+  height="178"
+  alt="The screen “Answer from anywhere”: when an agent needs a decision, it asks you under Needs you on Home, and you can also answer from your phone. The button Open Needs you and the note that chat apps such as Telegram or Slack are not set up on this instance."
 >
 
 When an agent sends a decision request to Open AgentHub, it appears under Needs you — open your
