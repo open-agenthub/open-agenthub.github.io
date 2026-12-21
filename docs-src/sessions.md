@@ -163,7 +163,8 @@ Deleting a session also deletes its stored state and files.
 
 ## When a session cannot start
 
-The session list and the Workspace show why a session cannot start in plain words: a failed clone
+The session list marks a session that cannot start. In the Workspace, the **⚠** indicator in the
+bottom bar shows why, in plain words: a failed clone
 (naming the repository), an image that cannot be pulled, a pod that cannot be scheduled, a refused
 resource request, or the agent's own last output when it exits with an error (for example an
 expired login).
