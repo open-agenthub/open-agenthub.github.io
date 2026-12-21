@@ -50,6 +50,7 @@ and sign-in, repository, schedule, when it expires, and who shared it — follow
 | **Account** — the login the session runs on; see [Provider logins](/provider-login#several-accounts-per-provider) | Owner, subscription sessions with several logins |
 | **Switch provider…** — see [Switch provider](/provider-switching) | Owner |
 | **✉ Messages** | Owner |
+| **Secrets (n)** — read-only: name, delivery, origin; change them in **Edit session** | Owner |
 | **Edit session**, **Continue locally** (Claude) | Owner |
 | **Update now**, when the session runs an outdated runtime image | Owner |
 
@@ -82,6 +83,18 @@ read them, or press Enter while it has focus; Esc returns to the bar.
   can select **View replacement** to check progress.
 - **Context handover delayed** means the new conversation has yet to receive the previous
   context. Select **Check agent terminal** to see what the agent is waiting for.
+- **Session could not start** shows the full reason (a failed clone, an image that cannot be
+  pulled, …) with **Copy**. Everyone who can open the session sees it. When the session is
+  stopped, **View startup failure details** in the bottom notice opens it.
+- **Restart to apply secret changes** (owner): a changed secret variable reaches the agent only at
+  its next start. **Restart now** asks once more, then restarts; the conversation continues.
+- **Secrets withdrawn** and **Schedule has old secrets** (owner): an update could not be written.
+  **Write secrets again** or **Update schedule** retries it; see [Secrets](/secrets).
+- **GitLab sign-in expired** (owner, per provider the session's repositories use): select **Sign
+  in to … again**. The running session picks up the new sign-in without a restart.
+
+None of these take a line above the conversation; the result of an action appears as a short
+message at the top right.
 
 The warning indicator is available in Community and Enterprise. On a shared session,
 Viewers and Collaborators can see input and handover problems without gaining management
