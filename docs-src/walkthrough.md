@@ -24,10 +24,10 @@ user, once your instance is set up. **Screenshots:** Open AgentHub 1.36.0.
   alt="The first screen of the getting-started guide, “What would you like to get done first?”, with three cards: Set up a personal work assistant (marked Suggested), Build or improve something, and Get a recurring browser task done. Below them, “Or start from a ready-made task” with the first two task cards, Office and Sales."
 >
 
-The guide opens the first time you open Home, and any time later from **Getting started** in the
-sidebar. Pick one of three goals — the work assistant is suggested, because it needs neither code
-nor the built-in browser. Words with a dotted underline, such as *agent*, show a one-sentence
-explanation.
+For users without sessions of their own, the guide opens on Home; you can reopen it any time from
+**Getting started** in the sidebar. Pick one of three goals — the work assistant is suggested,
+because it needs neither code nor the built-in browser. Words with a dotted underline, such as
+*agent*, show a one-sentence explanation.
 
 </WalkthroughStep>
 
@@ -56,9 +56,11 @@ ChatGPT app — or an API key, paid per use. You sign in when your first session
   alt="The demo confirmation: “The demo uses your AI account. You sign in to your plan when it opens; it then counts against your plan’s usage limits. It deletes itself two hours after its last activity.” Below it a choice between Claude and Codex (OpenAI), the checkbox “Let the demo act without asking”, and the buttons Start demo and Cancel."
 >
 
-The work-assistant and browser paths offer a short demo. Before it starts, you confirm which
-account it runs on and how it is billed: against your plan's usage limits, or per use with an API
-key. Each demo deletes itself two hours after its last activity.
+The work-assistant path offers a short demo; the browser demo is available only if the
+integrated browser is enabled. Before it starts, you confirm which account it runs on and how it
+is billed — against your plan's usage limits, or per use with an API key — and whether Open
+AgentHub auto-approves the demo's tool-approval requests, preset to your instance's default.
+Each demo deletes itself two hours after its last activity.
 
 </WalkthroughStep>
 
@@ -118,12 +120,13 @@ usage charges.
   alt="The screen “Make it regular”: a weekday-morning summary task in a text box, the cost note, the schedule note “Runs on weekdays at 8:00 your time (9:00 after the clocks change). In UTC: Mon–Fri at 07:00 UTC”, the button Give an agent a scheduled task, and a box “Where to find my answer tomorrow” with the button Open Home."
 >
 
-A scheduled task runs on its own and reports back — the assistant's on weekdays at 8:00 your
-time — and you find its answer on Home by the task's title. Schedules run in fixed UTC: your time
-is converted once when you create the task, and the guide shows the local time after the clocks
-change (for example 9:00 instead of 8:00). Runs work unattended, and whether tool approvals are
-granted automatically follows [Auto approve](/auto-approve) — so start with one manual run and
-check [Usage and cost](/usage).
+A scheduled task is set to run unattended; open its session from Home, by the task's title, to
+check the result. The guide's weekday option converts 8:00 your time once to a fixed UTC
+schedule; its preview uses your browser's time zone, so your local run time may change when the
+clocks change (for example 9:00 instead of 8:00). Whether Open AgentHub's tool-approval requests
+are approved automatically follows [Auto approve](/auto-approve); the agent's own checks and MCP
+restrictions still apply, and task instructions are not a technical restriction — so start with
+one manual run and check [Usage and cost](/usage).
 
 </WalkthroughStep>
 
@@ -137,8 +140,8 @@ check [Usage and cost](/usage).
   alt="The screen “Answer from anywhere”: when an agent needs a decision, it asks you under Needs you on Home, and you can also answer from your phone. The button Open Needs you, a short explanation of Needs you, and the note that chat apps such as Telegram or Slack are not set up on this instance."
 >
 
-When an agent needs a decision, it asks you under Needs you — open your Open AgentHub address in
-your phone's browser to answer on the go. [Telegram and Signal](/chat) or [Slack](/slack)
+When an agent sends a decision request to Open AgentHub, it appears under Needs you — open your
+Open AgentHub address in your phone's browser to answer on the go. [Telegram and Signal](/chat) or [Slack](/slack)
 (Enterprise) work too if your administrator has enabled them; the guide tells you whether they
 are set up.
 
@@ -154,10 +157,11 @@ are set up.
   alt="The screen “Later: a team of agents”: an example org chart, marked example roles, for preparing a well-reasoned product decision — a Lead who writes a one-page decision, with Research and Reviewer below. Under it the button Copy the lead’s instructions, and the note that sharing a project with colleagues is part of the Enterprise edition."
 >
 
-Start with one agent. When you want more, a [project](/projects) bundles related sessions, and
-its agents can work together as a team — the guide's example is a lead with a research and a
-review helper. Every helper is another agent on your AI account, so grow step by step and check
-[Usage and cost](/usage) along the way.
+Start with one agent. When you want more, a [project](/projects) groups related sessions — it
+does not [share](/sharing) them with other people — and its agents can work together as a team,
+like the guide's example of a lead with a research and a review helper. Helpers need permission
+to start sessions and available capacity, and you can choose none; every helper is another agent
+on your AI account, so grow step by step and check [Usage and cost](/usage).
 
 </WalkthroughStep>
 

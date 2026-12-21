@@ -1,5 +1,5 @@
 <script setup>
-import { provide, ref } from 'vue'
+import { nextTick, provide, ref } from 'vue'
 
 // One dialog for the whole walkthrough rather than one per step: the native <dialog> opened
 // with showModal() traps focus, makes the page behind it inert and closes on Escape by itself,
@@ -8,9 +8,12 @@ const dialog = ref(null)
 const current = ref(null)
 let opener = null
 
-function open(step, trigger) {
+async function open(step, trigger) {
   current.value = step
   opener = trigger
+  // The dialog's content only renders once current is set; opening before that render would
+  // give showModal() nothing to focus, leaving focus on the bare dialog instead of Close.
+  await nextTick()
   dialog.value?.showModal()
 }
 
@@ -158,6 +161,14 @@ provide('walkthrough-zoom', open)
   margin: 0 auto;
   max-width: 100%;
   height: auto;
+}
+
+/* On a phone, fitting the image to the screen would show it no larger than inline; at natural
+   size the reader pans across it and can actually read the app's text. */
+@media (max-width: 640px) {
+  .wt-dialog-image img {
+    max-width: none;
+  }
 }
 
 /* The site's theme switch sets html.dark, which prefers-color-scheme (and so <picture>

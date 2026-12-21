@@ -44,7 +44,7 @@ function open(event) {
       <button type="button" class="wt-zoom" @click="open">
         <span class="visually-hidden">Enlarge screenshot: </span>
         <img
-          :class="{ 'wt-img-light': srcDark }"
+          :class="srcDark ? 'wt-img-light' : 'wt-img-only'"
           :src="image.src"
           :alt="alt"
           :width="width"
@@ -167,6 +167,11 @@ function open(event) {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Some screens exist only as light captures; full brightness would glare on a dark page. */
+.dark .wt-img-only {
+  filter: brightness(0.85);
 }
 
 .wt-zoom:focus-visible {
