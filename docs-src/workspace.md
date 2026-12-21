@@ -128,10 +128,13 @@ smaller instead of being covered. Every button is at least 44 px high. To keep t
 one row, **Auto approve** reads **Auto**, **Send**, **Queue** and **Stop** show only their mark, and
 the account the session runs on is in the **⋯** menu.
 
-In the Workspace, **⌘ Terminal** in the conversation's toolbar (next to **Find in conversation…**)
-opens the agent's console in a drawer below the conversation, and **›_ Shell** opens a separate
-shell in the session's container. The shell is only offered to the session owner. In a legacy chat session,
-**›_ Shell** sits in the composer's row with the other controls.
+Nothing sits above the conversation: it starts right under any notices and uses the full height
+down to the composer. To see the agent's console without leaving the Workspace, open the **⋯** menu
+and choose **⌘ Terminal below conversation**; it opens in a drawer under the conversation.
+**›_ Shell below conversation** opens a separate shell in the session's container the same way.
+Choose the entry again to close the drawer. The shell is only offered to the session owner. The
+**Terminal** and **Shell** buttons of the view switch show the same console at full height. In a
+legacy chat session, **›_ Shell** sits in the composer's row with the other controls.
 
 The model, account and auto-approve controls sit together in the composer.
 
@@ -145,7 +148,16 @@ The model, account and auto-approve controls sit together in the composer.
   links, the API and the MCP tools. The agent itself keeps its whole conversation: a resumed
   session continues with everything, and so does one you [continue locally](/local-sessions).
   The terminal history is limited separately, to its last 1 MB.
-- **Find in conversation…** searches the messages that are loaded.
+- **Find in the conversation** with the magnifier button in the session bar at the bottom, or
+  with **Ctrl+F** (**⌘F** on a Mac) while the conversation is on screen. A small search row opens
+  over the bottom of the conversation; nothing else moves. Matches are highlighted in place and
+  the row shows which one you are on ("2 of 5"). **Enter** or **↑** goes to the previous (older)
+  match, **Shift+Enter** or **↓** to the next (newer) one, and the arrow buttons do the same on a
+  touch screen. **Esc** or **✕** closes it. Find starts at the newest match and searches the
+  messages that are loaded; use **Load earlier messages** to include older ones. Inside the
+  terminal, Ctrl+F belongs to the agent's console; pressing it a second time while the search row
+  has focus opens the browser's own find. For a session without its own transcript the row says
+  **Find in terminal history…**.
 - Each message has **Copy** and **Quote** actions; **Quote** puts the text into your draft.
 - Hover a time stamp for the full date and time.
 - The conversation survives a pause, a restart and a runtime update, and it follows the agent's
@@ -213,9 +225,9 @@ the buttons are drawn smaller than the area that reacts to your finger, so each 
 The input starts one line high and grows with what you type. Your draft is kept per session
 while you look at another one.
 
-Where there is no composer, the model, account and auto-approve state move to the conversation's
-toolbar: a Viewer sees the model there, read-only; a stopped or autonomous session shows the
-model, the account and the auto-approve state there. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
+Where there is no composer, the model, account and auto-approve state move to the session bar at
+the bottom: a Viewer sees the model there, read-only; a stopped or autonomous session shows the
+model, the account and the auto-approve state there. On a phone they are in the **⋯** menu. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
 it stays in sight on every tab; the model is switched there with the CLI's own command.
 
 ## The Terminal tab

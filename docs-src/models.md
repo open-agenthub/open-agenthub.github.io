@@ -25,7 +25,7 @@ The Workspace composer shows the model the session runs on (**CLI default** unti
 next to **Stop** and **Send**. Click it to pick another model from the account's list, or type an
 id, then press **Switch** or **Save for restart**. The picker opens upwards and says which of the
 two happens before you press it; Esc closes it. Where there is no composer (a stopped session, a
-Viewer) the model is in the conversation's toolbar instead.
+Viewer) the model is in the session bar at the bottom instead, and in the **⋯** menu on a phone.
 
 **Edition:** Community · **Who:** the session owner and, in a [shared](/sharing) session
 (Enterprise), collaborators. Viewers see the current model but cannot change it.
