@@ -151,8 +151,8 @@ The model, account and auto-approve controls sit together in the composer.
 - **Find in the conversation** with the magnifier button in the session bar at the bottom (on a
   phone: **⋯** › **Find in conversation**), or with **Ctrl+F** (**⌘F** on a Mac) while the
   conversation is on screen. A small search row opens
-  over the bottom of the conversation; nothing else moves. Matches are highlighted in place and
-  the row shows which one you are on ("2 of 5"). **Enter** or **↑** goes to the previous (older)
+  over the bottom of the conversation; nothing else moves. Every occurrence is highlighted in place,
+  also inside long tool output, and the row shows which one you are on ("2 of 5"). **Enter** or **↑** goes to the previous (older)
   match, **Shift+Enter** or **↓** to the next (newer) one, and the arrow buttons do the same on a
   touch screen. **Esc** or **✕** closes it. Find starts at the newest match and searches the
   messages that are loaded; use **Load earlier messages** to include older ones. Inside the
@@ -228,7 +228,8 @@ while you look at another one.
 
 Where there is no composer, the model, account and auto-approve state move to the session bar at
 the bottom: a Viewer sees the model there, read-only; a stopped or autonomous session shows the
-model, the account and the auto-approve state there. On a phone they are in the **⋯** menu. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
+model, the account and the auto-approve state there. On a phone, or when the bar is too narrow for them, they and
+the find button are in the **⋯** menu. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
 it stays in sight on every tab; the model is switched there with the CLI's own command.
 
 ## The Terminal tab
