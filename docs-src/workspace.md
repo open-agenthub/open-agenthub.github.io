@@ -148,8 +148,9 @@ The model, account and auto-approve controls sit together in the composer.
   links, the API and the MCP tools. The agent itself keeps its whole conversation: a resumed
   session continues with everything, and so does one you [continue locally](/local-sessions).
   The terminal history is limited separately, to its last 1 MB.
-- **Find in the conversation** with the magnifier button in the session bar at the bottom, or
-  with **Ctrl+F** (**⌘F** on a Mac) while the conversation is on screen. A small search row opens
+- **Find in the conversation** with the magnifier button in the session bar at the bottom (on a
+  phone: **⋯** › **Find in conversation**), or with **Ctrl+F** (**⌘F** on a Mac) while the
+  conversation is on screen. A small search row opens
   over the bottom of the conversation; nothing else moves. Matches are highlighted in place and
   the row shows which one you are on ("2 of 5"). **Enter** or **↑** goes to the previous (older)
   match, **Shift+Enter** or **↓** to the next (newer) one, and the arrow buttons do the same on a
