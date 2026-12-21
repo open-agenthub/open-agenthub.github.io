@@ -71,8 +71,8 @@ start in it — receive what is allowed here, including secrets you add to the p
 
 ### For a session
 
-The new, edit and duplicate dialogs, and the **Secrets** panel above a running session, have one
-control per secret:
+The new, edit and duplicate dialogs have one control per secret. To change what a running or
+scheduled session gets, open **⋯ → Edit session** and press **Save**:
 
 | Level | The session gets it | Its child sessions get it |
 | --- | --- | --- |
@@ -87,6 +87,14 @@ sessions** can also give a session a secret its project does not select.
 
 A session started by another session never gets more than its parent holds.
 
+For a scheduled session, changes apply from its next run; a run in progress keeps its variables.
+If the hub refuses a choice (for example a secret outside a limited token's scope), Edit session
+says why and saves nothing.
+
+To see what a session holds without changing it, open **⋯** in its bottom bar: **Secrets (n)**
+lists each secret with its delivery, where it comes from and whether child sessions get it.
+Viewers and Collaborators of a shared session do not see this list. A share link never shows it.
+
 ## How the agent receives it
 
 | Delivery | Where | Changes in a running session |
@@ -94,8 +102,10 @@ A session started by another session never gets more than its parent holds.
 | File | `~/.secrets/<name>`, read-only | Appear, change or disappear within about a minute |
 | Environment variable | `$NAME` in the agent's process | Take effect at the next start |
 
-When a variable changed, the session view, the sessions list and Settings → Secrets show a note
-with **Restart now**. A restart interrupts a turn in progress, so it asks once more; the conversation
+When a variable changed, the session's **⚠** indicator lists *Restart to apply secret changes*
+with **Restart now**. The sessions list marks the session, and Settings → Secrets shows a note.
+A restart interrupts a turn in progress, so it asks once more. If recent progress has not been
+saved, it also asks you to confirm. A short message confirms the restart, and the conversation
 continues afterwards. Only a session running interactively is offered the restart. Pausing the session takes a value away at once.
 
 The agent can list what it has with the `secrets_list` tool — names, delivery and location, never
