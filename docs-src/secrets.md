@@ -53,8 +53,18 @@ start in it — receive what is allowed here, including secrets you add to the p
 
 ### For a session
 
-The new, edit and duplicate dialogs, and the **Secrets** panel above a running session, have one
-control per secret:
+In **New session** or **⋯ → Edit session**, go to **General → Secrets**. Secrets the session
+can use appear first, including those selected by its project. The duplicate dialog uses the
+same list.
+
+Choose **Add a secret from your library** to see the rest. The number counts secrets still
+available to add. Search by name, then select **This session** or **Also child sessions**.
+The list closes and the secret moves up. Choose **Not allowed** to return it to the library.
+This keeps the stored secret intact. Start the session or save your changes to apply the
+selection. For a schedule, changes apply from the next run.
+
+For a new value, use **+ New secret** above the list when available. Saving it stores it
+immediately, even if you cancel the session dialog.
 
 | Level | The session gets it | Its child sessions get it |
 | --- | --- | --- |
