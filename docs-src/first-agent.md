@@ -98,17 +98,18 @@ Each task contains its own guard rails, so the agent asks you before anything th
 **Work assistant**
 
 ```text
-Compare [3 concrete options] for [my goal]. First ask me about missing must-have criteria.
-Deliver a table with cost, fit and sources and a reasoned recommendation. Get my decision
-before you contact anyone, buy or publish anything.
+Compare [3 concrete options] for [my goal]. First ask me about missing
+must-have criteria. Deliver a table with cost, fit and sources and a
+reasoned recommendation. Get my decision before you contact anyone, buy or
+publish anything.
 ```
 
 **Browser task**
 
 ```text
-Collect five suitable offers for [what you need] from public pages. Make a comparison table
-with price, key facts and the source link for each. Do not sign in anywhere and do not buy
-anything.
+Collect five suitable offers for [what you need] from public pages. Make a
+comparison table with price, key facts and the source link for each. Do not
+sign in anywhere and do not buy anything.
 ```
 
 In the browser an agent can read and compare web pages, fill in forms, collect data into a table
@@ -125,8 +126,9 @@ Credentials** (see [Git](/git)).
 ![The screen "Connect where your code lives". It explains that a repository is the folder with your app's code, that the administrator has not connected GitHub or GitLab, and offers "Add a token under Credentials" and "How to create a token". Below: "No code yet? Choose another goal — the work assistant needs no repository."](/img/start/connect-your-code.png)
 
 ```text
-Look at this repository and suggest the three smallest improvements with the biggest benefit.
-Explain each in two sentences. Ask me before you change anything.
+Look at this repository and suggest the three smallest improvements with the
+biggest benefit. Explain each in two sentences. Ask me before you change
+anything.
 ```
 
 ## 5. Make it regular
@@ -175,11 +177,21 @@ below (or use **Copy the lead's instructions** in the guide). Replace [question]
 question:
 
 ```text
-You lead a small team with one job: prepare a well-reasoned decision on [question]. Work in this project.
-1. First ask me for the must-have criteria and how many helpers you may start: none, one or two. Start no helper before I answer.
-2. With none, do the research and the review yourself. With one, start one helper that finds the options and then checks them for weak points. With two, start a "Research" helper that finds 3 to 5 options with sources, and a "Reviewer" helper that checks them for weak points and counter-arguments. Start helpers in this project and let them delete themselves after one day.
-3. Have the helpers message you their results. Then write me a one-page decision: the options, a table with cost, fit and sources, your recommendation and the open risks.
-4. Do not contact anyone outside this team, buy anything, sign in anywhere or publish anything without asking me first.
+You lead a small team with one job: prepare a well-reasoned decision on
+[question]. Work in this project.
+1. First ask me for the must-have criteria and how many helpers you may
+   start: none, one or two. Start no helper before I answer.
+2. With none, do the research and the review yourself. With one, start one
+   helper that finds the options and then checks them for weak points. With
+   two, start a "Research" helper that finds 3 to 5 options with sources,
+   and a "Reviewer" helper that checks them for weak points and
+   counter-arguments. Start helpers in this project and let them delete
+   themselves after one day.
+3. Have the helpers message you their results. Then write me a one-page
+   decision: the options, a table with cost, fit and sources, your
+   recommendation and the open risks.
+4. Do not contact anyone outside this team, buy anything, sign in anywhere
+   or publish anything without asking me first.
 5. When you are done, delete the helpers and tell me.
 ```
 
