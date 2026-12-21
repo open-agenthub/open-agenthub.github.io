@@ -115,7 +115,7 @@ requests relayed to chat, the detected account email is replaced with `[account 
 ## Fewer interruptions
 
 - Use **Allow (don't ask again)** for tools you approve over and over.
-- For unattended work, give the session an allow list under **Advanced** in the
+- For unattended work, give the session an allow list under **Developer settings** in the
   [New session dialog](/sessions#tool-policy-for-unattended-sessions).
 - Turn on [auto approve](/auto-approve) for a container you would hand over anyway.
 
