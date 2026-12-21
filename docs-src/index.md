@@ -28,7 +28,8 @@ If you have a cluster, go to [Install](/getting-started). If you are upgrading a
 existing release, read [Upgrading](/upgrading) first — there is one Helm pitfall that
 bites almost everyone.
 
-New here? The [feature overview](/features) lists every feature, its edition and the page that
+New to agents? [First steps at a glance](/walkthrough) follows the getting-started guide in the
+app, one screenshot per step. The [feature overview](/features) lists every feature, its edition and the page that
 explains it. To learn the daily work, start with [Sessions](/sessions), [Projects](/projects),
 the [Workspace](/workspace) and [Questions and approvals](/questions-approvals).
 

@@ -6,7 +6,8 @@ Open AgentHub runs these agents on your organisation's server, with **your own**
 
 This page walks you through the getting-started guide in the app, screen by screen. You don't
 need to be a developer. For a short reference of the guide itself (when it opens, how to skip
-it, what it stores) see [First steps in the app](/first-steps).
+it, what it stores) see [First steps in the app](/first-steps). The short picture version is
+[First steps at a glance](/walkthrough).
 
 **Edition:** Community. Sharing a project with colleagues and Slack are Enterprise. **Who:** every
 user. You can follow the guide as a regular user once your instance is set up. Your
@@ -25,7 +26,7 @@ independently of your laptop.
 The guide opens by itself the first time you open Home. You can also open it at any time with
 **Getting started** in the sidebar.
 
-![The first screen of the getting-started guide asks "What would you like to get done first?" and offers three cards: Build or improve something, Get a recurring browser task done, and Set up a personal work assistant.](/img/start/choose-a-goal.png)
+![The first screen of the getting-started guide asks "What would you like to get done first?" and offers three cards: Set up a personal work assistant (marked Suggested), Build or improve something, and Get a recurring browser task done. Below them, "Or start from a ready-made task" begins with the Office and Sales cards.](/img/walkthrough/choose-a-goal.png)
 
 | Choose | If you want | You need |
 |---|---|---|
