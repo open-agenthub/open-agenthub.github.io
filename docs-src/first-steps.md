@@ -3,7 +3,8 @@
 The first time you sign in, Open AgentHub opens a short guide. It asks what you want to get done,
 helps you connect your AI account, and ends with one real task you can copy and give to an agent.
 You don't need to be a developer. For a walk-through with screenshots, see
-[Your first agent, step by step](/first-agent).
+[First steps at a glance](/walkthrough) (one picture per step) or
+[Your first agent, step by step](/first-agent) (in full).
 
 **Edition:** Community. Sharing a project with colleagues is Enterprise. **Who:** every user; no
 step needs an administrator.
