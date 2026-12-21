@@ -54,17 +54,20 @@ incurs API usage charges.
 
 ### Every weekday at a fixed time
 
-Tick **Every weekday at … UTC** on a task to open New session in **Scheduled** mode instead. You
+Tick the schedule box on a task (for example **Mon–Fri at 07:00 UTC · Mon–Fri 8:00 your time now**) to open New session in **Scheduled** mode instead. You
 can still change the time there before you start.
 
 - **The time is UTC.** Schedules run in UTC. The guide converts 8:00 in your browser's time zone
   once, when you create the task, and the UTC time then stays fixed. It shows what that means for
   you now and after the next clock change — for Berlin in winter: "Every weekday at 07:00 UTC ·
-  8:00 your time now, 9:00 after the clocks change". You can edit the schedule (cron, UTC) in the
-  form.
-- **Nobody watches a scheduled run.** With [Auto approve](/auto-approve) on, the agent uses its
-  tools without asking; with it off, a step that needs your permission waits under
-  [Needs you](/needs-you) for a limited time and is not done if nobody answers. The instructions in
+  8:00 your time now, 9:00 after the clocks change". East of UTC a local morning can fall on the
+  previous UTC day; the box then names the real UTC days, for example Sun–Thu for Sydney. You can
+  edit the schedule (cron, UTC) in the form.
+- **Nobody watches a scheduled run.** With [Auto approve](/auto-approve) on, tool-approval requests
+  handled by Open AgentHub are approved automatically; the agent's own checks and MCP restrictions
+  still apply. With it off, requests that need approval wait for the session owner for a limited
+  time — under [Needs you](/needs-you), for agents that send them to Open AgentHub; unanswered
+  requests expire and the requested action is denied. The instructions in
   the task tell the agent what to do and avoid; they are not a technical restriction. Start with
   one manual run and review the result before you schedule it.
 - **It needs a saved sign-in.** A scheduled run cannot sign in by itself. If you have no saved plan
