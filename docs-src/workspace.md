@@ -180,7 +180,10 @@ small dot.
   commands and, where the CLI offers them, skills. Up and Down move the highlight, Tab or Enter
   complete it, Escape closes the list.
 - **Suggestions:** when the CLI predicts your next message, it appears greyed out in the input.
-  **→** or **Tab** accepts it into your draft; you still send it yourself. Typing dismisses it.
+  **→** or **Tab** accepts it into your draft; you still send it yourself. Typing or **Escape**
+  dismisses it. While a suggestion shows, the composer's control row reminds you of the keys
+  ("→ or Tab to accept suggestion", shortened to "→ or Tab" on a phone); the input does not move
+  when it appears or goes. Suggestions currently come from Claude Code only.
 - **Attachments:** paste an image, drop files onto the composer, or use the **＋** button (**Attach files**). The
   files are uploaded to the session's [files](/files) and the agent receives them with your
   message; images show as thumbnails in the conversation.
