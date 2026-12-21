@@ -24,11 +24,58 @@ Your progress is saved with your account, so your phone and your computer show t
 
 | Path | What you get |
 |---|---|
+| **Set up a personal work assistant** (suggested) | Research, drafts and follow-ups. It keeps working when your laptop is closed. |
 | **Build or improve something** | For people who already have code: an agent works on your app and shows you what it changed. |
 | **Get a recurring browser task done** | An agent uses a real browser for research or data collection — once, or on a schedule. |
-| **Set up a personal work assistant** | Research, drafts and follow-ups. It keeps working when your laptop is closed. |
 
-Not sure? Start with the work assistant.
+Not sure? Start with the suggested one: the work assistant needs neither code nor the built-in
+browser.
+
+Words such as *agent*, *session*, *project* and *Needs you* are underlined with dots in the guide.
+Click or tap one (or hover over it with the mouse) for a one-sentence explanation; Escape or a click
+elsewhere closes it.
+
+## Or start from a ready-made task
+
+Below the paths, the first screen has four tasks by job. Each one says what you get back and what
+the agent must not do:
+
+| Job | Task | What you get back |
+|---|---|---|
+| Office | A short briefing to start the day | At most five points with links, from pages you choose. |
+| Sales | A list of possible customers, with sources | Up to ten companies in a table, each with the public page it came from. |
+| Research | A question answered with sources | A short answer first, then where the sources agree and disagree. |
+| Personal | Keep an eye on a price | The lowest total price found at your chosen shops, with a source and check date. |
+
+These describe the result you ask for, not a guaranteed one. **Show the task** shows the full text;
+**Give an agent this task** opens New session with it and a title filled in. Replace the parts in
+[brackets] and start it. Each run uses your AI account and counts against your plan's limits or
+incurs API usage charges.
+
+### Every weekday at a fixed time
+
+Tick **Every weekday at … UTC** on a task to open New session in **Scheduled** mode instead. You
+can still change the time there before you start.
+
+- **The time is UTC.** Schedules run in UTC. The guide converts 8:00 in your browser's time zone
+  once, when you create the task — for example 07:00 UTC for Berlin in winter — and shows both. The
+  UTC time stays fixed, so your local run time may change when the clocks change. You can edit the
+  schedule (cron, UTC) in the form.
+- **Nobody watches a scheduled run.** With [Auto approve](/auto-approve) on, the agent uses its
+  tools without asking; with it off, a step that needs your permission waits under
+  [Needs you](/needs-you) for a limited time and is not done if nobody answers. The instructions in
+  the task tell the agent what to do and avoid; they are not a technical restriction. Start with
+  one manual run and review the result before you schedule it.
+- **It needs a saved sign-in.** A scheduled run cannot sign in by itself. If you have no saved plan
+  sign-in or API key yet, the guide says so: run the task once by hand and sign in there — the
+  sign-in is saved for later runs — or add an API key under **Settings → Credentials** and choose
+  **API key** in the form.
+
+### Where to find my answer tomorrow
+
+On **Home**, under **What your agents are up to**, by the task's title — open it to read the latest
+answer. If the agent has a question for you, it is at the top under [Needs you](/needs-you). The
+guide has an **Open Home** button for this, on the first screen and in **Make it regular**.
 
 ## Connect your AI account
 
@@ -83,11 +130,14 @@ Deliver a table with cost, fit and sources and a reasoned recommendation. Get my
 before you contact anyone, buy or publish anything.
 ```
 
+Below it, the guide shows one finished row of such a comparison, marked as an example, so you can
+picture the result before you start.
+
 The browser path also explains what agents can do there (read and compare pages, fill in forms,
 collect data into a file, hand over to you for a login), the assistant path how to answer from your
 phone ([Telegram and Signal](/chat), [Slack](/slack) if your administrator enabled them). Both have
 a **Make it regular** step: **Give an agent a scheduled task** opens New session in Scheduled mode
-with a weekly version of the task. Every run uses your AI account, so start weekly and check
+with a weekly version of the task and a title, so you find it on Home the next day. Every run uses your AI account, so start weekly and check
 [Usage and cost](/usage) after the first runs.
 
 ## Later: a team of agents
