@@ -47,23 +47,26 @@ the agent must not do:
 | Research | A question answered with sources | A short answer first, then where the sources agree and disagree. |
 | Personal | Keep an eye on a price | The lowest total price found at your chosen shops, with a source and check date. |
 
-These describe the result you ask for, not a guaranteed one. **Show the task** shows the full text;
-**Give an agent this task** opens New session with it and a title filled in. Replace the parts in
-[brackets] and start it. Each run uses your AI account and counts against your plan's limits or
+These describe the result you ask for, not a guaranteed one. **Preview the task** shows the full
+text; **Edit this task** opens New session with it and a title filled in, with the cursor on the
+first part in [brackets]. Replace every such part: a scheduled task is not started while one is
+left, and an interactive one asks you once whether the agent should ask you instead. If you leave
+New session without starting, the task is dropped — the next **Give an agent a task** opens empty. Each run uses your AI account and counts against your plan's limits or
 incurs API usage charges.
 
 ### Every weekday at a fixed time
 
-Tick the schedule box on a task (for example **Mon–Fri at 07:00 UTC · Mon–Fri 8:00 your time now**) to open New session in **Scheduled** mode instead. You
+Tick **Run on weekdays at 8:00 your time** on a task to open New session in **Scheduled** mode instead. You
 can still change the time there before you start.
 
 - **The time is UTC.** Schedules run in UTC. The guide converts 8:00 in your browser's time zone
-  once, when you create the task, and the UTC time then stays fixed. It shows what that means for
-  you now and after the next clock change — for Berlin in winter: "Every weekday at 07:00 UTC ·
-  8:00 your time now, 9:00 after the clocks change". East of UTC a local morning can fall on the
-  previous UTC day; the box then names the real UTC days, for example Sun–Thu for Sydney. You can
-  edit the schedule (cron, UTC) in the form.
-- **Nobody watches a scheduled run.** With [Auto approve](/auto-approve) on, tool-approval requests
+  once, when you create the task, and the UTC time then stays fixed. It shows your time first and
+  the UTC schedule underneath — for Berlin in winter: "Runs on weekdays at 8:00 your time (9:00
+  after the clocks change)" and "In UTC: Mon–Fri at 07:00 UTC". East of UTC a local morning can
+  fall on the previous UTC day; the UTC line then names the real days, for example Sun–Thu for
+  Sydney. You can edit the schedule (cron, UTC) in the form.
+- **Nobody watches a scheduled run.** The note shows whether [Auto approve](/auto-approve) is on
+  or off by default on your instance; **Details** explains the rest. With it on, tool-approval requests
   handled by Open AgentHub are approved automatically; the agent's own checks and MCP restrictions
   still apply. With it off, requests that need approval wait for the session owner for a limited
   time — under [Needs you](/needs-you), for agents that send them to Open AgentHub; unanswered
@@ -72,13 +75,16 @@ can still change the time there before you start.
   one manual run and review the result before you schedule it.
 - **It needs a saved sign-in.** A scheduled run cannot sign in by itself. If you have no saved plan
   sign-in or API key yet, the guide says so: run the task once by hand and sign in there — the
-  sign-in is saved for later runs — or add an API key under **Settings → Credentials** and choose
-  **API key** in the form.
+  sign-in is saved for later runs — or add an API key under **Settings → Credentials**. New session
+  will not start an Autonomous or Scheduled session whose billing has no saved sign-in or key; it
+  names a saved one that would work, and you choose it under the agent's billing.
 
 ### Where to find my answer tomorrow
 
 On **Home**, under **What your agents are up to**, by the task's title — open it to read the latest
-answer. If the agent has a question for you, it is at the top under [Needs you](/needs-you). The
+answer. If the agent has a question for you, it is at the top under [Needs you](/needs-you). Home
+shows the latest six sessions; if yours is not there, choose **All sessions** or type the title into
+**Find a session** in the sidebar. The
 guide has an **Open Home** button for this, on the first screen and in **Make it regular**.
 
 ## Connect your AI account
@@ -141,7 +147,9 @@ The browser path also explains what agents can do there (read and compare pages,
 collect data into a file, hand over to you for a login), the assistant path how to answer from your
 phone ([Telegram and Signal](/chat), [Slack](/slack) if your administrator enabled them). Both have
 a **Make it regular** step: **Give an agent a scheduled task** opens New session in Scheduled mode
-with a weekly version of the task and a title, so you find it on Home the next day. Every run uses your AI account, so start weekly and check
+with a scheduled version of the task and a title, so you find it on Home the next day: the
+browser task every Monday at 8:00 your time, the assistant's on weekdays at 8:00, shown the same way
+as above. Every run uses your AI account, so start weekly and check
 [Usage and cost](/usage) after the first runs.
 
 ## Later: a team of agents
