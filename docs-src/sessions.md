@@ -45,6 +45,19 @@ repositories and prompts you trust while credentials are present.
 
 ## The New session dialog
 
+In **New session** and **Edit session**, use **General** for the session name, task,
+agent and model, project, secrets and schedule where available. To clone a repository,
+choose a branch or adjust tool access and resources, expand **Developer settings**.
+
+With a connected Git provider, Developer settings starts open. Otherwise it starts closed.
+Open or close it to remember your choice for both dialogs on this account in this browser.
+Closing the section keeps your entries. If a field such as the CPU limit or extra tools
+configuration fails validation, the section opens and focuses the field. This leaves your
+saved preference unchanged.
+
+Scheduled sessions have fewer editable settings. You can still find automatic runtime
+image updates under **Developer settings**.
+
 | Field | Notes |
 | --- | --- |
 | **Title**, **Description** | The description tells the other agents of the project what this one is for. |
@@ -55,12 +68,12 @@ repositories and prompts you trust while credentials are present.
 | **Secrets** | Which stored [secrets](/secrets) this session receives. |
 | **Repositories** | One or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
 | **Auto-delete** | Delete the session on its own after a number of hours or days, counted from its start or from its last activity. |
-| **Advanced** | Tool policy, [MCP servers](/mcp-servers), container image, resources, **Run as root**. |
+| **Developer settings** | Tool policy, [MCP servers](/mcp-servers), container image, resources, **Run as root**. |
 | **Auto approve** | New sessions run tools without asking by default. Clear this before starting to review requests. |
 
 ### Tool policy for unattended sessions
 
-Under **Advanced**, Autonomous and Scheduled sessions take an allow list: built-in tools and
+Under **Developer settings**, Autonomous and Scheduled sessions take an allow list: built-in tools and
 patterns, full MCP tool names, and shell commands (exact commands for Claude, command prefixes for
 Codex and the others; Cursor has no shell list). Empty fields allow nothing in that category.
 
