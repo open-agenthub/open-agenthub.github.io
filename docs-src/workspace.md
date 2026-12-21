@@ -190,7 +190,8 @@ small dot.
 - **◼** (**Stop the agent**) interrupts the agent's current turn. It appears beside Send only
   while the agent is working, including while a turn waits for your approval or answer, and is
   gone when the agent is idle. Cursor and OpenClaw don't report when a turn starts and ends, so
-  for them Stop stays visible while the agent is connected.
+  for them Stop stays visible while the agent is connected. Stop leaves the session running.
+  [Check what happens to pending messages](#messages-that-wait) before sending more.
 - **Model**: the model the session runs on. Click it (or Tab to it and press Enter) to switch;
   the picker opens upwards. See [Models](/models#switching-the-model-of-a-running-session).
 - **Account** appears beside the model in both editions. Owners see the short login name.
@@ -377,6 +378,12 @@ When the agent is busy, a message you send is shown as pending until the agent t
   turn to end.
 - **Interrupt and send** stops the agent's turn, and the agent then takes your message at once.
 - **✕** stops showing it as pending.
+
+**Stop** interrupts the current turn. It does not empty the agent's queue. Claude Code may
+start a queued message immediately. Codex can put a follow-up queued with Tab back in the
+terminal input. Claude Code can also restore the interrupted prompt there. After stopping,
+open **Terminal** to check for a draft. Edit it and press Enter to send it, or clear it
+before writing a different message in Workspace. Sending the same message again can duplicate it.
 
 While the agent is not ready yet (for example while the session is starting), messages go into a
 queue above the composer, marked *Queued · will be sent when the agent is ready*. **Edit** puts
