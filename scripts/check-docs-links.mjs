@@ -28,6 +28,14 @@ for (const [route, { html }] of pages) {
     if (!page) problems.push(`${route}: missing page ${href}`);
     else if (hash && !page.ids.has(decodeURIComponent(hash))) problems.push(`${route}: missing anchor ${href}`);
   }
+  // Screenshots live in docs-src/public and are copied, not bundled, so VitePress does not fail
+  // the build when one is renamed or missing; the page would just show a broken image.
+  for (const [, src] of main.matchAll(/<img [^>]*src="([^"]+)"/g)) {
+    if (/^[a-z]+:/i.test(src)) continue;
+    checked++;
+    if (!src.startsWith('/docs/') || !fs.existsSync(path.join(docs, src.slice('/docs/'.length))))
+      problems.push(`${route}: missing image ${src}`);
+  }
 }
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-console.log(`PASS: ${checked} internal links and anchors in ${pages.size} documentation pages`);
+console.log(`PASS: ${checked} internal links, anchors and images in ${pages.size} documentation pages`);

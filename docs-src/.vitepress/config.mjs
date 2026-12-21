@@ -25,6 +25,7 @@ export default defineConfig({
         items: [
           { text: 'Feature overview', link: '/features' },
           { text: 'Install', link: '/getting-started' },
+          { text: 'Your first agent, step by step', link: '/first-agent' },
           { text: 'First steps in the app', link: '/first-steps' },
           { text: 'Evaluation checklist', link: '/evaluate' }
         ]
