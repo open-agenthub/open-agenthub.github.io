@@ -84,7 +84,8 @@ read them, or press Enter while it has focus; Esc returns to the bar.
 - **Context handover delayed** means the new conversation has yet to receive the previous
   context. Select **Check agent terminal** to see what the agent is waiting for.
 - **Session could not start** shows the full reason (a failed clone, an image that cannot be
-  pulled, …) with **Copy**. Everyone who can open the session sees it. When the session is
+  pulled, …) with **Copy** (owner; people a session is shared with see that it stopped, not
+  why). When the session is
   stopped, **View startup failure details** in the bottom notice opens it.
 - **Restart to apply secret changes** (owner): a changed secret variable reaches the agent only at
   its next start. **Restart now** asks once more, then restarts; the conversation continues.
