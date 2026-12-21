@@ -172,7 +172,7 @@ OpenCode's managed tool policy and approval prompts still apply to tools started
 ## The composer
 
 Type in **Give your agent a task…** and press **Enter** to send (**Shift+Enter** for a new line),
-or select the round **Send** button (a paper plane) at the end of the row. While the agent is
+or select the round **Send** button (an up-arrow, **↑**) at the end of the row. While the agent is
 still starting, the same button queues your message: its tooltip says **Queue** and it carries a
 small dot.
 
@@ -184,7 +184,10 @@ small dot.
 - **Attachments:** paste an image, drop files onto the composer, or use the **＋** button (**Attach files**). The
   files are uploaded to the session's [files](/files) and the agent receives them with your
   message; images show as thumbnails in the conversation.
-- **◼** (**Stop the agent**) interrupts the agent's current turn.
+- **◼** (**Stop the agent**) interrupts the agent's current turn. It appears beside Send only
+  while the agent is working, including while a turn waits for your approval or answer, and is
+  gone when the agent is idle. Cursor and OpenClaw don't report when a turn starts and ends, so
+  for them Stop stays visible while the agent is connected.
 - **Model**: the model the session runs on. Click it (or Tab to it and press Enter) to switch;
   the picker opens upwards. See [Models](/models#switching-the-model-of-a-running-session).
 - **Account** appears beside the model in both editions. Owners see the short login name.
