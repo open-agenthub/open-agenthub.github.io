@@ -106,11 +106,28 @@ Two other kinds of request appear in the same place:
 
 ### The account email check
 
-Claude Code asks before a tool call would send the signed-in account's email address to the
-network. In an Interactive session without auto approve, that question is shown in the terminal
-and you decide. In Autonomous sessions and sessions with auto approve on, AgentHub declines it
-automatically; auto approve is not treated as consent to share the email address. In permission
-requests relayed to chat, the detected account email is replaced with `[account email]`.
+**Edition:** Community · **Agent:** Claude
+
+AgentHub checks Claude's web tool calls and the shell commands it recognises as able to reach
+the network for the known email address of the signed-in Claude account, also percent encoded
+(`%40`), before the command runs. When it detects the address:
+
+- **Interactive session without auto approve:** you get an approval request in the Workspace and
+  in chat, with the address shown as `[account email]`. The command runs only if you allow it,
+  even when Bash is on the session's allow list or you chose **Allow (don't ask again)** for Bash
+  before. **Allow (don't ask again)** on this request applies to sending the address only, not to
+  every later Bash command.
+- **Autonomous and scheduled sessions, and sessions with auto approve on:** the call is refused.
+  The agent is told that sending the address needs a person's approval and carries on without
+  it. Auto approve is not consent to share the address.
+
+From release 1.37.1 on, AgentHub makes this check itself. Earlier releases relied on Claude Code's
+own question, which newer Claude Code versions no longer ask. Claude Code still refuses on its own
+when the address is used as a client's identity, for example in a User-Agent.
+
+Limits: this check is not a general block on sending personal data, and other approval rules
+still apply. It sees the tool call itself. It does not see an address that a script reads
+from a file or an environment variable while it runs.
 
 ## Fewer interruptions
 
