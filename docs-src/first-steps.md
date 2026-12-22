@@ -60,12 +60,10 @@ incurs API usage charges.
 Tick **Run on weekdays at 8:00 your time** on a task to open New session in **Scheduled** mode instead. You
 can still change the time there before you start.
 
-- **The time is UTC.** Schedules run in UTC. The guide converts 8:00 in your browser's time zone
-  once, when you create the task, and the UTC time then stays fixed. It shows your time first and
-  the UTC schedule underneath — for Berlin in winter: "Runs on weekdays at 8:00 your time (9:00
-  after the clocks change)" and "In UTC: Mon–Fri at 07:00 UTC". East of UTC a local morning can
-  fall on the previous UTC day; the UTC line then names the real days, for example Sun–Thu for
-  Sydney. You can edit the schedule (cron, UTC) in the form.
+- **The guide uses your browser’s time zone.** A weekday task set for 8:00 stays at
+  8:00 in that zone through daylight saving changes. In **New session**, check **Next run**
+  and search **Time zone** by city to change it. You can also
+  [edit the schedule later](/sessions#scheduled-sessions).
 - **Nobody watches a scheduled run.** The note shows whether [Auto approve](/auto-approve) is on
   or off by default on your instance; **Details** explains the rest. With it on, tool-approval requests
   handled by Open AgentHub are approved automatically; the agent's own checks and MCP restrictions

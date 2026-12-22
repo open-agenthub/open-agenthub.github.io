@@ -121,9 +121,9 @@ usage charges.
 >
 
 A scheduled task is set to run unattended; open its session from Home, by the task's title, to
-check the result. The guide's weekday option converts 8:00 your time once to a fixed UTC
-schedule; its preview uses your browser's time zone, so your local run time may change when the
-clocks change (for example 9:00 instead of 8:00). Whether Open AgentHub's tool-approval requests
+check the result. The guide now keeps weekday tasks at 8:00 in your browser’s time zone.
+The pictures show the earlier UTC preview. You can [change the zone](/sessions#scheduled-sessions)
+in New session or Edit session. Whether Open AgentHub's tool-approval requests
 are approved automatically follows [Auto approve](/auto-approve); the agent's own checks and MCP
 restrictions still apply, and task instructions are not a technical restriction — so start with
 one manual run and check [Usage and cost](/usage).
