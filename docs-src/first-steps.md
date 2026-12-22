@@ -60,8 +60,8 @@ incurs API usage charges.
 Tick **Run on weekdays at 8:00 your time** on a task to open New session in **Scheduled** mode instead. You
 can still change the time there before you start.
 
-- **The guide uses your browser’s time zone.** A weekday task set for 8:00 stays at
-  8:00 in that zone through daylight saving changes. In **New session**, check **Next run**
+- **The guide uses your browser’s time zone.** A weekday task set for 8:00 stays
+  scheduled for 8:00 in that zone through daylight saving changes. In **New session**, check **Next run**
   and search **Time zone** by city to change it. You can also
   [edit the schedule later](/sessions#scheduled-sessions).
 - **Nobody watches a scheduled run.** The note shows whether [Auto approve](/auto-approve) is on

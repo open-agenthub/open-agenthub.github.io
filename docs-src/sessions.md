@@ -20,17 +20,18 @@ network policy and credentials. This page covers creating a session, the choices
 In **New session**, choose **Scheduled** and enter a five-field cron expression under
 **Schedule (cron)**. **Time zone** starts with your browser’s zone. Type a city to search,
 then select an IANA name such as `Europe/Berlin`. Check **Next run** before starting.
-For example, `0 8 * * 1-5` runs at 08:00 Monday through Friday in Berlin, both in summer
-and in winter. Viewers in another time zone also see their local time.
+For example, `0 8 * * 1-5` is scheduled for 08:00 Monday through Friday in Berlin, both in
+summer and in winter. Viewers in another time zone also see their local time.
 
 The owner can change either field in **Edit session**. The zone stays with the session
-when you travel. Changing the zone keeps the hours and weekdays you entered. To move an
+when you travel. Changing the zone keeps the hours and weekdays you entered, so the actual run time moves;
+check **Next run** before saving. To move an
 older 07:00 UTC task to 08:00 Berlin time, change **both** the hour and the zone. Changes
 apply to future runs. To change the agent, billing, policy or runtime settings, delete
 and recreate the session.
 
-A time skipped when clocks move forward has no run that day. A time that occurs twice
-when clocks move back can run twice. Choose a time outside that interval for a once-daily
+A time skipped when clocks move forward may have no run that day. A time that occurs twice
+when clocks move back may run twice. Choose a time outside that interval for a once-daily
 task. The next run is an estimate. A previous job still running or an unavailable cluster
 can delay or prevent it.
 
