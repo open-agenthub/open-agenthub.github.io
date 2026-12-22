@@ -9,8 +9,7 @@ Under **Settings → Credentials**, store an SSH private key, or a GitLab/GitHub
 optionally `known_hosts` for the server. Values are written to a per-user Kubernetes
 secret, never kept in the database, and never returned by the API.
 
-Inside the session the token is wired up as a git credential helper for HTTPS remotes, and
-exported as `GITLAB_TOKEN` so `glab` works. A GitLab token needs `write_repository` for
+The session configures Git for HTTPS remotes and sets up `gh` or `glab` for the token’s host. A GitLab token needs `write_repository` for
 clone and push, or `api` if you want `glab` to open merge requests.
 
 ## Option 2 — connect an account over OAuth
@@ -127,12 +126,17 @@ keep the scopes they were issued with. Disconnect and reconnect to pick up new o
 
 ### Making `gh` and `glab` work inside a session
 
-Sessions get their CLI credentials from the git credential store, which is assembled from
-the **providers of the repositories attached to that session**. So a session only has an
-authenticated `gh` if at least one of its repositories was chosen through the repository
-picker — picking it there is what records the provider. A repository typed in as a plain
-URL has no provider attached, and `gh` will be unauthenticated even though the account is
-connected.
+In all editions, the session owner can use a saved token or a connected account.
+For OAuth, ask your operator to configure the provider, then connect your account
+and choose the repository through the repository picker. Pasting a URL alone
+doesn’t tell the session which connected account to use. A saved personal access
+token works without the picker.
+
+Git, `gh` and `glab` use one credential per host. If the session has both a connected
+account and a saved token for the same host, the connected account takes precedence.
+On self-hosted GitLab, run `glab api user` from the repository to check which account
+is active. The session updates the CLI configuration when it refreshes the OAuth
+token. You don’t need to run `glab auth login`.
 
 ### Self-hosted instances
 
