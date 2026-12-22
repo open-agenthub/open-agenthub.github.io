@@ -102,6 +102,18 @@ stored per user and per account:
 A running session reports its list shortly after it starts, so the dialog knows an account once
 any session has run on it.
 
+## New models need a current runtime
+
+A model that is newer than the agent's CLI does not appear in the list, and the CLI may refuse
+it. Release 1.37.1 updates the runtimes to Claude Code 2.1.355 and Codex 0.179.0:
+
+- **Claude Opus 5.6** (`claude-opus-5-6`) and **Claude Sonnet 5.6** (`claude-sonnet-5-6`) need
+  Claude Code 2.1.354 or later. With 1.37.1 they are listed, and on most plans Claude Code's default and its
+  `opus` and `sonnet` aliases now point to them.
+- Running sessions keep the runtime they started with. Restart them once after the update:
+  **⋯ → Update now** in the session bar, or pause and resume the session. Then **Refresh** the
+  model list.
+
 ## What the status line means
 
 | Status | Meaning |
