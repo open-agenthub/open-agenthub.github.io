@@ -108,9 +108,9 @@ Two other kinds of request appear in the same place:
 
 **Edition:** Community · **Agent:** Claude
 
-AgentHub checks every web tool call and every shell command that can reach the network for the
-email address of the signed-in Claude account, also percent encoded (`%40`), before the
-command runs:
+AgentHub checks Claude's web tool calls and the shell commands it recognises as able to reach
+the network for the known email address of the signed-in Claude account, also percent encoded
+(`%40`), before the command runs. When it detects the address:
 
 - **Interactive session without auto approve:** you get an approval request in the Workspace and
   in chat, with the address shown as `[account email]`. The command runs only if you allow it,
@@ -125,7 +125,8 @@ From release 1.37.1 on, AgentHub makes this check itself. Earlier releases relie
 own question, which newer Claude Code versions no longer ask. Claude Code still refuses on its own
 when the address is used as a client's identity, for example in a User-Agent.
 
-Limits: the check sees the tool call itself. It does not see an address that a script reads
+Limits: this check is not a general block on sending personal data, and other approval rules
+still apply. It sees the tool call itself. It does not see an address that a script reads
 from a file or an environment variable while it runs.
 
 ## Fewer interruptions
