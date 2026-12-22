@@ -27,8 +27,27 @@ The owner can change either field in **Edit session**. The zone stays with the s
 when you travel. Changing the zone keeps the hours and weekdays you entered, so the actual run time moves;
 check **Next run** before saving. To move an
 older 07:00 UTC task to 08:00 Berlin time, change **both** the hour and the zone. Changes
-apply to future runs. To change the agent, billing, policy or runtime settings, delete
-and recreate the session.
+apply to future runs. To change the agent, billing, policy, system prompt or runtime settings,
+[duplicate the session](#duplicate-a-session) with the new values and delete the old one.
+
+### The task of a scheduled session
+
+Before its first run a scheduled session has no conversation yet, so the task it will run is shown
+where you look at the session:
+
+- on the **Session is waiting for its schedule** notice under the conversation, and
+- in the session details of the **⋯** menu in the session bar.
+
+Long tasks show their first lines (three on a desktop, two on a phone); **Show all** opens the rest.
+
+The owner can change the task in **Edit session → Task**. The new task applies from the **next
+scheduled run**; a run already in progress finishes with the task it started with. A scheduled
+session always needs a task, so the field cannot be saved empty. API and MCP callers change it
+with `prompt` on the session update (`PATCH /api/sessions/{id}`, the `session_update` tool); only
+scheduled sessions accept it.
+
+People the session is shared with ([sharing](/sharing), Enterprise) and share links do not see the task on the notice or in the
+details, and cannot change it. They see what the session does once it has run, in its conversation.
 
 A time skipped when clocks move forward may have no run that day. A time that occurs twice
 when clocks move back may run twice. Choose a time outside that interval for a once-daily
@@ -155,6 +174,10 @@ to the session's [files](/files).
 **Duplicate session** copies a session's configuration into a new, independent session: agent,
 billing, project, repositories, policy, resources and, if you tick them, the MCP configuration and
 saved MCP servers. It does not copy the conversation, files, sharing settings or browser cookies.
+
+The dialog shows the **Task** and the **System prompt** of the original, ready to edit. For a
+scheduled session this is the way to change settings that **Edit session** keeps fixed, such as
+the system prompt or the agent: duplicate it, adjust the copy, then delete the original.
 
 ## Continue an autonomous run interactively
 
