@@ -39,6 +39,19 @@ Whether a session counts as API spend is decided by the credential the hub gave 
 by the cost figure the CLI sends. Claude Code and OpenCode also report a price-table cost for
 subscription sessions; that figure does not count as spend.
 
+### Claude cost estimates
+
+For your monthly budget, use **API cost**. It counts the cost Claude Code reports for
+API-key sessions. If you use the usage API, the separate `estimatedCostUsd` field in
+`/api/usage/summary` and `/api/usage/sessions` estimates what the tokens would cost
+at [standard Claude API rates](https://platform.claude.com/docs/en/about-claude/pricing),
+checked on 22 December 2026. This estimate includes subscription usage.
+
+The estimate assumes five-minute cache writes and standard prompt lengths. It can
+differ from your bill, for example on Haiku 5.5 prompts over 100,000 tokens. Unknown
+versions use their model family's default rates. Missing or unrecognised families
+use Sonnet 4 rates. Updates to the table apply only to newly recorded usage.
+
 ## Which agents are recorded
 
 | Agent | Tokens | Cost |
