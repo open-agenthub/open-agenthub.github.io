@@ -53,8 +53,10 @@ Limits:
 - Agent CLIs in the terminal choose their own colours. The terminal raises any text colour that
   would be too faint on its background, but a CLI that paints its own background blocks (for
   example a dark diff) still paints them. Many CLIs have their own light/dark setting.
-- A diagram in the conversation is drawn in the theme that was active when it appeared, and keeps
-  it until the conversation is opened again.
+- Flowcharts, sequence diagrams and Gantt charts in conversations and Markdown file previews
+  use the Workspace colours in both themes. Some diagram colours change only when you reopen
+  the conversation or file. On a narrow screen, scroll sideways inside a Gantt chart to see
+  later dates.
 - Pages inside the browser pane and HTML files previewed in Files are shown as they are.
 
 ### Preferred interface
