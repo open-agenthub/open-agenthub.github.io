@@ -132,9 +132,13 @@ Nothing sits above the conversation: it starts right under any notices and uses 
 down to the composer. To see the agent's console without leaving the Workspace, open the **⋯** menu
 and choose **⌘ Terminal below conversation**; it opens in a drawer under the conversation.
 **›_ Shell below conversation** opens a separate shell in the session's container the same way.
-Choose the entry again to close the drawer. The shell is only offered to the session owner. The
-**Terminal** and **Shell** buttons of the view switch show the same console at full height. In a
-legacy chat session, **›_ Shell** sits in the composer's row with the other controls.
+Only the session owner can open a shell. In a legacy chat session, you can also use **›_ Shell**
+in the composer. The **Terminal** and **Shell** tabs show the console at full height.
+
+To close the drawer, select **×** in its header or choose the same menu entry again. With the
+keyboard, focus the close button and press **Escape**. While you type in the console, **Escape**
+goes to the program running there. Closing the drawer returns focus to the control you used to
+open it. You can reopen the drawer without restarting the shell.
 
 The model, account and auto-approve controls sit together in the composer.
 
