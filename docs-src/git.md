@@ -18,6 +18,21 @@ Users click **Connect** on the Account page and authorize once; sessions then cl
 push without anyone handling a token. Tokens are stored in a per-user Kubernetes secret and
 refreshed automatically.
 
+### Scheduled runs
+
+In both editions, an administrator configures the Git provider. As the session
+owner, connect your account under **Settings → Account**, then select that
+account for the repository when you create a scheduled session.
+
+With background renewal enabled, the hub keeps the schedule’s Git credentials
+current between runs, even if the first run is hours away. This also applies to
+existing schedules. Renewal requires a provider that issues a refresh token.
+Replace expired manual tokens yourself.
+
+If the provider refuses renewal, open the session’s **⚠** details and reconnect
+the account under **Settings → Account**. The next scheduled run uses the new
+sign-in. Reconnecting does not retry a run that already failed.
+
 ### Your callback URL
 
 Register this as the redirect URI at the provider:
