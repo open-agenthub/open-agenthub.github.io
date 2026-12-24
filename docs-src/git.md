@@ -174,6 +174,14 @@ Generated-with: Open AgentHub (https://open-agenthub.github.io)
 
 Anyone who can read the commit can see this line. It identifies the tool without naming a co-author or including your server address, user ID or session details. Turning it off leaves existing history unchanged.
 
-Community enables the line by default. Turn off **Commit trailer** in your settings for future sessions or under **Developer settings** when creating or editing a session. An administrator can disable it for everyone. Enterprise starts with the line off and the administrator controls it for the entire instance.
+In Community, the line is on by default.
 
-The session checks ordinary `git commit -m` commands. It skips merge, fixup and squash commits and leaves existing trailers alone. It can also skip the line when a repository uses message hooks, templates or custom trailer rules. Tools that bypass the session Git command can omit it too.
+- Open **Settings → Interface** and turn off **Commit trailer** to change your account default.
+- In **New session** or **Edit session**, expand **Developer settings** and change **Commit trailer** to override your default for that session.
+- Administrators can turn it off for everyone under **Session defaults**.
+
+In Enterprise, the line is off by default. Administrators can turn it on for the whole instance under **Session defaults**. This setting takes precedence over personal and session choices.
+
+Changes apply when a session starts, including the next scheduled run. Restart a running session to pick up a change. Existing commits keep their original messages.
+
+The session checks ordinary `git commit -m` commands. It skips merge, fixup and squash commits and leaves existing attribution alone. It can also skip the line when a repository uses message hooks, templates or custom trailer rules. Commands that open an editor, read a message from a file or bypass the session Git command can omit it too.
