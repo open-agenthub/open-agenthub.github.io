@@ -176,6 +176,7 @@ The API key, rotation and GitOps setup are described in [Upgrading](/upgrading#i
 | `ee.groups.userinfoTimeoutSeconds` | `5` | How long a userinfo call may take. |
 | `ee.groups.userinfoEndpoint` | empty | Overrides the userinfo endpoint from your provider's discovery document. |
 | `ee.groups.maxStaleMinutes` | `60` | How long the last identity-provider groups stay in force while the source cannot be read. `0` drops them at the first failure. |
+| `ee.groups.shareVisibility` | `all` | Which groups people can find and share a session with: `all` (every group; admins always see every group) or `member` (only their own groups). Anything else fails the install. See [Which groups you can pick](/sharing#which-groups-you-can-pick). |
 
 ## Licence report warning
 
