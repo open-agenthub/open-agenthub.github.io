@@ -225,8 +225,17 @@ AgentHub groups are not affected. A userinfo call waits at most 5 seconds (`ee.g
 
 1. Open **Settings → Usage limits & groups → Groups & roles**.
 2. Type a name under **new AgentHub group** and click **Create group**.
-3. In the member list that opens, type the username of someone who has signed in and click
-   **Add member**. Click **Remove** to take someone out.
+3. In the member list that opens, click into the field: it suggests people who have signed in,
+   most recently active first. Type part of a name, username or email to narrow the list
+   (for example `jones` finds "Robert Jones"). Pick someone with a click, or with the arrow keys
+   and **Enter**, then click **Add member** (or press **Enter** again). Click **Remove** to take
+   someone out.
+
+People already in the group are listed as "already a member" and cannot be picked again. Someone
+who has never signed in does not appear and cannot be added; ask them to sign in once. Typing an
+exact username without picking a suggestion still works. Only admins get suggestions, and only for
+AgentHub groups; identity-provider groups take their members from your provider. On a touch
+screen the suggestions are tall enough to tap (44 px).
 
 Click the member count of any group to see its members. Identity-provider groups list who signed in
 with them; their members can only be changed at your provider.
