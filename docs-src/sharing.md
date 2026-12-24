@@ -78,8 +78,9 @@ Owners then have to enter the exact username or email.
 
 ## Share with a group
 
-In the same **Share session** dialog, the field also offers the groups you belong to. They are
-listed as soon as you click into the field and narrowed as you type, each with its source:
+In the same **Share session** dialog, the field also offers groups — by default every group of
+your organisation, your own listed first (see [Which groups you can pick](#which-groups-you-can-pick)).
+They are listed as soon as you click into the field and narrowed as you type, each with its source:
 **ops · AgentHub** for a group created in the admin area, **ops · identity provider** for a group
 from your sign-in. See [Groups](/admin#groups).
 
@@ -106,11 +107,40 @@ Access follows membership, on every request:
   `ee.groups.maxStaleMinutes` (60 by default), the member's identity-provider groups are dropped
   and the session closes until the provider answers again.
 
-You can only pick groups you belong to, so you cannot hand a session to a group you have nothing to
-do with. People who share a session with you through a group find it under
+People who share a session with you through a group find it under
 [Shared with me](#shared-with-me), marked "via group …", and get the same desktop notification as
 for any other share. The [MCP restrictions](#mcp-restrictions-for-the-whole-session) apply to them
 as to everyone else.
+
+### Which groups you can pick
+
+**Edition:** Enterprise · **Who:** session owner; the operator sets the rule
+
+| You are | `ee.groups.shareVisibility: all` (default) | `member` |
+|---|---|---|
+| an admin | every group | every group |
+| anyone else | every group | only the groups you belong to |
+
+"Every group" means every AgentHub group and every identity-provider group that at least one user
+was in at their last sign-in. A group your provider knows but nobody has signed in with yet is not
+offered, because the hub has not heard of it. You see group names only, never who is in a group;
+admins see members under **Settings → Usage limits & groups**. Up to 20 groups are suggested at a
+time, so type part of the name to find one in a long list.
+
+Sharing with a group you are not in gives its members exactly the role you chose (Viewer or
+Collaborator) on that session and its child sessions, nothing more. It does not make you a member,
+and it gives the members no other right the group has.
+
+You can share only with a group that exists. A misspelt name is refused with "No such group" rather
+than waiting for a group of that name to appear later.
+
+Keep in mind that everyone in the group sees the session under **Shared with me** and gets the
+desktop notification. If you shared with a large group by mistake, remove the share: the session
+closes for them at once.
+
+Operators who want the old behaviour, where people can share only with their own groups, set
+`ee.groups.shareVisibility: member` (see [Chart values](/chart-values)). A misspelt value stops the
+install. Project shares still offer only the groups you belong to.
 
 Group shares are managed only in the web app. Personal API tokens and the MCP tools cannot create
 or change them; members can still reach the session through both.
