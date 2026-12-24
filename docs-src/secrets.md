@@ -19,6 +19,25 @@ Open **Settings → Secrets** and click **+ Add secret**.
 | **Value** | Write-only: it is never shown again. When changing a secret, leave it empty to keep the stored value |
 | **What it is for** | Optional, shown to you and in the session dialogs |
 
+### The value of a file secret
+
+With **File in ~/.secrets**, **Value** is a multi-line field for a whole key or config file:
+
+- It is masked by default. **Show** reveals the text, **Hide** masks it again. While it is
+  masked, the field cannot be copied.
+- Paste the complete file. Line breaks are kept exactly as pasted: Windows line endings (CRLF),
+  blank lines and the final newline included. The session's file has the same bytes.
+- **Load from file…** reads a file from your computer into the field. The file is read in the
+  browser, so nothing is uploaded before you save. It must be UTF-8 text without NUL characters.
+  For a binary file, store it base64-encoded and decode it in the session.
+- Below the field you see the size and the number of lines, measured against the 16 KiB limit.
+  Saving is not possible while the value is over the limit.
+
+An **Environment variable** keeps a one-line masked field.
+
+The value is never kept in a draft or in your browser's storage. If you close the form without
+saving, it is gone.
+
 Limits: 32 secrets per user, 16 KiB per value, names up to 64 characters. Variable names use letters,
 digits and `_`; file names may not start with a dot. Names the runtime sets itself are refused —
 `AGENTHUB_*`, `HOME`, `PATH`, the agent CLIs' own variables such as `CLAUDE_*` or `CODEX_*`, and
@@ -32,7 +51,9 @@ another name.
 
 In **New session**, or when editing a session you own, choose **+ New secret** below
 **Project**. Enter the name, choose how to deliver it and enter the masked value.
-For a multi-line key, paste the complete value at once. Choose **Save secret**.
+For **File in ~/.secrets** the value is the same multi-line field as in Settings, with **Show**
+and **Load from file…** (see [The value of a file secret](#the-value-of-a-file-secret)).
+Choose **Save secret**.
 
 - **Personal** gives this session access by default. Child sessions do not inherit it.
 - With an existing project selected, choose **Project** to add it to the project's selection
