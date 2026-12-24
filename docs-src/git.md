@@ -163,3 +163,25 @@ token, and API endpoints are derived from it.
 No extra egress configuration is needed for gitlab.com, github.com, or a self-hosted
 instance on 443 or 22 — agent pods may already reach those ports. Only a Git server on a
 non-standard port needs an entry in `agent.extraEgressPorts`.
+
+## Optional commit trailer
+
+Open AgentHub can add one line to commits made by agents or by you in the session terminal.
+
+```text
+Generated-with: Open AgentHub (https://open-agenthub.github.io)
+```
+
+Anyone who can read the commit can see this line. It identifies the tool without naming a co-author or including your server address, user ID or session details.
+
+In Community Edition, the line is on by default.
+
+- Open **Settings → Interface** and turn off **Commit trailer** to opt out for all your sessions.
+- In **New session** or **Edit session**, expand **Developer settings** and turn off **Commit trailer** to opt out for that session.
+- Administrators can turn it off for everyone under **Session defaults**. Turning it back on respects both opt-outs.
+
+In Enterprise Edition, the line is off by default. The administrator’s choice under **Session defaults** applies to all users and sessions on the instance. Personal and session controls are disabled and show “Set by your administrator”.
+
+Changes apply when a session starts, including the next scheduled run. Restart a running session to pick up a change. Existing commits keep their original messages.
+
+The session checks ordinary `git commit -m` commands. It skips merge, fixup and squash commits and leaves existing attribution alone. It can also skip the line when a repository uses message hooks, templates or custom trailer rules. Commands that open an editor, read a message from a file or bypass the session Git command can omit it too.
