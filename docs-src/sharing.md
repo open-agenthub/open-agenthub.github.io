@@ -221,8 +221,17 @@ tokens of a local test provider.
 ## "Shared with me"
 
 Sessions shared with you, directly, through a group or through a project, appear in the sidebar, on Home and on
-the **Sessions** page in the group **Shared with me**. Child sessions are nested under their
-parent ("child of …"). Each row shows your role, the owner ("by …"), the repository and, where it
+the **Sessions** page in the group **Shared with me**. In the sidebar, expand a project name
+to see the sessions in it. **No project** holds sessions outside a project. Click or tap a name
+again to collapse it. This browser remembers which groups you closed. Search by project name
+to find a session in a closed group.
+
+The sidebar groups sessions by where they are now. A child in the same project appears under
+its parent. A child in another project appears there, even when it inherits access from its
+parent. Viewers and Collaborators can see the owner on each row. Only the owner can use **+**
+to start a session in that project.
+
+Each row shows your role, the owner ("by …"), the repository and, where it
 applies, "via group …" or "via project …". With **Group by → Repository** a shared session sits under its
 repository like your own.
 
