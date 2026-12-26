@@ -20,18 +20,21 @@ Project names must be unique per owner, ignoring case.
 
 ## Project controls
 
-Each project header in the sidebar has these controls:
+To start a session in a project you own, point to its name and click **+**. On a touch
+screen the button is always visible. With a keyboard, focus the project name, press **Tab**
+and then **Enter**. In **New session**, check the **Project** selection and the secrets it
+provides. You can change the project before starting the session.
+
+Click the project name to collapse or expand it. Open **⋯** beside **+** for the other controls.
 
 | Control | What it does |
 | --- | --- |
-| **↑ / ↓** (Move up, Move down) | Change the order of the projects |
-| **✎** (Rename) | Rename the project |
-| **●** (Color) | Pick a colour for the project marker |
-| **⚿** (Secrets) | Choose which stored secrets the project's sessions receive, see [Secrets](/secrets) |
-| **⇪** (Share project) | Share the project with a user or group (Enterprise), see [Sharing](/sharing) |
-| **×** (Delete project) | Delete the project; its sessions stay, ungrouped |
-
-Click the project name to collapse or expand it.
+| **Move up** or **Move down** | Change the order of the projects |
+| **Rename** | Rename the project |
+| **Color** | Pick a colour for the project marker |
+| **Secrets** | Choose which stored secrets the project's sessions receive. See [Secrets](/secrets). |
+| **Share project** | Share the project with a user or group (Enterprise). See [Sharing](/sharing). |
+| **Delete project** | Delete the project. Its sessions stay, ungrouped. |
 
 ## What a project gives its sessions
 
