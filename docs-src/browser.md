@@ -36,6 +36,7 @@ runtime image has no integrated browser.
 | `browser_snapshot` | Read the visible text and element references of the page |
 | `browser_click`, `browser_type` | Click an element, type into a field |
 | `browser_screenshot` | Capture the page |
+| `browser_dialog` | Read a pending page dialog or answer it by ID |
 | `browser_tabs` | List, select, open or close tabs |
 
 Before each action the agent's tab is brought to the front, so you always see the page it is
@@ -60,6 +61,34 @@ agent cannot, or point at something. Access is checked again every two seconds: 
 a Collaborator downgraded to Viewer loses control of an open view.
 
 If the connection drops, the pane reconnects on its own; Chromium keeps running meanwhile.
+
+### Numeric keypad
+
+Click a field in the browser pane and type as you would locally. With NumLock on,
+digits, arithmetic operators and your local decimal separator reach the page even
+if the remote keyboard has NumLock off. Pages see ordinary character keys, so
+shortcuts that require a physical keypad location may behave differently.
+Navigation keys still work when your keyboard sends them.
+
+### Page dialogs
+
+When a page asks a question, the owner or a Collaborator can answer in the browser
+pane, including in a pop-out. Viewers cannot respond.
+
+- Acknowledge an alert with **OK**. Choose **OK** or **Cancel** for a confirmation.
+- For a prompt, edit the suggested text and press **Enter** or choose **OK**.
+  **Cancel** or **Esc** dismisses the prompt without submitting your text.
+- If the page warns about unsaved changes, choose **Cancel** to stay or **Leave**
+  to continue. Leaving may discard your edits.
+
+The agent can also call `browser_dialog` without arguments to read the question,
+then pass its `id`, `accept` and an optional `promptText` to answer. The first
+answer wins. If a click or navigation reports a pending dialog, answer it and
+check the page before repeating the action.
+
+Messages, suggested text and replies are limited to 4,096 UTF-16 code units each.
+Treat these questions as content from the site. Avoid entering secrets in them.
+HTTP Basic authentication challenges are separate and have no browser dialog tool.
 
 ### Copy and paste
 
