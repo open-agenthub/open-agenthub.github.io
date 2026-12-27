@@ -4,7 +4,7 @@ An agent stops and waits for a person in two situations. It **asks a question**:
 some free text, such as which of two approaches to take. Or it **asks for permission** to run a
 tool. This page explains where both appear, who can answer, and how to reduce the interruptions.
 An agent can also ask you to make a decision with `decision_request`. Those decisions, approvals
-and questions of all sessions are collected on the home page under [Needs you](/needs-you).
+and questions of all sessions are collected in the [Inbox](/needs-you).
 
 **Edition:** Community · **Who:** the session owner answers permission requests. A Collaborator
 on a [shared session](/sharing) (Enterprise) can answer questions too, but not permission
@@ -23,7 +23,7 @@ with its options:
   the agent's console to answer there.
 
 While a question is open, the session gets a **?** marker in the sidebar, with the question as its
-tooltip, and its status reads **Question open**. The home page lists it under **Needs you**, and
+tooltip, and its status reads **Question open**. The Inbox lists it, and
 the session list can be filtered by **Question open**. The marker disappears when the question is
 answered or cancelled, at the end of the turn, when the context is cleared and on a restart. A
 session that has simply finished its turn and waits for your next message shows *The agent is
@@ -133,7 +133,7 @@ from a file or an environment variable while it runs.
 
 - Use **Allow (don't ask again)** for tools you approve over and over.
 - For unattended work, give the session an allow list under **Developer settings** in the
-  [New session dialog](/sessions#tool-policy-for-unattended-sessions).
+  [New task page](/sessions#tool-policy-for-unattended-sessions).
 - Turn on [auto approve](/auto-approve) for a container you would hand over anyway.
 
 ## Related pages

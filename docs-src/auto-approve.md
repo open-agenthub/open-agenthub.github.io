@@ -6,7 +6,7 @@ Existing sessions keep their own setting.
 
 ## Choose before starting
 
-In **Give an agent a task**, clear **Auto approve** to review tool requests.
+On **New task**, under **Agent, image and tools**, clear **Auto approve** to review tool requests.
 Check this before enabling **Developer settings → Run as root**. With both options selected,
 the agent can run commands as root inside its container without waiting for you.
 An unattended task can stall or fail if nobody answers its requests.
@@ -42,9 +42,8 @@ Switching it on also clears the prompts that are already waiting. Without that t
 keep the agent blocked for the rest of its poll window, because auto approve only
 short-circuits *new* requests.
 
-While it is on, the composer shows **⚠ Auto-approve on** in the warning colour; its tooltip
-repeats the warning. In the Terminal and Shell tabs the same badge sits in the session bar. Click
-it to turn auto approve off without a confirmation step.
+The message field shows the setting: **Asks first**, or **Auto-approve on**; its tooltip repeats the
+warning. Click it to change it. Turning it on asks once more, turning it off does not.
 
 Only the session owner can switch it. A Collaborator on a [shared session](/sharing) sees the badge
 while it is on, without the switch; a share link shows neither.

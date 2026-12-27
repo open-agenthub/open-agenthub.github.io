@@ -190,7 +190,7 @@ tokens of a local test provider.
 
 ## "Shared with me"
 
-Sessions shared with you, directly, through a group or through a project, appear in the sidebar, on Home and on
+Sessions shared with you, directly, through a group or through a project, appear in the sidebar, in the Inbox and on
 the **Sessions** page in the group **Shared with me**. In the sidebar, expand a project name
 to see the sessions in it. **No project** holds sessions outside a project. Click or tap a name
 again to collapse it. This browser remembers which groups you closed. Search by project name
@@ -220,7 +220,7 @@ none. Clicking the notification opens the session. With the tab in the foregroun
 extra notice; the session appears in the list.
 
 Status filters such as **Question open** and **Waiting** find shared sessions for every role.
-**Needs you** on Home and the **SESSIONS** badge count a shared session only if you are
+The number next to **Inbox** counts a shared session only if you are
 Collaborator, because a Viewer cannot answer.
 
 ## MCP restrictions for the whole session

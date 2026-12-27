@@ -49,7 +49,7 @@ another name.
 
 ### Add a secret while setting up a session
 
-In **New session**, or when editing a session you own, choose **+ New secret** below
+On **New task** (under **Agent, image and tools**), or when editing a session you own, choose **+ New secret** below
 **Project**. Enter the name, choose how to deliver it and enter the masked value.
 For **File in ~/.secrets** the value is the same multi-line field as in Settings, with **Show**
 and **Load from file…** (see [The value of a file secret](#the-value-of-a-file-secret)).
@@ -92,7 +92,7 @@ start in it — receive what is allowed here, including secrets you add to the p
 
 ### For a session
 
-In **New session** or **⋯ → Edit session**, go to **General → Secrets**. Secrets the session
+On **New task**, open **Agent, image and tools**; in **⋯ → Edit session**, go to **General → Secrets**. Secrets the session
 can use appear first, including those selected by its project. The duplicate dialog uses the
 same list.
 

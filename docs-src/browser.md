@@ -16,7 +16,7 @@ change any settings. This applies only to the integrated browser. Certificate wa
 There is no start button. Ask the agent to open a page, and it calls `browser_start` itself. While
 the browser pod comes up, the pane says *Preparing browser…* and *The agent requested a browser.
 It appears here automatically.* Once it runs, the pane opens beside the conversation and the
-session bar offers **Browser** (on a phone in its **⋯** menu).
+session bar offers **Browser**. On a phone it stands above the conversation.
 
 Each session has at most one browser. It keeps running until the agent calls `browser_stop`, or
 the session is paused, finishes or is deleted.
@@ -99,15 +99,16 @@ same browser. If your browser refuses clipboard access, the pane says so.
 
 ## Arranging the pane
 
-- **Resize**: drag the seam between browser and conversation (25 to 75 %).
-- **Hide**: the **×** on the BROWSER tab, or Esc, closes the pane — *the agent keeps it*. Reopen it
+- **Resize**: drag the seam between browser and conversation.
+- **Hide**: **Chat** in the session bar, or Esc, closes the pane — *the agent keeps it*. Reopen it
   with **Browser** in the session bar.
-- **Phone**: Files, Browser and Agent become tabs.
+- **Phone**: the browser stands above the conversation. **Full screen** gives it the whole page,
+  **Show chat** brings the conversation back. While you type to the agent it makes room.
 
 ### Pop out into its own window
 
-Click **Pop out**, or drag the **BROWSER** tab onto *Drop here to pop out Browser* or release it
-outside the app window. The browser opens in a separate window — for example on a second screen —
+Click **Pop out** in the pane, or drag the **Browser** button of the session bar out of the app
+window (not on a phone). The browser opens in a separate window — for example on a second screen —
 with mouse, keyboard and clipboard working there.
 
 While it is popped out, the pane in the session is hidden and the conversation takes the width;

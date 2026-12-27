@@ -10,8 +10,7 @@ group or a single user.
 
 ## Opening the page
 
-Click **Usage & cost** in the sidebar. The home page also shows **Top spend by session**, with a
-link to the full page. You only ever see your own sessions.
+Click your name at the bottom of the sidebar, then **Usage & cost**. You only ever see your own sessions.
 
 ## What the page shows
 
@@ -126,7 +125,7 @@ limits apply.
 
 ## Deleted sessions
 
-In both editions, look under **Home → Top spend** or **Usage** for **Deleted session**
+In both editions, look under **Usage & cost** for **Deleted session**
 followed by the title at deletion. Older entries and sessions without a saved title
 show only **Deleted session**. Each entry still counts toward the original owner's
 usage and spend. Deleting a session does not reset a limit or make its history available

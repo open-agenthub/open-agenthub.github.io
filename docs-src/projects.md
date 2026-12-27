@@ -11,7 +11,7 @@ an Enterprise feature, see [Sharing](/sharing#share-a-whole-project).
 ## Create a project
 
 - In the sidebar, click **+ New project** and enter a name.
-- Or, while creating a session, choose **Project → New project…** in the **New session** dialog
+- Or, while creating a session, choose **Project → New project…** on **New task**
   and enter a **Project name**. The project is created with no colour and no selected secrets.
   If the session itself then fails to start, the project is kept and stays selected, so a retry
   does not create a second project.
@@ -22,7 +22,7 @@ Project names must be unique per owner, ignoring case.
 
 To start a session in a project you own, point to its name and click **+**. On a touch
 screen the button is always visible. With a keyboard, focus the project name, press **Tab**
-and then **Enter**. In **New session**, check the **Project** selection and the secrets it
+and then **Enter**. On **New task**, check the **Project** selection and the secrets it
 provides. You can change the project before starting the session.
 
 Click the project name to collapse or expand it. Open **⋯** beside **+** for the other controls.
@@ -89,7 +89,7 @@ until the move is finished.
 
 ## Find sessions
 
-- **Find a session…** at the top of the sidebar (Ctrl+K / ⌘K; on a collapsed sidebar, **⌕** opens it) searches your sessions as you type: by title,
+- The search button next to **New task** (Ctrl+K / ⌘K) searches your sessions as you type: by title,
   repository and, for a shared session, the person who shared it or its project. Each result
   shows the session's title on the first line, wrapped onto a second line when it is long, and
   below it in smaller text the status, "shared by …" for a shared session, the agent and sign-in,
