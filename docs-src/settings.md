@@ -71,7 +71,7 @@ starts with Workspace again.
 
 ## Connected accounts
 
-Connect your GitHub or GitLab account, so sessions can clone and push without a personal access
+Connect your GitHub, GitLab or Forgejo account, so sessions can clone and push without a personal access
 token. The tab only appears when the operator has configured a git provider. See [Git](/git).
 
 ## Credentials
@@ -135,7 +135,7 @@ sessions like you can.
 
 ## Webhooks
 
-A webhook trigger starts an **autonomous session** whenever GitHub or GitLab sends a pull request or
+A webhook trigger starts an **autonomous session** whenever GitHub, Forgejo or GitLab sends a pull request or
 merge request event, for example a review session for every new merge request.
 
 1. Under **New webhook trigger**, fill in:
@@ -155,6 +155,10 @@ merge request event, for example a review session for every new merge request.
 2. Click **Create webhook**, then copy the URL and the secret. The secret is shown only once; if you
    lose it, delete the trigger and create a new one.
 3. Register the webhook in the repository:
+   - In **Forgejo**, a repository administrator opens **Settings → Webhooks → Add webhook → Forgejo**.
+     Enter the URL and secret, select POST with JSON and subscribe to pull requests and
+     pull request synchronization. Use trusted repositories only. Forks are ignored.
+     Edits and new commits trigger `updated`, and closing by merge triggers `merged`.
    - **GitLab**: **Settings → Webhooks**, the URL, the secret as **Secret token**, and
      **Merge request events** only.
    - **GitHub**: **Settings → Webhooks**, the URL as **Payload URL**, content type

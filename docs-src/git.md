@@ -5,12 +5,33 @@ of the box; the OAuth one is nicer for more than one user.
 
 ## Option 1 — a token or SSH key
 
-Under **Settings → Credentials**, store an SSH private key, or a GitLab/GitHub token, plus
+Under **Settings → Credentials**, store an SSH private key, or a GitLab, GitHub or Forgejo token, plus
 optionally `known_hosts` for the server. Values are written to a per-user Kubernetes
 secret, never kept in the database, and never returned by the API.
 
-The session configures Git for HTTPS remotes and sets up `gh` or `glab` for the token’s host. A GitLab token needs `write_repository` for
+The session configures Git for HTTPS remotes and sets up `gh`, `glab` or `gt` for the token’s host. A GitLab token needs `write_repository` for
 clone and push, or `api` if you want `glab` to open merge requests.
+
+## Forgejo
+
+Both editions support Forgejo. For a manual token, open **Settings → Credentials → Personal access tokens**,
+choose **Forgejo**, enter the host including any nonstandard port (for example
+`git.example.com:8443`), label and token, then add it. Grant repository access for the
+work you want the agent to do and `read:user` so `gt` can verify your account.
+Use a dedicated non-admin account. Forgejo 17 OAuth grants are not scope-limited.
+
+For account connections, an administrator registers a confidential OAuth application
+with redirect URL `https://hub.example.com/api/git/callback/forgejo` (replace the hub
+host). Set the provider ID and type to `forgejo`, display name to `Forgejo` and
+base URL to a dedicated HTTPS origin without a path. Supply the client ID, client
+secret and shared `Git:StateKey` through deployment secrets. Then each user can
+choose **Connect** in **Settings → Connected accounts**. A connected account takes precedence
+over a manual token on the same host.
+
+Packaged sessions sign in to `gt` automatically. Run `gt api user` to check the account.
+Outside a repository the first successfully authenticated host is the default.
+If login times out, check network access and the port before changing permissions.
+To start a session on pull requests, [configure a webhook](/settings#webhooks).
 
 ## Option 2 — connect an account over OAuth
 
@@ -21,7 +42,7 @@ refreshed automatically.
 ### Scheduled runs
 
 In both editions, an administrator configures the Git provider. As the session
-owner, connect your account under **Settings → Account**, then select that
+owner, connect your account under **Settings → Connected accounts**, then select that
 account for the repository when you create a scheduled session.
 
 With background renewal enabled, the hub keeps the schedule’s Git credentials
@@ -30,7 +51,7 @@ existing schedules. Renewal requires a provider that issues a refresh token.
 Replace expired manual tokens yourself.
 
 If the provider refuses renewal, open the session’s **⚠** details and reconnect
-the account under **Settings → Account**. The next scheduled run uses the new
+the account under **Settings → Connected accounts**. The next scheduled run uses the new
 sign-in. Reconnecting does not retry a run that already failed.
 
 ### Your callback URL
