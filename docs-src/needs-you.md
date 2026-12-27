@@ -84,13 +84,13 @@ When you have [Telegram](/chat#telegram) or [Slack](/slack) linked, a decision i
 too, in the session's conversation or your direct messages. Tool approvals go to the same place.
 
 - **Telegram:** one button per option. To answer in your own words, *reply* to the message.
-- **Slack:** one button per option. To answer in your own words, *reply in the thread*, or press
-  **Answer in your own words…**, which opens a small form.
+- **Slack:** one button per option. To answer in your own words, press
+  **Answer in your own words…**, which opens a small form. If the decision was posted as a message of
+  its own, outside a session's thread, you can also reply in that message's thread.
 
-In Slack, a reply in the session's thread counts as the answer while one decision is open there.
-Before and after that, your replies go to the agent as usual. If several decisions are open in the
-thread, your reply is not sent and you are asked to use the button on the one you mean. If the agent
-accepts only its options, your replies go to the agent.
+Normal replies in a session's Slack thread always go to the agent and never answer a decision, so you
+can ask "show me the logs" before you decide. If you reply to a decision that is already closed, you
+are told so and nothing is sent.
 
 The first answer counts, wherever it is given. Once a request is answered, expires or is
 withdrawn, every copy in the web app, Telegram and Slack says how, and its buttons disappear.
@@ -122,7 +122,8 @@ session. They are deleted with the session.
 - A question of up to 500 characters, up to 10 options of up to 100 characters each.
 - Context and typed answers of up to 4,000 characters. Telegram and Slack show the first 1,200
   characters of the context.
-- A longer typed answer is refused, not cut.
+- A longer typed answer is not cut: the web app counts the characters and sends it once it is short
+  enough.
 - A deadline of at most one week.
 - Questions inside a CLI (such as Claude Code's own question dialog) are answered in the
   session, not in the inbox.
