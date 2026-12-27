@@ -14,7 +14,7 @@ assert.equal(schema.name,'Open AgentHub');
 const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
 for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   if(url.startsWith('#'))assert.ok(ids.has(url.slice(1)),`Missing anchor ${url}`);
-  else if(!/^[a-z]+:/i.test(url))assert.ok(fs.existsSync(path.resolve(root,url)),`Missing file ${url}`);
+  else if(!/^[a-z]+:/i.test(url))assert.ok(fs.existsSync(path.resolve(root,url.replace(/^\//,''))),`Missing file ${url}`);
 }
 for(const [,url] of fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)){
   const p=new URL(url).pathname;
