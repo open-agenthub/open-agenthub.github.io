@@ -271,3 +271,14 @@ is paused or deleted. The agent manages them with built-in tools; see
 - [Workspace](/workspace): the conversation view
 - [Questions and approvals](/questions-approvals)
 - [Sharing](/sharing) (Enterprise)
+
+## When another edit changes a scheduled task
+
+In both editions, the session owner can open **Edit session**, change **Task** and save.
+If another edit changed the task before you saved, the hub refuses the whole edit.
+Choose **Use the new task** to discard your draft or **Keep my text** to keep editing
+your version. Review the other settings and save again. A running job keeps its original task.
+
+For automation, pass the original task text as `expectedPrompt` alongside `prompt`
+in `session_update` or the session PATCH request. A mismatch returns a conflict
+(HTTP 409). Omitting `expectedPrompt` allows overwriting intervening task edits.
