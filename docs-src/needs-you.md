@@ -88,6 +88,8 @@ too, in the session's conversation or your direct messages. Tool approvals go to
   **Answer in your own words…**, which opens a small form. If the decision was posted as a message of
   its own, outside a session's thread, you can also reply in that message's thread.
 
+A decision that asks for a strict choice shows only its option buttons there too; a typed reply does not answer it.
+
 Normal replies in a session's Slack thread always go to the agent and never answer a decision, so you
 can ask "show me the logs" before you decide. If you reply to a decision that is already closed, you
 are told so and nothing is sent.
