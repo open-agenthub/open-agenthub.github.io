@@ -14,11 +14,16 @@ An agent that needs you to choose calls the built-in tool `decision_request`. It
 approve a plan, pick between two designs, or confirm a step that cannot be undone. It sends:
 
 - a **question** of one line,
-- up to 10 **options**, or none if you should answer in your own words (it can also accept your
-  own words besides the options),
+- up to 10 **options**, or none if it asks an open question,
 - **context**: what it found, the trade-offs, what it recommends,
 - an **urgency**: low, normal or high,
 - an optional **deadline**, after which the request closes as *expired*.
+
+**You are not limited to the options.** Next to them you can answer in your own words, for
+example "Only the API today, the database on Monday". The agent is told that this is your own answer
+and not one of its options, and gets it together with its question. An agent can turn this off for a
+single decision when only its options make sense, such as a strict yes/no gate. Then you see only the
+buttons.
 
 The agent then waits for your answer, up to 30 minutes per call (10 by default). If nobody answers
 in that time, the request stays open and the agent can keep waiting with `decision_wait`, or go on
@@ -39,7 +44,7 @@ decision the question, context, urgency and deadline.
 
 | Item | Answer in place |
 | --- | --- |
-| Decision | Click an option, or type your answer and press **Send** |
+| Decision | Click an option, or write in **Answer in your own words…** and press **Send** |
 | Tool approval | **Allow**, **Always allow** or **Deny** |
 | Question open in a CLI | **Open** the session and answer it there |
 | Failed session | **Open** the session |
@@ -54,8 +59,9 @@ opens the session with the request highlighted.
 
 In the inbox and above the conversation, answer buttons and text fields stay compact with
 a mouse. When touch is your primary input, you get larger tap targets, even on a tablet.
-On a touch phone, each option and approval takes a full row. If the agent accepts a written
-answer, type it in the field beside **Send**.
+On a touch phone, each option and approval takes a full row, with the field for your own words below.
+
+Enter sends your answer and Shift+Enter starts a new line. The field grows as you write.
 
 ### Keyboard
 
@@ -65,11 +71,12 @@ When the list has focus:
 | --- | --- |
 | `j` / `k` or ↓ / ↑ | Move between items |
 | `1` … `9` | Choose that option of a decision |
-| `t` | Type an answer to a decision |
+| `t` | Answer a decision in your own words; Escape goes back to the list |
 | `a` / `A` / `d` | Allow / always allow / deny a tool approval |
 | `o` or Enter | Open the item's session |
 
-Shortcuts are ignored while you type.
+Shortcuts are ignored while you type, so digits in your answer do not choose an option. You can also
+reach the field with Tab, after the last option.
 
 ## In Telegram and Slack
 
@@ -77,7 +84,15 @@ When you have [Telegram](/chat#telegram) or [Slack](/slack) linked, a decision i
 too, in the session's conversation or your direct messages. Tool approvals go to the same place.
 
 - **Telegram:** one button per option. To answer in your own words, *reply* to the message.
-- **Slack:** one button per option, and **Type an answer…**, which opens a small form.
+- **Slack:** one button per option. To answer in your own words, press
+  **Answer in your own words…**, which opens a small form. If the decision was posted as a message of
+  its own, outside a session's thread, you can also reply in that message's thread.
+
+A decision that asks for a strict choice shows only its option buttons there too; a typed reply does not answer it.
+
+Normal replies in a session's Slack thread always go to the agent and never answer a decision, so you
+can ask "show me the logs" before you decide. If you reply to a decision that is already closed, you
+are told so and nothing is sent.
 
 The first answer counts, wherever it is given. Once a request is answered, expires or is
 withdrawn, every copy in the web app, Telegram and Slack says how, and its buttons disappear.
@@ -109,6 +124,8 @@ session. They are deleted with the session.
 - A question of up to 500 characters, up to 10 options of up to 100 characters each.
 - Context and typed answers of up to 4,000 characters. Telegram and Slack show the first 1,200
   characters of the context.
+- A longer typed answer is not cut: the web app counts the characters and sends it once it is short
+  enough.
 - A deadline of at most one week.
 - Questions inside a CLI (such as Claude Code's own question dialog) are answered in the
   session, not in the inbox.
