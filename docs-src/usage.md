@@ -123,3 +123,11 @@ limits apply.
 
 - [Chart values](/chart-values): `telemetry.enabled`
 - [Administration](/admin)
+
+## Deleted sessions
+
+In both editions, look under **Home → Top spend** or **Usage** for **Deleted session**
+followed by the title at deletion. Older entries and sessions without a saved title
+show only **Deleted session**. Each entry still counts toward the original owner's
+usage and spend. Deleting a session does not reset a limit or make its history available
+to other users.
