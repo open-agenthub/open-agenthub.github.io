@@ -1,51 +1,215 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open AgentHub — Self-hosted coding agents on Kubernetes</title>
-<meta name="description" content="Keep Claude Code, Codex and Cursor running off your laptop. Run isolated agent workspaces on your Kubernetes cluster, schedule tasks and supervise from anywhere.">
+<title>Open AgentHub — AI agents for browser work and code on your server</title>
+<meta name="description" content="Open AgentHub runs AI agents for browser work and code on your own server. Watch, answer and take over from any device.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://open-agenthub.github.io/">
-<meta name="theme-color" content="#101714">
+<meta name="theme-color" content="#2746e6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open AgentHub">
 <meta property="og:url" content="https://open-agenthub.github.io/">
-<meta property="og:title" content="Close your laptop. Keep your agents working.">
+<meta property="og:title" content="Browser work and code, on your own server.">
 <meta property="og:description" content="Self-hosted agent workspaces. Your cluster, your tools, your next useful task.">
 <meta property="og:image" content="https://open-agenthub.github.io/social-card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Open AgentHub: Close your laptop. Keep your agents working. Self-hosted on Kubernetes.">
+<meta property="og:image:alt" content="Open AgentHub: Browser work and code, on your own server. Self-hosted on Kubernetes.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Close your laptop. Keep your agents working.">
+<meta name="twitter:title" content="Browser work and code, on your own server.">
 <meta name="twitter:description" content="Run isolated agent workspaces on your own Kubernetes cluster.">
 <meta name="twitter:image" content="https://open-agenthub.github.io/social-card.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="landing.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Open AgentHub","url":"https://open-agenthub.github.io/","applicationCategory":"DeveloperApplication","operatingSystem":"Kubernetes","description":"Self-hosted workspaces for coding agents, with interactive, autonomous and scheduled sessions.","license":"https://www.gnu.org/licenses/agpl-3.0.html"}</script>
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="fonts/design-fonts.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Open AgentHub","url":"https://open-agenthub.github.io/","applicationCategory":"DeveloperApplication","operatingSystem":"Kubernetes","description":"Self-hosted workspaces for AI agents doing browser work and code, with interactive, autonomous and scheduled sessions.","license":"https://www.gnu.org/licenses/agpl-3.0.html"}</script>
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15173b);--ink:light-dark(#15183d,#f2f3ff);--mut:light-dark(#52567d,#b4b9e0);--side:light-dark(#edf0ff,#0e1030);--soft:light-dark(#d8dfff,#2a2f66);--line:light-dark(#dbe0f7,#343970);--link:light-dark(#2746e6,#9fb0ff);--blue:#2746e6;--night:#15183d;--ask:#ff9147}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Funnel Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Funnel Display',system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,52px)}h3{font-size:22px;letter-spacing:-.01em;line-height:1.2}p{margin:0;max-width:66ch;text-wrap:pretty}
+a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ask);outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:600;text-decoration:none;border:0;background:var(--blue);color:#fff}
+.lead{font-size:19px;color:var(--mut);margin-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.skip-link{position:absolute;left:16px;top:-80px;background:#fff;color:#15183d;padding:12px;z-index:10}.skip-link:focus{top:12px}.note{line-height:1.55}.enterprise-plan{display:none!important}.term{max-width:100%}pre{max-width:100%}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="./"><img src="favicon.svg" width="36" height="36" alt="">Open AgentHub<span class="brand-label">SELF-HOSTED</span></a><div class="nav-links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="docs/">Docs</a><a class="nav-github star-cta" href="https://github.com/open-agenthub/open-agenthub" aria-label="Open AgentHub on GitHub — star the repository"><span aria-hidden="true">☆</span> Star on GitHub</a></div></nav>
+
+<style>
+.hero{background:linear-gradient(#2340da,#2f4ff0 70%,#4865f5);color:#fff;padding:0 max(5vw,18px);overflow:clip}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding:18px 0}nav a{color:#fff;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;gap:11px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav .logo{font:600 21px 'Funnel Display',system-ui,sans-serif;margin-right:auto}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:end}
+.say{align-self:stretch;display:flex;flex-direction:column;padding-top:clamp(20px,4vw,60px)}
+.say h1{font-size:clamp(38px,5.1vw,70px);line-height:1.02}.say p{font-size:19px;margin-top:22px;max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.cta .btn{background:#fff;color:var(--night)}.cta .o{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.bench{margin-top:auto;padding-top:32px;width:min(330px,90%);display:block}
+.roof{display:block;width:100%}
+.house{background:#0f1236;padding:10px 10px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.room{padding:0;border:0;display:block;position:relative;background:var(--w);color:var(--c);line-height:0;overflow:hidden}
+.room svg{width:100%;height:auto;display:block}.room[aria-pressed=true]{outline:5px solid #fff;outline-offset:-1px;z-index:1}.room:focus-visible{outline:5px solid var(--ask);z-index:2}
+.now{background:#0f1236;padding:18px 20px 24px}.now>p{font-size:15px;color:#c3c9f2;margin-bottom:14px}
+.now .in{display:grid;gap:10px}.now .in p{min-height:4.65em}
+.now strong{font:600 24px/1.2 'Funnel Display',system-ui,sans-serif;display:block}.now small{font-size:15px;color:#c3c9f2;display:block}
+.cur{animation:cur 5s ease-in-out infinite}@keyframes cur{0%,20%{transform:translate(0,0)}45%,60%{transform:translate(-14px,17px)}85%,100%{transform:translate(0,34px)}}
+.typ{transform-box:fill-box;transform-origin:left;animation:typ 3.6s steps(9) infinite}@keyframes typ{from{transform:scaleX(.1)}60%,to{transform:scaleX(1)}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+@media(max-width:480px){.now .in p{min-height:6.2em}}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.bench{display:none}nav a:not(.logo):not(.gh){display:none}}
+</style>
+<header class="hero"><div class="in">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lamp" viewBox="0 0 320 196"><path d="M96 0v18" stroke="#15183d" stroke-width="3"/><path d="M76 34c0-11 9-17 20-17s20 6 20 17z" fill="#15183d"/><path d="M78 34h36l66 142H12z" fill="#fff" opacity=".3"/></symbol>
+<symbol id="desk" viewBox="0 0 320 196"><path d="M0 176h320v20H0z" fill="#15183d" opacity=".22"/><path d="M36 146h9v32h-9zM275 146h9v32h-9z" fill="#15183d"/><path d="M52 138c0-37 18-52 44-52s44 15 44 52z" fill="currentColor"/><path d="M96 86c26 0 44 15 44 52h-22c0-28-6-44-22-52z" fill="#15183d" opacity=".16"/><path d="M96 36V20" stroke="#15183d" stroke-width="4"/><circle cx="96" cy="18" r="6" fill="currentColor" stroke="#15183d" stroke-width="3"/><path d="M60 50h8v18h-8zM124 50h8v18h-8z" fill="#15183d"/><rect x="65" y="32" width="62" height="52" rx="17" fill="currentColor"/><rect x="73" y="42" width="46" height="31" rx="10" fill="#15183d"/><path d="M216 126h14v14h-14z" fill="#15183d"/><rect x="164" y="52" width="118" height="78" rx="8" fill="#15183d"/><rect x="170" y="58" width="106" height="66" rx="3" fill="#fff"/><path d="M22 138h276v10H22z" fill="#15183d"/></symbol>
+<symbol id="eyes" viewBox="0 0 320 196"><circle cx="87" cy="54" r="4" fill="#fff"/><circle cx="105" cy="54" r="4" fill="#fff"/><path d="M90 64q6 4 12 0" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/></symbol>
+</defs></svg>
+<nav aria-label="Main"><a class="logo" href="#top"><svg width="38" height="29" viewBox="0 0 34 26" aria-hidden="true" fill="#fff"><circle cx="17" cy="5.500" r="4.500"/><path d="M9.500 19c0-5 3-7.500 7.500-7.500s7.500 2.500 7.500 7.500z"/><g opacity=".6"><circle cx="6" cy="9" r="3.200"/><path d="M.5 19c0-3.800 2-5.600 5.500-5.600.9 0 1.700.1 2.400.4A9 9 0 0 0 7.500 19z"/><circle cx="28" cy="9" r="3.200"/><path d="M33.500 19c0-3.800-2-5.600-5.500-5.600-.9 0-1.700.1-2.400.4A9 9 0 0 1 26.500 19z"/></g><rect y="21" width="34" height="4" rx="2"/></svg>Open AgentHub</a>
+<a href="#browser">Browser work</a><a href="#developers">For developers</a><a href="#pricing">Community</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a class="gh" href="https://github.com/open-agenthub/open-agenthub">GitHub</a></nav>
+<div class="top" id="top">
+<div class="say"><h1>Hand your browser work and your code to agents</h1>
+<p>Open AgentHub gives AI agents a place on your server, with files, a terminal and an integrated browser for supported agents. Keep tasks on a server that runs independently of your laptop, while the server and your chosen AI provider are available. Look in, answer or take over from another device.</p>
+<div class="cta"><a class="btn" href="#install">Install Open AgentHub</a><a class="btn o" href="#browser">See what it can do</a></div>
+<svg class="bench" viewBox="0 0 330 170" role="img" aria-label="A person on a bench answers an agent on the phone, the laptop next to them is closed"><path d="M20 118h290v11H20zM42 129h10v41H42zM278 129h10v41h-10z" fill="#15183d"/><path d="M20 84h290v10H20z" fill="#15183d" opacity=".55"/><path d="M212 111h78l5 7h-90z" fill="#dfe5ff"/><path d="M212 105h78v7h-78z" fill="#fff"/><path d="M92 118c-3-38 10-58 34-58 23 0 33 20 32 58z" fill="#ff9147"/><path d="M128 60c22 1 31 21 30 58h-18c1-30-2-48-12-58z" fill="#15183d" opacity=".18"/><path d="M96 112h66c10 0 15 5 15 14v36h-17v-30H96z" fill="#0f1236"/><path d="M158 162h27c4 0 5 8 5 8h-32z" fill="#fff"/><circle cx="130" cy="36" r="20" fill="#f3c5a4"/><path d="M109 36c-3-18 9-26 22-25 11 0 19 6 19 15-14 3-24 0-29-3-2 6-6 10-12 13z" fill="#15183d"/><path d="M118 76c10 18 25 24 46 16l3 9c-28 13-52 5-62-15z" fill="#f28034"/><circle cx="168" cy="94" r="7" fill="#f3c5a4"/><rect x="166" y="66" width="17" height="30" rx="4" transform="rotate(14 174 81)" fill="#0f1236"/><g class="bob"><path d="M190 22h52a9 9 0 0 1 9 9v18a9 9 0 0 1-9 9h-38l-14 12V31a9 9 0 0 1 9-9z" fill="#fff"/><path d="m210 40 8 8 15-16" fill="none" stroke="#2746e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+</div>
+<div>
+<svg class="roof" viewBox="0 0 640 74" aria-hidden="true"><path d="M70 74V36h52v38z" fill="#0f1236"/><path d="M62 30h68v9H62z" fill="#ff9147"/><path d="M560 74V8m-22 18c0-14 44-14 44 0m-34 12c0-8 24-8 24 0" fill="none" stroke="#0f1236" stroke-width="6" stroke-linecap="round"/><path d="M230 74V60m180 14V60" stroke="#0f1236" stroke-width="6"/><rect x="206" y="12" width="228" height="50" rx="8" fill="#fff"/><text x="320" y="46" text-anchor="middle" font-family="Funnel Display,sans-serif" font-weight="600" font-size="27" fill="#15183d">Your server</text></svg>
+<div class="house" id="house">
+<button class="room" aria-pressed="true" aria-label="Room: supplier invoices" style="--w:#cfd8ff;--c:#2746e6"><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#lamp" x="56"/><use href="#desk"/><use href="#eyes"/><path d="M170 58h106v11H170z" fill="#2746e6"/><path d="M178 80h46M178 93h46M178 106h46" stroke="#b9c4f7" stroke-width="5"/><path d="M246 80h18M246 93h18M246 106h18" stroke="#2746e6" stroke-width="5"/><path class="cur" d="M254 76l14 6-6 2-3 6z" fill="#15183d" stroke="#fff" stroke-width="1.500"/><path d="M28 128h30v10H28zM31 119h30v9H31zM27 110h30v9H27z" fill="#fff" stroke="#15183d" stroke-width="2"/></svg></button>
+<button class="room" aria-pressed="false" aria-label="Room: fix a failing test" style="--w:#1b7f72;--c:#c9f0e4"><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#lamp" x="56" opacity=".7"/><use href="#desk"/><use href="#eyes"/><path d="M170 58h106v66H170z" fill="#0f1236"/><path d="M178 70h34M188 82h58" stroke="#aebaff" stroke-width="5"/><path d="M188 94h42" stroke="#ff9d9d" stroke-width="5"/><path class="typ" d="M188 106h66" stroke="#7fe0b8" stroke-width="5"/><path d="M178 117h22" stroke="#aebaff" stroke-width="5"/><path d="M46 138v-16H30v16z" fill="#fff"/><path d="M30 126h-6v7h6" fill="none" stroke="#fff" stroke-width="3"/></svg></button>
+<button class="room" aria-pressed="false" aria-label="Room: compare prices, waiting for an answer" style="--w:#ff9147;--c:#fff"><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#lamp" x="56"/><use href="#desk"/><use href="#eyes"/><path d="M178 72h40M178 84h90" stroke="#15183d" stroke-width="5"/><rect x="178" y="98" width="42" height="16" rx="4" fill="#15183d"/><rect x="226" y="98" width="42" height="16" rx="4" fill="#ffd9bd"/><g class="bob"><path d="M20 14h34a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-4l4 14-18-14H20a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#15183d"/><path d="M29 29c0-10 16-10 16 0 0 6-8 5-8 11m0 6v1" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g></svg></button>
+<button class="room" aria-pressed="false" aria-label="Room: job listings" style="--w:#ffd7e4;--c:#b8265f"><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#lamp" x="56"/><use href="#desk"/><use href="#eyes"/><path d="M178 68h28" stroke="#b8265f" stroke-width="5"/><g fill="none" stroke="#e7b3c6" stroke-width="2"><rect x="178" y="75" width="90" height="13"/><rect x="178" y="93" width="90" height="13"/></g><path class="typ" d="M183 81.500h58" stroke="#15183d" stroke-width="4"/><rect x="238" y="110" width="30" height="10" rx="3" fill="#b8265f"/><path d="M36 138V108h20v30z" fill="#b8265f"/><path d="M46 108c-18-6-16-24-16-24 14 2 16 12 16 24 0-14 4-24 18-28 0 0 2 22-18 28z" fill="#1b7f72"/></svg></button>
+<button class="room" aria-pressed="false" aria-label="Room: research trade fairs" style="--w:#fff;--c:#5a3fd0"><svg viewBox="0 0 320 196" aria-hidden="true"><path d="M0 0h320v176H0z" fill="#e6e0ff"/><use href="#lamp" x="56"/><use href="#desk"/><use href="#eyes"/><path d="M180 116V96h14v20zM202 116V78h14v38zM224 116V88h14v28zM246 116V68h14v48z" fill="#5a3fd0"/><g fill="#fff" stroke="#15183d" stroke-width="2"><path d="M18 26h28v36H18zM218 8h26v32h-26z"/></g><path d="M23 36h18M23 44h18M23 52h10M223 18h16M223 26h16" stroke="#5a3fd0" stroke-width="3"/></svg></button>
+<button class="room" aria-pressed="false" aria-label="Room: Monday report, sleeping until 7" style="--w:#1c2158;--c:#6875c9"><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#desk"/><path d="M82 57h10M100 57h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M170 58h106v66H170z" fill="#262c6e"/><text x="223" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="25" fill="#c3ccff">07:00</text><path d="M40 20a18 18 0 1 0 18 25 15 15 0 0 1-18-25z" fill="#ffe3cd"/><g class="bob" fill="none" stroke="#c3ccff" stroke-width="3" stroke-linejoin="round"><path d="M130 34h11l-11 13h11M147 14h9l-9 11h9"/></g></svg></button>
+</div>
+<div class="now"><p>Illustrated examples, not live sessions. Pick a room to explore a task.</p><div class="in" aria-live="polite"><div><strong id="rn">Supplier invoices</strong><small id="rs">Working in the browser, 14 of 23 downloaded</small></div><p>Its task: <span id="rt">“Download all December invoices from the supplier portal, rename them by date and add the amounts to a spreadsheet.”</span></p></div></div>
+</div></div>
+</div></header>
+
 <main id="main">
-<header class="hero wrap"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> YOUR AGENTS. OFF YOUR LAPTOP.</p><h1>Close your laptop.<br><span>Keep your agents working.</span></h1><p class="hero-lead">A home for your coding agents.<br>A workspace you control.</p><p class="hero-description">Run Claude Code, Codex, Cursor, OpenClaw or OpenCode in isolated workspaces on your own Kubernetes cluster. Give each session its repos and tools, schedule the next task, and supervise from anywhere.</p><div class="actions"><a class="button primary" href="docs/getting-started.html">Start self-hosting ↗</a><a class="button secondary star-cta" href="https://github.com/open-agenthub/open-agenthub"><span aria-hidden="true">☆</span> Star on GitHub</a></div><p class="hero-note">AGPL-3.0 core · Bring your own infrastructure and agent login</p><p class="workflow-link"><a href="#how">Explore the workflow <span aria-hidden="true">↓</span></a> · <a href="blog/">Read the field notes →</a></p></div>
-<figure class="workspace" aria-label="Illustrative agent workflow"><div class="window-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>YOUR CLUSTER / AGENT WORKSPACE</span><span class="live-label"><span class="status-dot"></span> SESSION</span></div><div class="workspace-body"><div class="workspace-heading"><div><span class="small-label">TONIGHT'S TASK</span><h2>Fix the flaky test.</h2></div><span class="pill">autonomous</span></div><div class="timeline"><div class="event"><span class="event-symbol">↳</span><div><strong>You set the task</strong><p>Selected repo. Project toolchain. Scoped credentials.</p></div><span class="event-time">01</span></div><div class="event"><span class="event-symbol">✓</span><div><strong>The agent works in its own pod</strong><p>Inspect the code, make changes, run tests.</p></div><span class="event-time">02</span></div><div class="event"><span class="event-symbol">↗</span><div><strong>You review the result</strong><p>Read the session. Check the diff. Decide what ships.</p></div><span class="event-time">03</span></div></div><div class="terminal"><span class="terminal-comment"># Your laptop can sleep.</span><br><span class="terminal-prompt">agent workspace</span> → running on your cluster<span class="cursor" aria-hidden="true"></span></div></div><figcaption><span class="status-dot"></span>Illustrative workflow · outcomes depend on the task and agent</figcaption></figure></header>
-<div class="trust-strip"><div class="wrap"><span>BUILT FOR YOUR STACK</span><p>Claude Code <b>/</b> Codex <b>/</b> Cursor <b>/</b> OpenClaw <b>/</b> OpenCode</p><span>KUBERNETES + YOUR TOOLCHAIN</span></div></div>
-<section class="section wrap" id="features" aria-labelledby="features-title"><div class="section-heading"><div><p class="eyebrow">01 / A WORKSPACE THAT STAYS</p><h2 id="features-title">Less tied to your laptop.<br>More control over the work.</h2></div><p>For developers and platform teams ready to run agent workloads on their own infrastructure.</p></div><div class="feature-grid">
-<article class="feature feature-wide"><span class="card-index">01 — PERSISTENCE</span><h3>Keep the task running.</h3><p>Interactive, autonomous or scheduled sessions. Start a task, close your browser, and return to the workspace from another device.</p><div class="mode-list"><span>Pair interactively</span><span>Run unattended</span><span>Schedule a session</span></div></article>
-<article class="feature"><span class="card-index">02 — ISOLATION</span><h3>A pod for each session.</h3><p>Separate workspaces, selected credentials and network policies. Give a session the access its task needs.</p></article>
-<article class="feature"><span class="card-index">03 — YOUR TOOLCHAIN</span><h3>Bring the real environment.</h3><p>Connect your Git repo, choose a container image and attach MCP servers for the tools you already use.</p></article>
-<article class="feature"><span class="card-index">04 — HUMAN SUPERVISION</span><h3>Stay close to the work.</h3><p>Follow the terminal from your phone. Open the integrated browser when the task needs a visible browser and human collaboration.</p></article>
-<article class="feature"><span class="card-index">05 — COORDINATION</span><h3>Give each agent a focused job.</h3><p>Separate research, implementation and review into sessions. Use agent messages and the API to build your own handoffs and acceptance checks.</p><a class="text-link" href="https://github.com/open-agenthub/open-agenthub#features">Explore the building blocks ↗</a></article></div></section>
-<section class="workflow-section" id="how" aria-labelledby="workflow-title"><div class="section wrap"><div class="section-heading"><div><p class="eyebrow">02 / FROM TASK TO REVIEW</p><h2 id="workflow-title">Your next task.<br>Its own workspace.</h2></div><p>Start with one useful task. Add sessions and integrations when the workflow calls for them.</p></div><ol class="steps"><li><span class="step-number">01</span><h3>Connect the essentials</h3><p>Add repo access and your agent subscription login or API key. Choose only the tools this task needs.</p></li><li><span class="step-number">02</span><h3>Set the task and mode</h3><p>Choose the agent, image and repo. Pair interactively, hand off an autonomous task or schedule recurring work.</p></li><li><span class="step-number">03</span><h3>Return and review</h3><p>Inspect the session and its output. Continue a finished autonomous run interactively when you need to follow up.</p></li></ol><div class="workflow-note"><span class="pill">BUILD YOUR OWN FLOW</span><p>Research, ticket handling and multi-agent review are possible with the right tools and integration. You define the workflow and what needs human approval.</p></div></div></section>
-<section class="section wrap" id="install" aria-labelledby="install-title"><div class="section-heading"><div><p class="eyebrow">03 / MAKE IT YOURS</p><h2 id="install-title">Your cluster.<br>Your starting point.</h2></div><p>Already running Kubernetes? Deploy with Helm. Getting started locally? The quickstart provisions a single-node cluster.</p></div><div class="install-grid"><article class="install-card"><span class="card-index">EXISTING KUBERNETES CLUSTER</span><h3>Deploy with Helm</h3><pre><code>helm repo add agenthub \
-  https://open-agenthub.github.io/open-agenthub
-helm install agenthub agenthub/open-agenthub \
-  -n agenthub --create-namespace \
-  --set postgres.password="$(openssl rand -hex 16)"</code></pre><p>Keep the generated database password for upgrades. Follow the guide to configure storage, access and authentication.</p><a class="text-link" href="docs/getting-started.html">Read the deployment guide ↗</a></article><article class="install-card"><span class="card-index">NO CLUSTER YET</span><h3>Use the local quickstart</h3><p>Linux uses k3s. macOS and Windows use k3d with Docker Desktop. The installer includes persistent Postgres and object storage.</p><details open><summary>Linux / macOS</summary><pre><code>curl -fsSL https://open-agenthub.github.io/install.sh | sh</code></pre></details><details><summary>Windows PowerShell</summary><pre><code>iwr -useb https://open-agenthub.github.io/install.ps1 | iex</code></pre></details><p class="install-spec">Recommended starting resources: 4 vCPU · 6 GB RAM. Requirements grow with your workloads.</p></article></div><p class="setup-note">From version 1.5.0, installs without OIDC require a shared admin API key. Use HTTPS when exposing your instance; configure OIDC for individual identities. Read the <a href="docs/getting-started.html">setup guide</a> and <a href="docs/upgrading.html">upgrade instructions</a>. Infrastructure and model-provider usage are separate costs.</p></section>
-<section class="pricing-section" id="pricing" aria-labelledby="pricing-title"><div class="section wrap pricing-layout"><div><p class="eyebrow">04 / OPEN CORE. CLEAR COSTS.</p><h2 id="pricing-title">Self-host the core.<br>Start with a real task.</h2><p class="pricing-description">The Community core is AGPL-3.0. You operate the infrastructure and bring your agent subscription or API key.</p><p class="pricing-description">An Enterprise edition adds team features such as session sharing, organisation controls and Slack integration.</p></div><article class="price-card"><span class="card-index">COMMUNITY</span><h3>No core licence fee.</h3><p class="price-license">AGPL-3.0 · self-hosted</p><ul><li>Interactive, autonomous and scheduled sessions</li><li>Your repos, container images and MCP tools</li><li>Integrated browser and remote supervision</li><li>Telegram and Signal integrations</li></ul><a class="button primary" href="docs/getting-started.html">Start with Community ↗</a><p>Infrastructure, provider charges and configured usage limits still apply.</p></article></div></section>
-<section class="section wrap faq-section" id="faq" aria-labelledby="faq-title"><div><p class="eyebrow">05 / BEFORE YOU DEPLOY</p><h2 id="faq-title">Good questions.<br>Clear answers.</h2></div><div class="faq-list"><details><summary>Do I need to know Kubernetes?</summary><p>Open AgentHub runs on Kubernetes. The quickstart can create a local cluster for you, but you still operate the deployment. If you already manage a cluster, use the Helm chart.</p></details><details><summary>Does self-hosting keep all model data local?</summary><p>No. The agent workspace runs on your infrastructure, but prompts and other model inputs can still go to your chosen provider. Check the provider's data policies for your use case.</p></details><details><summary>What does session isolation cover?</summary><p>Each session runs in its own pod with selected credentials and network policies. Containers share the host kernel unless you configure an additional runtime boundary. Isolation does not replace careful credential scoping.</p></details><details><summary>Can I build a ticket-to-agent workflow?</summary><p>Yes, using the API, MCP tools and session messaging. You build the integration, handoffs and review gates. Open AgentHub is not a preconfigured service-desk automation product.</p></details><details><summary>Can I try a hosted demo?</summary><p>There is currently no hosted trial. Start with the local quickstart or deploy to your cluster. The <a href="docs/getting-started.html">getting-started guide</a> walks through setup.</p></details></div></section>
-<section class="closing wrap"><p class="eyebrow">READY FOR THE NEXT TASK?</p><h2>Give your agent<br>a place to work.</h2><div class="actions"><a class="button primary" href="docs/getting-started.html">Read the quickstart ↗</a><a class="button secondary" href="https://github.com/open-agenthub/open-agenthub">Explore the source ↗</a></div></section>
+<style>
+.jobs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);margin-top:44px}
+.pick{display:flex;flex-direction:column}.pick button{text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:16px 0;font:500 20px/1.25 'Funnel Display',system-ui,sans-serif;min-height:60px;color:var(--mut)}.pick button[aria-pressed=true]{color:var(--ink);font-weight:700}.pick button[aria-pressed=true]::before{content:"";display:inline-block;width:13px;height:17px;border-radius:4px 4px 2px 2px;background:var(--blue);margin-right:12px;vertical-align:-2px}
+.win{background:var(--blue);border-radius:22px;padding:8px;color:#fff;display:flex;flex-direction:column;transition:background .2s}.win.me{background:var(--ask);color:var(--night)}
+.url{background:#fff;color:#15183d;border-radius:10px;margin:4px 6px 10px;padding:8px 16px;font-size:15px;overflow-wrap:anywhere}
+.pg{background:#fff;color:#15183d;border-radius:14px;padding:clamp(18px,3vw,32px);flex:1;min-height:330px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.pg h3{margin-bottom:14px}.rw{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:#f0f2fb;margin-bottom:6px;border-radius:6px;font-size:15px}.rw.on{background:#cfd8ff;font-weight:600}
+.pg ol{margin:0;padding:0;list-style:none}.pg li{padding:0 0 14px 26px;position:relative;font-size:16px}.pg li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:#2746e6}.pg li:last-child::before{background:#fff;box-shadow:inset 0 0 0 3px #2746e6}.pg li:not(:last-child)::after{content:"";position:absolute;left:5px;top:22px;bottom:-4px;width:2px;background:#cfd8ff}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 10px 8px 14px;font-weight:600}.ctl button{min-height:46px;border:0;border-radius:12px;background:#fff;color:#15183d;padding:0 20px;font-weight:600}
+.note{font-size:15px;color:var(--mut);margin-top:14px}
+@media(max-width:860px){.jobs{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="browser"><div class="in">
+<h2>If you can do it in a browser, try handing it over</h2>
+<p class="lead">The agent opens a real browser, clicks, types, downloads and fills in forms. You describe the task in plain words. No macros, no recording, no code.</p>
+<div class="jobs"><div class="pick" id="pick"></div>
+<div><div class="win" id="win"><div class="url" id="ju"></div><div class="pg"><div><h3 id="jh"></h3><div id="jr"></div></div><ol id="js"></ol></div><div class="ctl"><span id="who">The agent is in control</span><button id="take" type="button">Take over</button></div></div>
+<p class="note">Illustrations with invented data, not app screenshots or recorded results. Press “Take over” to explore the example.</p></div></div>
+</div></section>
+
+<style>
+.day{background:var(--ask);color:var(--night)}.day .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);align-items:center}
+.day ol{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:26px}.day li h3{font-size:26px;margin-bottom:4px}.day li p{font-size:18px}
+.ph{background:#15183d;border-radius:44px;padding:10px;max-width:330px;width:100%;justify-self:center;margin-bottom:calc(-1*clamp(56px,8vw,112px) - 40px);align-self:end}.ph>div{background:#fff;border-radius:35px;padding:44px 20px 70px;display:grid;gap:10px}
+.ph strong{font:600 24px/1.15 'Funnel Display',system-ui,sans-serif;margin-bottom:8px}.ph button{min-height:52px;border:0;border-radius:14px;background:#edf0ff;color:#15183d;font-weight:600}.ph button:first-of-type{background:#2746e6;color:#fff}
+@media(max-width:760px){.day .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band day" style="overflow:clip"><div class="in"><div><h2>Stay involved when an agent asks</h2>
+<ol><li><h3>Describe the task</h3><p>Write it the way you would to a colleague. Start it now or let it run on a schedule.</p></li>
+<li><h3>Close the laptop</h3><p>The task can keep running while your independent server and AI provider remain available. Open the session from another device to check its progress.</p></li>
+<li><h3>Answer when it is stuck</h3><p>Answer supported decision requests in the app, or through Telegram or Signal when enabled. Tool approvals follow your session settings and the agent’s supported approval path.</p></li></ol></div>
+<div class="ph"><div id="ph"><span>Competitor prices</span><strong id="pq">Two shops show a price with and without a voucher. Which one belongs in the table?</strong><button type="button">Without voucher</button><button type="button">With voucher</button><button type="button">Both</button></div></div></div></section>
+
+<style>
+.dev{background:var(--night);color:#f2f3ff}.dev .lead,.dev dd{color:#b9bfe8}.dev a{color:#aebaff}
+.names{display:flex;flex-wrap:wrap;gap:4px 34px;margin:34px 0 44px;font:600 clamp(24px,3.2vw,38px)/1.25 'Funnel Display',system-ui,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+dl{margin:0}dt{font-weight:600;font-size:19px;padding-top:16px;border-top:1px solid #3a3f78}dd{margin:2px 0 16px}
+.term{background:#090b26;border-radius:18px;overflow:hidden}.term b{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;font-weight:600}.term pre{margin:0;padding:6px 0 18px;overflow-x:auto;font:14px/1.85 'JetBrains Mono',ui-monospace,monospace}.term pre span{display:block;padding:0 20px;min-width:max-content}.term .a{background:#164541}.term .d{background:#4b2340}
+.runs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:0 20px 20px}.runs i{height:26px;border-radius:5px;box-shadow:inset 0 0 0 2px #4a5194}.runs i:nth-child(-n+7){background:#8ea1ff;box-shadow:none}
+</style>
+<section class="band dev" id="developers"><div class="in"><h2>Your coding agents, off your laptop</h2><p class="lead">Run several sessions side by side, each in its own pod, on your own Kubernetes cluster. Pick the agent for each session.</p>
+<div class="names"><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>OpenClaw</span><span>OpenCode</span></div>
+<div class="two"><div><p class="note">Illustrative code example, not a measured result.</p><div class="term" role="img" aria-label="Example: an agent fixes a flaky checkout test and has passed 7 of 10 repeat runs"><b><span>Fix flaky checkout test</span><span>7 of 10 runs passed</span></b><pre><span>  await page.goto('/checkout');</span><span class="d">- await page.click('#pay');</span><span class="a">+ await expect(total).not.toBeEmpty();</span><span class="a">+ await payButton.click();</span><span>  await expect(page).toHaveURL('/thanks');</span></pre><div class="runs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<dl><dt>Interactive, autonomous or scheduled</dt><dd>Pair in the terminal, hand off a prompt, or run it as a CronJob.</dd><dt>Your repositories and toolchain</dt><dd>Connect GitHub or GitLab and configure a compatible runtime image for your toolchain.</dd><dt>Your subscription or an API key</dt><dd>Choose the billing for each session and set a monthly API budget.</dd><dt>Tools and teamwork</dt><dd>Attach MCP servers, share a versioned skill library, and let agents message each other. An API and a remote MCP server do the rest.</dd></dl></div>
+</div></section>
+
+<style>
+.walls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:44px;border-radius:24px;overflow:hidden}.walls>div{padding:clamp(24px,4vw,44px)}.walls ul{margin:16px 0 0;padding:0;list-style:none}.walls li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}@media(max-width:700px){.walls{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in"><h2>A separate workspace for each session</h2><p class="lead">Each session runs in its own Kubernetes pod. The default configuration uses unprivileged containers and selected credentials; your deployment settings determine its access.</p>
+<div class="walls"><div style="background:#2746e6;color:#fff"><h3>What the walls do</h3><ul><li>With the session network policy enabled and enforced, outgoing access is limited to DNS, HTTP(S) and SSH unless you allow more.</li><li>The default session configuration omits the Kubernetes service-account token, uses a read-only root filesystem and runs without root.</li><li>Sessions use their selected provider account and granted credentials. Use the account and sharing settings to control who can use them.</li></ul></div>
+<div style="background:var(--side)"><h3>What you should know</h3><ul><li>Self-hosting keeps your workspace with you. Prompts still go to the model provider you choose.</li><li>An agent can read the credentials you give it. Use narrow ones.</li><li>Containers share the host kernel. For stricter needs, add a sandboxed runtime.</li></ul></div></div>
+<p style="margin-top:20px"><a href="https://open-agenthub.github.io/docs/browser.html">Read how the browser is secured</a></p></div></section>
+
+<style>
+.ins{background:var(--side)}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tabs button{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:none;font-weight:600}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cmd{background:#15183d;color:#fff;border-radius:18px;padding:20px;display:grid;gap:16px;border:1px solid var(--line)}.cmd pre{margin:0;overflow-x:auto;font:15px/1.7 'JetBrains Mono',ui-monospace,monospace}.cmd button{justify-self:start}
+</style>
+<section class="band ins" id="install"><div class="in two"><div><h2>One person installs it, everyone else opens a link</h2><p class="lead">The quickstart sets up a small cluster for you. After that, the team works in the browser and needs nothing on their own machines.</p><p style="margin-top:16px">Size your server for the agents, browsers and concurrent tasks you plan to run. The setup guide lists the current prerequisites. To reach it from other devices, give it an address with HTTPS and a login. The setup guide shows how.</p></div>
+<div><div class="tabs" id="tabs"><button type="button" aria-pressed="true">Linux</button><button type="button" aria-pressed="false">macOS</button><button type="button" aria-pressed="false">Windows</button><button type="button" aria-pressed="false">Kubernetes</button></div>
+<div class="cmd"><pre id="cmd">curl -fsSL https://open-agenthub.github.io/install.sh | sh</pre><button class="btn" id="copy" type="button">Copy command</button></div><p class="note" id="hint">Installs k3s, a small Kubernetes, if you have no cluster.</p>
+<p style="margin-top:14px"><a href="/docs/getting-started.html">Read the setup guide</a> · <a href="/docs/walkthrough.html">First steps at a glance</a></p></div></div></section>
+
+<style>
+.plans{margin-top:44px}.plans>div{display:flex;flex-direction:column;gap:14px;padding-top:24px;border-top:4px solid var(--ink)}.plans big{font:600 clamp(40px,5vw,60px)/1 'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em}.plans ul{margin:0;padding-left:20px}.plans li{padding:3px 0}.plans .btn{align-self:start;margin-top:auto}
+.faq{margin-top:36px;border-bottom:1px solid var(--line)}.faq details{border-top:1px solid var(--line)}.faq summary{padding:18px 40px 18px 0;font:600 21px/1.3 'Funnel Display',system-ui,sans-serif;cursor:pointer;list-style:none;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:500;color:var(--link)}.faq details[open] summary::after{content:"–"}.faq p{padding:0 0 22px}
+</style>
+<section class="band" id="pricing"><div class="in"><h2>Start with the open-source Community edition</h2>
+<div class="two plans" style="grid-template-columns: minmax(0, 1fr)"><div><h3>Community</h3><big>€0</big><p>Open source under AGPL-3.0.</p><ul><li>Browser, code and scheduled sessions</li><li>Supported agents and compatible MCP servers</li><li>Telegram and Signal</li><li>Usage overview and monthly API budget</li></ul><a class="btn" href="#install">Install Open AgentHub</a></div>
+<div class="enterprise-plan" style="display: none" aria-hidden="true"><h3>Enterprise</h3><p>Enterprise details are currently hidden.</p></div></div>
+<p class="note">Your server and your model provider are billed separately.</p></div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><h2>Questions</h2><div class="faq">
+<details open><summary>Do I need to be a developer?</summary><p>Not to use it. You write tasks in plain words and watch a normal browser. Installing it is a job for someone who is comfortable running a server.</p></details>
+<details><summary>What about logins, codes and captchas?</summary><p>Take over the browser, sign in yourself, then hand it back. The agent works on in the same window. It can use what that window can reach, so give it accounts with limited rights where you can.</p></details>
+<details><summary>Does it work with every website?</summary><p>No. Some sites block automation or forbid it in their terms, and agents make mistakes. Start with a small task, check the result, then let it run on a schedule.</p></details>
+<details><summary>Do I need Kubernetes?</summary><p>It runs on Kubernetes. If you have no cluster, the quickstart creates one on a single machine. You are still the one who keeps it updated.</p></details>
+<details><summary>Can I try a hosted demo?</summary><p>Not at the moment. The quickstart is the fastest way to try it.</p></details>
+</div></div></section>
 </main>
-<footer class="footer wrap"><a class="brand" href="./"><img src="favicon.svg" width="28" height="28" alt="">Open AgentHub</a><div><a href="docs/">Docs</a><a href="blog/">Blog</a><a href="https://github.com/open-agenthub/open-agenthub">GitHub</a><a href="mailto:open-agenthub@mail.on-mb.com">Contact</a><a href="agb.html">AGB</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div><p>AGPL-3.0 core · separately licensed Enterprise edition</p></footer>
+
+<style>
+footer{background:#2746e6;color:#fff;padding:clamp(48px,7vw,96px) max(5vw,18px) 32px}footer a:not(.btn){color:#fff;display:inline-flex;min-height:44px;align-items:center}.ft{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:clamp(40px,6vw,80px);padding-top:16px;border-top:1px solid #7d92ff}.ft span{margin-right:auto;padding:9px 0}
+</style>
+<footer><div class="in"><h2>Give your agents a place to work</h2><div class="cta"><a class="btn" href="#install">Install Open AgentHub</a><a class="btn o" href="https://github.com/open-agenthub/open-agenthub">Open GitHub</a></div>
+<div class="ft"><span>Open AgentHub</span><a href="https://open-agenthub.github.io/docs/">Docs</a><a href="https://open-agenthub.github.io/blog/">Blog</a><a href="https://open-agenthub.github.io/agb.html">AGB</a><a href="https://open-agenthub.github.io/impressum.html">Impressum</a><a href="https://open-agenthub.github.io/datenschutz.html">Datenschutz</a></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),press=(all,b)=>all.forEach(x=>x.setAttribute('aria-pressed',x===b));
+const rooms=[
+['Supplier invoices','Working in the browser, 14 of 23 downloaded','Download all December invoices from the supplier portal, rename them by date and add the amounts to a spreadsheet.'],
+['Fix a failing test','Working on code, repeating the test suite','The checkout test fails about one run in five. Find the cause, fix it and run the suite ten times.'],
+['Compare prices','Waiting for your answer','Look up these 40 products in five shops and put the prices side by side.'],
+['Job listings','Working in the browser, filling in a form','Update our six job listings on all three job boards with the text from this file.'],
+['Trade fairs','Researching on five websites','List the logistics trade fairs in Europe next year with date, city and stand prices.'],
+['Monday report','Asleep until Monday, 07:00','Every Monday, collect last week’s numbers from the shop and write a one-page summary.']];
+const rb=[...document.querySelectorAll('.room')];
+rb.forEach((b,i)=>b.onclick=()=>{press(rb,b);$('rn').textContent=rooms[i][0];$('rs').textContent=rooms[i][1];$('rt').textContent='“'+rooms[i][2]+'”'});
+const jobs=[
+['Collect invoices from portals','portal.nordholz.example/invoices','Your invoices',[['NH-20418','€412.80'],['NH-20431','€1,096.00'],['NH-20447','€238.15',1],['NH-20466','€87.40']],['You signed in','Filtered by December','Created the spreadsheet','Downloading the PDFs, 14 of 23']],
+['Compare prices across shops','kontorhaus.example/search?q=jug','Thermal jug, 1 litre',[['Steel, silver','€34.90',1],['Steel, green','€36.90'],['Glass liner','€29.50']],['Read your product list','Searched in four shops','Reading prices in the last shop']],
+['Type a list into a web form','register.messe-nord.example/guests','Register a guest',[['First name','Jonas'],['Last name','Adler'],['Company','Werkstatt Adler',1],['Lunch','Vegetarian']],['Opened your spreadsheet, 60 guests','Registered 41 guests','Filling in guest 42']],
+['Update listings everywhere','jobs.stadtblatt.example/edit/118','Edit job listing',[['Title','Warehouse lead'],['Start','1 March 2027',1],['Hours','38 per week']],['Read the new text from your file','Updated two job boards','Editing the third one']],
+['Watch a page for changes','tenders.kreis-nord.example','Open tenders',[['Road salt 2027','since 3 Dec'],['School furniture','since 10 Dec'],['LED street lights','new today',1]],['Opened the page at 07:00','Compared it with yesterday','Found one new entry, writing to you']]];
+let me=false;
+const ctl=()=>{$('win').classList.toggle('me',me);$('who').textContent=me?'You are in control. The agent waits.':'The agent is in control';$('take').textContent=me?'Hand back to agent':'Take over'};
+$('take').onclick=()=>{me=!me;ctl()};
+const show=i=>{const j=jobs[i];$('ju').textContent=j[1];$('jh').textContent=j[2];$('jr').innerHTML=j[3].map(r=>`<div class="rw${r[2]?' on':''}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');$('js').innerHTML=j[4].map(s=>`<li>${s}</li>`).join('');me=false;ctl()};
+$('pick').innerHTML=jobs.map((j,i)=>`<button type="button" aria-pressed="${!i}">${j[0]}</button>`).join('');
+const pb=[...$('pick').children];pb.forEach((b,i)=>b.onclick=()=>{press(pb,b);show(i)});show(0);
+$('ph').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ph').querySelectorAll('button').forEach(x=>{x.style.background=x===b?'#2746e6':'#edf0ff';x.style.color=x===b?'#fff':'#15183d'});$('pq').textContent='Example answer selected. In a real session, the agent receives your decision.'});
+const sh='curl -fsSL https://open-agenthub.github.io/install.sh | sh',cmds=[[sh,'Installs k3s, a small Kubernetes, if you have no cluster.'],[sh,'Needs Docker Desktop. The script creates a k3d cluster in it.'],['iwr -useb https://open-agenthub.github.io/install.ps1 | iex','Run it in PowerShell. Needs Docker Desktop.'],['helm repo add agenthub https://open-agenthub.github.io/open-agenthub\nhelm repo update','For an existing cluster: follow the setup guide for the full values, database and storage configuration.']];
+const tb=[...$('tabs').children];tb.forEach((b,i)=>b.onclick=()=>{press(tb,b);$('cmd').textContent=cmds[i][0];$('hint').textContent=cmds[i][1];$('copy').textContent='Copy command'});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Selected, press Ctrl+C'}};
+}
+</script>
 </body>
 </html>

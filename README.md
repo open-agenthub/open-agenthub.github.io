@@ -52,7 +52,7 @@ relative, so both layouts render fine.
 
 ## Landing page and SEO
 
-The homepage is static semantic HTML with `landing.css`. It does not load the
+The homepage is static semantic HTML with its own design styles and small local interaction scripts. `landing.css` remains the base for existing pages. It does not load the
 Design runtime, React or Babel. The runtime and vendor files remain available
 for the other existing pages. All fonts remain locally hosted.
 
@@ -115,3 +115,20 @@ The PHP article now offers its verified public YouTube video through a
 click-to-load player (`blog/youtube-player.js`), with the original native player
 as an alternative. No YouTube player request occurs until the reader loads it.
 Check the exact public video ID and the native caption fallback when editing.
+
+## December 2026 editorial design
+
+The homepage and blog adopt the owner-provided blue/orange design boards, with
+Funnel Display and Funnel Sans served locally via `fonts/design-fonts.css`. Their
+OFL notices are stored alongside the fonts. The blog uses `blog/editorial.css`;
+existing article bodies, videos, captions and canonical URLs remain intact.
+
+The homepage room/browser examples are illustrations with invented data, not
+app captures or measured outcomes. Keep their labels when editing. The Enterprise
+card is deliberately hidden with `display: none` under the owner's instruction;
+do not expose it through a theme, responsive rule or new CTA.
+
+Design sources supplied by the owner on 27 December 2026: `Open-AgentHub-website.html`,
+`Open-AgentHub-UI-Entwurf---Blog.html`, and the corresponding Instagram board.
+Only the website/blog designs are implemented in this repository; Instagram
+production templates are kept in the marketing archive.
