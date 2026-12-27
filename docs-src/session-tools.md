@@ -155,7 +155,7 @@ Dismissing a tile only hides it in your browser. The agent still receives the me
 | `account_switch` | Moves this session or a running descendant to another stored account. The agent restarts with that login and resumes its conversation. |
 | `secrets_list` | Names this session's secrets and where to find each, as an environment variable or a file in `~/.secrets`. Never the values. |
 | `secret_request` | Asks you for a secret the agent needs. You enter the value in the web app. The agent never sees it in the conversation. |
-| `decision_request` | Asks you to decide: a question, options or free text, context, urgency and an optional deadline. Waits for your answer and returns it with who answered. See [Needs you](/needs-you). |
+| `decision_request` | Asks you to decide: a question, options, context, urgency and an optional deadline. You can also answer in your own words, unless the agent sets `allowText` to false. Waits for your answer and returns it with who answered. See [Needs you](/needs-you). |
 | `decision_wait` | Keeps waiting for a decision that was still open when `decision_request` returned |
 | `decision_cancel` | Withdraws a decision request the agent no longer needs |
 
