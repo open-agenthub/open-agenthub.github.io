@@ -171,20 +171,13 @@ to the session's [files](/files).
 
 ### Check the conversation before restarting
 
-In **1.39.5 and later**, the session owner in Community or Enterprise can open the
-**⚠ Session problems** menu to check the conversation save.
+Before you pause, update or restart a session you have used for a long time, look for the **⚠ Session problems** indicator at the message field. The session owner sees it, in Community and Enterprise, and only when there is something to report.
 
-- **State not saved** means the runtime could not safely save the conversation.
-  Finish or cancel any sign-in and wait for the warning to clear before restarting.
-  If it stays visible, keep the session running and contact the operator.
-- **Earlier messages could not be joined** marks a gap between the saved history
-  and the conversation the agent restored. You may see messages the agent cannot
-  recall. Check the workspace and tell the agent what to continue from before
-  asking it to repeat a task.
+- **State not saved**: the runtime is holding back the conversation save. A restart now would continue from the last successful save, and later messages would be missing. If a sign-in is open, finish or cancel it and wait for the warning to clear.
+  **Up to 1.39.4** ordinary text about a sign-in could cause this, and the warning could then stay for good. In that case first bring everything that matters to a safe place (see below), then update. Sessions started or restarted on **1.39.5 or later** no longer have this problem in the tested cases.
+- **Earlier messages could not be joined** (1.39.5 and later): there is a gap between the saved history and the conversation the agent restored. You may see messages the agent cannot recall. Tell it what to continue from before asking it to repeat a task.
 
-Save important files in the session’s [Files](/files), push committed changes to
-your repository, and keep reusable instructions in the skill library. A conversation
-save alone does not back up your working directory.
+**Safe places that survive a restart:** files uploaded to the session's [Files](/files), commits pushed to your remote repository, and skills saved in the shared [skill library](/skills). Open them there once to confirm. A file or commit that exists only in the session's workspace can be lost; a conversation save does not back up the workspace.
 
 ## Duplicate a session
 
