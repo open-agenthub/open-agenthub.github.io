@@ -83,12 +83,16 @@ choices as the terminal, so you can answer without opening it. The usual reasons
 | *Open AgentHub could not be reached …* | The server did not answer for ten seconds, so nothing could be approved automatically. Decide this one here; later requests are answered as usual once the server is back. |
 | *Open AgentHub got no answer to this request in time* | Nobody decided while the request was waiting. |
 
-Another text there is Claude Code's own reason. The card shows lines of the terminal
-instead of the command when AgentHub cannot prove that both are the same: for file changes, and for a
-command longer than the terminal. It then says how many lines are missing. Read all of it in the
-terminal before you allow it: **Open terminal**, then **Page Up**. While you read, the card
-offers **Show the answers** and **Cancel**. People who can only view the session always see the terminal's lines. Someone with
-write access can answer this prompt, as in the terminal.
+Another text there is Claude Code's own reason. When AgentHub cannot
+prove that the command it knows is the one on the screen, the card shows the lines of the terminal
+instead, for example for file changes and for long lines.
+
+If a command is longer than the terminal, the card says how many lines are missing. Read all of it
+before you allow it: **Page Up** and **Page Down** on the card scroll through it, also on a phone, and
+**Show the answers** goes back to the choices. **Cancel** refuses it at any time.
+
+People who can only view the session always see the terminal's lines. Someone with write access can
+answer this prompt, as in the terminal.
 
 Sessions started before the update show the terminal's lines until they are restarted.
 
