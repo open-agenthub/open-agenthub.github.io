@@ -70,8 +70,8 @@ Each demo deletes itself two hours after its last activity.
   title="Answer the agent in your Inbox"
   src="/img/walkthrough/needs-you.png"
   src-dark="/img/walkthrough/needs-you-dark.png"
-  width="573"
-  height="387"
+  width="904"
+  height="333"
   alt="The Inbox with the headline “One agent needs an answer” and a card from Demo · Assistant: “Which of these do you want first?” with three answers — A short research summary, A draft e-mail, A weekly to-do list — and a field to answer in your own words."
 >
 
