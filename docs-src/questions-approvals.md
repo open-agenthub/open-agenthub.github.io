@@ -86,8 +86,8 @@ choices as the terminal, so you can answer without opening it. The usual reasons
 Another text there is Claude Code's own reason. The card shows lines of the terminal
 instead of the command when AgentHub cannot prove that both are the same: for file changes, and for a
 command longer than the terminal. It then says how many lines are missing. Read all of it in the
-terminal before you allow it: **Open terminal**, then **Page Up**. You can refuse or cancel on the
-card at any time. People who can only view the session always see the terminal's lines. Someone with
+terminal before you allow it: **Open terminal**, then **Page Up**. While you read, the card
+offers **Show the answers** and **Cancel**. People who can only view the session always see the terminal's lines. Someone with
 write access can answer this prompt, as in the terminal.
 
 Sessions started before the update show the terminal's lines until they are restarted.
