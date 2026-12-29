@@ -13,8 +13,7 @@ step needs an administrator.
 
 - **Automatically** the first time you open the Inbox, if you don't have any sessions of your own yet.
   If you already work with Open AgentHub, it stays out of your way.
-- **Any time later** from the menu under your name at the bottom of the sidebar (**Getting
-  started**), from **Settings → Interface → Show the getting-started guide**, or at
+- **Any time later** from **Getting started** in the sidebar, under **New task**, from **Settings → Interface → Show the getting-started guide**, or at
   `/getting-started` on your Open AgentHub address.
 
 You can skip it on every screen (**Skip guide**; on the first screen also the Escape key) and go

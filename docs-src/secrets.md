@@ -149,18 +149,24 @@ values.
 An agent that needs a secret it does not have calls `secret_request` with a name, file or variable,
 and what it is for, instead of asking in the chat. You are notified like for a question:
 
-- In the session: *The agent asks for a secret: `NAME`* with **Add it…** and **Refuse**.
+- In the session, directly above the message field: *The agent asks for the secret `NAME`*. Enter the
+  value there and choose **Give it to the agent**, or **Refuse**. From version 1.40; before, the
+  session showed a link to the form.
 - In Settings → Secrets, under *Asked for by your sessions*.
 - In [Slack](/slack), [Telegram or Signal](/chat), as a message with a link to the pre-filled form.
   The value never goes through a chat.
 
-**Add it…** opens the form with the name, delivery and purpose filled in — or the stored secret of
-that name, whose value you can keep. Saving stores the secret and grants it to **the requesting
+What you enter in the session does not go into the conversation. It is stored like any other secret.
+If you already have a secret with that name, **Use the stored one** gives it without typing it; a new
+value replaces the stored one wherever it is used. Only the owner of a session sees the request.
+
+**Open in Settings**, like the link in a chat message, opens the form with the name, delivery and
+purpose filled in. Both ways store the secret and grant it to **the requesting
 session only**, not to its children or the project. You can widen that later.
 
 The agent waits up to 10 minutes by default (at most 30) and then learns only *provided* — with the
 name and where to find it — or *not provided*. It never sees the value through the tool. A file
-appears in the running session; a variable needs a restart, which the page offers.
+appears in the running session; a variable needs a restart, which is offered right after you answer.
 
 In an interactive session you may first see an ordinary tool approval for `secret_request`. A
 session can have at most five open requests.

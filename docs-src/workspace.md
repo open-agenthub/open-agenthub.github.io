@@ -99,10 +99,10 @@ controls. Save warnings depend on the session status received in this browser ta
 
 ### The sidebar
 
-At the top is **New task** with the search button next to it (Ctrl+K / ⌘K). Below are
+At the top is **New task** with the search button next to it (Ctrl+K / ⌘K). Below are **Getting started**,
 [**Inbox**](/needs-you) with the number of questions for you, **All sessions**,
 [**Routines**](/sessions#scheduled-sessions) and [**Usage & cost**](/usage), then your sessions,
-grouped by project. At the bottom, your name opens a menu with your profile, **Getting started** and
+grouped by project. At the bottom, your name opens a menu with your profile and
 **Sign out**; the button next to it opens **Settings**, with [**Connections**](/connections) first. Drag the sidebar's
 edge to resize it, or collapse it to a narrow rail with the same entries as icons.
 
