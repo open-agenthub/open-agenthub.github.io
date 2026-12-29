@@ -243,6 +243,9 @@ Either way the file is uploaded to the session and its path is pasted into the C
 without pressing Enter, so you can add your words and send. People who may only read the session see
 **Read along** there.
 
+With the keyboard, **F6** leaves the terminal for the **Terminal** button in the session bar; Tab and Esc go
+to the CLI. The top of the pane says **F6 to leave** while you type there.
+
 On a touch screen, and where the pane covers the conversation, a row of keys sits above the bar: **Esc**, **Tab**, **Ctrl-C**, **↑** and **↓**,
 the keys a phone keyboard does not have. Use them to leave a CLI menu, complete a path, interrupt
 a command or go through earlier input; the on-screen keyboard stays open. The row works for

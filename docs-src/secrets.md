@@ -169,6 +169,13 @@ and when. If two people answer at once, the first answer counts. A viewer only s
 purpose filled in. Both ways store the secret and grant it to **the requesting
 session only**, not to its children or the project. You can widen that later.
 
+The form starts with a new secret. If one is already stored under that name, choose **Use or replace this
+one** to give it as it is, or to replace its value wherever it is used. What you have typed stays in the field.
+
+If the agent stops waiting while your answer is on its way, the page says what is known: your entry may have
+been in the session for a moment, or is still being removed. Who answered earlier requests is in the session's **⋯** menu
+under **Secret requests**.
+
 The agent waits up to 10 minutes by default (at most 30) and then learns only *provided* — with the
 name and where to find it — or *not provided*. It never sees the value through the tool. A file
 appears in the running session; a variable needs a restart, which is offered right after you answer.
