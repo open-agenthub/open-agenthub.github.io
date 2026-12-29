@@ -23,4 +23,11 @@ for(const [,url] of fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchA
 }
 const png=fs.readFileSync(path.join(root,'social-card.png'));
 assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
-console.log('PASS: metadata, JSON-LD, headings, local links, anchors, sitemap destinations and 1200×630 social card');
+// The font and script licences ask for their notice with every copy; a new file needs an entry.
+const notices=['fonts','third-party'].map(name=>fs.readFileSync(path.join(root,`licenses/${name}.txt`),'utf8')).join('\n');
+for(const dir of ['fonts','docs/assets'])for(const file of fs.readdirSync(path.join(root,dir)).filter(f=>f.endsWith('.woff2'))){
+  const family=file.match(/^(funnel-display|funnel-sans|jetbrains-mono|space-grotesk|inter)-/)?.[1];
+  assert.ok(family&&notices.includes(`${dir}/${family}`),`No licence notice for ${dir}/${file}`);
+}
+for(const file of fs.readdirSync(path.join(root,'vendor')))assert.ok(notices.includes(`vendor/${file}:`),`No licence notice for vendor/${file}`);
+console.log('PASS: metadata, JSON-LD, headings, local links, anchors, sitemap destinations, licence notices and 1200×630 social card');
