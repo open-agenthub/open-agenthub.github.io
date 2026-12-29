@@ -10,7 +10,7 @@ files, the changes to your repositories, the integrated browser and the agent's 
 ## One view, with panes beside it
 
 The conversation is always there. One pane at a time opens next to it: **Browser**, **Files**,
-**Changes** or **Terminal**. The buttons for them are in the session bar; **Chat** closes the pane
+**Changes** or **Terminal**. The buttons for them are in the session bar; the same button or **Chat** closes the pane
 again, and so does Esc while the focus is in the pane. Opening and closing panes does not restart or
 disconnect the agent.
 
@@ -106,8 +106,9 @@ grouped by project. At the bottom, your name opens a menu with your profile, **G
 **Sign out**; the button next to it opens **Settings**, with [**Connections**](/connections) first. Drag the sidebar's
 edge to resize it, or collapse it to a narrow rail with the same entries as icons.
 
-A small mark in front of each session shows its state: filled while it runs, orange when it waits
-for you, an outline when nothing is running, and a cross when it failed. The words are next to it.
+A small mark in front of each session shows its state: a green dot while it runs, orange when it waits
+for you, an outline when nothing is running, and a cross when it failed. The words are next to it, for a running session with
+its agent: **Running · Claude**.
 
 In both editions, hover over a session you own or Tab to its title. Press Enter or Space on
 the title to open it. **Pause** or **Resume** appears beside the title when available. Choose

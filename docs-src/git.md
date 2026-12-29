@@ -25,7 +25,7 @@ with redirect URL `https://hub.example.com/api/git/callback/forgejo` (replace th
 host). Set the provider ID and type to `forgejo`, display name to `Forgejo` and
 base URL to a dedicated HTTPS origin without a path. Supply the client ID, client
 secret and shared `Git:StateKey` through deployment secrets. Then each user can
-choose **Connect** in **Settings → Connected accounts**. A connected account takes precedence
+choose **Connect** in **Settings → Git accounts**. A connected account takes precedence
 over a manual token on the same host.
 
 Packaged sessions sign in to `gt` automatically. Run `gt api user` to check the account.
@@ -42,7 +42,7 @@ refreshed automatically.
 ### Scheduled runs
 
 In both editions, an administrator configures the Git provider. As the session
-owner, connect your account under **Settings → Connected accounts**, then select that
+owner, connect your account under **Settings → Git accounts**, then select that
 account for the repository when you create a scheduled session.
 
 With background renewal enabled, the hub keeps the schedule’s Git credentials
@@ -51,7 +51,7 @@ existing schedules. Renewal requires a provider that issues a refresh token.
 Replace expired manual tokens yourself.
 
 If the provider refuses renewal, open the session’s **⚠** details and reconnect
-the account under **Settings → Connected accounts**. The next scheduled run uses the new
+the account under **Settings → Git accounts**. The next scheduled run uses the new
 sign-in. Reconnecting does not retry a run that already failed.
 
 ### Your callback URL

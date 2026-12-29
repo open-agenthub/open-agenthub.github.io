@@ -12,8 +12,9 @@ Collaborators of a shared session; Viewers read only
 
 Click **Files** in the session bar at the bottom. The pane opens beside the conversation, with the file
 list on the left and a preview on the right. Drag the seam between the pane and the conversation
-to resize it, and close it with **Chat** in the bar or Esc. On a phone the pane covers the
-conversation and the bar switches between them.
+to resize it, and close it with **Files** again, with **Chat** in the bar or with Esc. On a phone the pane
+covers the conversation: tap a file to open it, **‹** to go back to the list, and **Files** again to
+return to the conversation.
 
 Your browser remembers whether you opened or closed Files for each session, even after
 you switch sessions or reload. If you close it, new files and presentations leave it closed.

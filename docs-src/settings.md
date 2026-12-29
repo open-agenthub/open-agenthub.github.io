@@ -74,7 +74,7 @@ Choose the **Preferred interface** for your sessions and the new-session dialog:
 Click **Save preference**. The choice is stored in this browser only, so another browser or device
 starts with Workspace again.
 
-## Connected accounts
+## Git accounts {#connected-accounts}
 
 Connect your GitHub, GitLab or Forgejo account, so sessions can clone and push without a personal access
 token. The tab only appears when the operator has configured a git provider. See [Git](/git).
