@@ -165,7 +165,18 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
 - Repositories, git tokens, MCP servers and secret grants can be changed as well; the dialog says
   when a change needs a restart.
 
-**Pause** stops the pod and keeps the conversation; **Resume** starts a new pod and continues it.
+**Pause** asks the running agent to save its conversation before stopping the pod.
+**Resume** starts a new pod from the saved conversation. If the hub cannot verify a fresh
+save, choose **Keep running**. Finish any sign-in, save your work and try again. On older
+runtimes that cannot save on request, you may need to choose **Pause anyway**.
+Check the local time and age of the last save in the warning first. You can lose every turn since that save. If there is
+no saved conversation, you may lose the whole conversation.
+
+A sudden eviction or node failure can interrupt the agent before it saves. If the restored
+conversation and the hub history have a gap, open **Session problems** for details.
+**Earlier messages could not be joined** marks the gap in the readable history.
+The agent may lack context you can still see. Tell it what to continue from and check
+the workspace before repeating a task.
 The workspace directory itself is not kept across a pause: push your work with git or save files
 to the session's [files](/files).
 
@@ -189,13 +200,22 @@ a new conversation in the same workspace: the files stay, the chat history does 
 ## Runtime updates
 
 After an upgrade, sessions started from an older runtime image are marked **outdated image**.
-**Update now** restarts the session on the current image; it is paused and resumed like a restart.
+In Community and Enterprise, the session owner can select **Update now** from the session
+menu. If the hub cannot tell whether the agent is busy, wait for the turn to finish or
+choose **Pause and resume now** to interrupt it. The confirmation closes while the hub
+checks the save, pauses the session and resumes the same conversation on the current image.
+
+If a fresh save cannot be verified, **Keep running** leaves the session available.
+Choose **Update anyway** only if you accept losing progress since the displayed save.
+If you reload during an update, the session still shows progress. If startup fails, read the reason beside **Resume**. Open **View startup failure details**
+for the full message, correct the problem and select **Resume**. After a provider change,
+open **Session problems** to check whether the restored save predates recent activity.
 
 An operator can turn on automatic updates for idle sessions (`agent.autoUpdateRuntimeImages`,
 default off). Per session, **Edit session → Automatic runtime image updates** chooses
 **Deployment default**, **On when safe** or **Off**. Automatic updates only replace a session when
-its runtime confirms that the agent has finished its turn; sessions with a custom image keep that
-image.
+its runtime confirms that the agent has finished its turn and the hub verifies a fresh save.
+Otherwise the session keeps running. Sessions with a custom image keep that image.
 
 ## Sessions that delete themselves
 
