@@ -169,6 +169,23 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
 The workspace directory itself is not kept across a pause: push your work with git or save files
 to the session's [files](/files).
 
+### Check the conversation before restarting
+
+In **1.39.5 and later**, the session owner in Community or Enterprise can open the
+**⚠ Session problems** menu to check the conversation save.
+
+- **State not saved** means the runtime could not safely save the conversation.
+  Finish or cancel any sign-in and wait for the warning to clear before restarting.
+  If it stays visible, keep the session running and contact the operator.
+- **Earlier messages could not be joined** marks a gap between the saved history
+  and the conversation the agent restored. You may see messages the agent cannot
+  recall. Check the workspace and tell the agent what to continue from before
+  asking it to repeat a task.
+
+Save important files in the session’s [Files](/files), push committed changes to
+your repository, and keep reusable instructions in the skill library. A conversation
+save alone does not back up your working directory.
+
 ## Duplicate a session
 
 **Duplicate session** copies a session's configuration into a new, independent session: agent,
