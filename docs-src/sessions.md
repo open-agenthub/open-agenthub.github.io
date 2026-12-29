@@ -165,20 +165,35 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
 - Repositories, git tokens, MCP servers and secret grants can be changed as well; the dialog says
   when a change needs a restart.
 
-**Pause** asks the running agent to save its conversation before stopping the pod.
+From **1.40.0**, **Pause** asks the running agent to save its conversation before stopping the pod.
 **Resume** starts a new pod from the saved conversation. If the hub cannot verify a fresh
 save, choose **Keep running**. Finish any sign-in, save your work and try again. On older
 runtimes that cannot save on request, you may need to choose **Pause anyway**.
 Check the local time and age of the last save in the warning first. You can lose every turn since that save. If there is
 no saved conversation, you may lose the whole conversation.
 
-A sudden eviction or node failure can interrupt the agent before it saves. If the restored
-conversation and the hub history have a gap, open **Session problems** for details.
-**Earlier messages could not be joined** marks the gap in the readable history.
-The agent may lack context you can still see. Tell it what to continue from and check
-the workspace before repeating a task.
-The workspace directory itself is not kept across a pause: push your work with git or save files
-to the session's [files](/files).
+The same save check applies when restarting to change resources or secret variables.
+If you choose **Keep running**, the new settings apply at the next start.
+A sudden eviction or node failure can interrupt the agent before it saves.
+On sessions with temporary workspaces, push your changes or save them in [Files](/files)
+before pausing.
+
+### Check the conversation before restarting
+
+In **1.39.5 and later**, the session owner in Community or Enterprise can open the
+**⚠ Session problems** menu to check the conversation save.
+
+- **State not saved** means the runtime could not safely save the conversation.
+  Finish or cancel any sign-in and wait for the warning to clear before restarting.
+  If it stays visible, keep the session running and contact the operator.
+- **Earlier messages could not be joined** marks a gap between the saved history
+  and the conversation the agent restored. You may see messages the agent cannot
+  recall. Check the workspace and tell the agent what to continue from before
+  asking it to repeat a task.
+
+Save important files in the session’s [Files](/files), push committed changes to
+your repository, and keep reusable instructions in the skill library. A conversation
+save alone does not back up your working directory.
 
 ## Duplicate a session
 
@@ -200,14 +215,15 @@ a new conversation in the same workspace: the files stay, the chat history does 
 ## Runtime updates
 
 After an upgrade, sessions started from an older runtime image are marked **outdated image**.
-In Community and Enterprise, the session owner can select **Update now** from the session
+From **1.40.0**, the session owner in Community or Enterprise can select **Update now** from the session
 menu. If the hub cannot tell whether the agent is busy, wait for the turn to finish or
 choose **Pause and resume now** to interrupt it. The confirmation closes while the hub
 checks the save, pauses the session and resumes the same conversation on the current image.
 
 If a fresh save cannot be verified, **Keep running** leaves the session available.
 Choose **Update anyway** only if you accept losing progress since the displayed save.
-If you reload during an update, the session still shows progress. If startup fails, read the reason beside **Resume**. Open **View startup failure details**
+If you reload during an update, the session still shows progress.
+If startup fails, read the reason beside **Resume**. Open **View startup failure details**
 for the full message, correct the problem and select **Resume**. After a provider change,
 open **Session problems** to check whether the restored save predates recent activity.
 
