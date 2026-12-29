@@ -35,9 +35,7 @@ and the message field. The bar shows:
 - the magnifier for **Find in conversation**,
 - **Pause** or **Resume**, and **Share** (owner),
 - **⚠** with a count when the session has problems (see below),
-- the **⋯** menu,
-- **Ask for a pull request** in sessions with a repository. It sends the agent a message; the agent
-  opens the pull request with the git access of the session.
+- the **⋯** menu.
 
 The **⋯** menu (*Session details and actions*) opens upwards. It starts with the session's details — title, status, mode, agent
 and sign-in, repository, schedule, when it expires, and who shared it — followed by:
@@ -100,10 +98,10 @@ controls. Save warnings depend on the session status received in this browser ta
 
 ### The sidebar
 
-At the top is **New task** with the search button next to it (Ctrl+K / ⌘K). Below are **Getting started**,
+At the top is **New task** with the search button next to it (Ctrl+K / ⌘K). Below are
 [**Inbox**](/needs-you) with the number of questions for you, **All sessions**,
-[**Routines**](/sessions#scheduled-sessions) and [**Usage & cost**](/usage), then your sessions,
-grouped by project. At the bottom, your name opens a menu with your profile and
+[**Routines**](/sessions#scheduled-sessions), [**Usage & cost**](/usage) and **Getting started**, then your
+sessions, grouped by project. At the bottom, your name opens a menu with your profile and
 **Sign out**; the button next to it opens **Settings**, with [**Connections**](/connections) first. Drag the sidebar's
 edge to resize it, or collapse it to a narrow rail with the same entries as icons.
 

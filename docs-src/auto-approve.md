@@ -7,7 +7,7 @@ Existing sessions keep their own setting.
 ## Choose before starting
 
 On **New task**, under **More options**, clear **Auto approve** to review tool requests.
-Check this before enabling **Developer settings → Run as root**. With both options selected,
+Check this before enabling **More options → Run as root**. With both options selected,
 the agent can run commands as root inside its container without waiting for you.
 An unattended task can stall or fail if nobody answers its requests.
 

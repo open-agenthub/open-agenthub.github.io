@@ -15,7 +15,7 @@ Available from version 1.40.
 | **Messages** | [Telegram and Signal](/chat) and [Slack](/slack) | [Settings → Notifications](/settings#notifications) |
 
 It is the first page of the [settings](/settings), at `/settings/connections`: the overview, and the way into
-the pages that hold each connection. **New task** links to it under **Development**.
+the pages that hold each connection. **New task** links to it under **Developer settings**.
 
 ## What the states mean
 

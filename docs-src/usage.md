@@ -10,7 +10,19 @@ group or a single user.
 
 ## Opening the page
 
-Click **Usage & cost** in the sidebar. You only ever see your own sessions.
+Click **Usage & cost** in the sidebar. Each signed-in user sees their own usage, in both editions.
+
+## Usage over time
+
+Choose this or last month, the last 3, 6 or 12 calendar months including the current month, or inclusive custom
+dates (up to ten years). Group by day, Monday-based week or month in your browser's time zone. **Show as table**
+gives the figures behind the charts. Below them you can compare the top sessions, projects, agents and configured
+models by tokens.
+
+- Only API charges that an agent reports count as spend. Subscription usage shows tokens and turns.
+- The history begins when recording is switched on after the upgrade. **All time** includes the totals from before.
+- Deleted sessions keep their last title.
+- The monthly API budget always shows the current budget month, whatever range you choose.
 
 ## What the page shows
 

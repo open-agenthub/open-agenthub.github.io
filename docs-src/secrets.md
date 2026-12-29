@@ -86,13 +86,13 @@ Selection works on two levels: the project picks, and each session can narrow it
 
 ### For a project
 
-Click the **⚿** (*Secrets*) button on a project in the sidebar. Each secret is either **Not
+Open **⋯ → Project settings** on a project in the sidebar. Under **Secrets**, each secret is either **Not
 allowed** or **Sessions in this project**. Sessions in the project — and the child sessions they
 start in it — receive what is allowed here, including secrets you add to the project later.
 
 ### For a session
 
-On **New task**, open **More options**; in **⋯ → Edit session**, go to **General → Secrets**. Secrets the session
+On **New task** and in **⋯ → Edit session**, open **Developer settings**. Secrets the session
 can use appear first, including those selected by its project. The duplicate dialog uses the
 same list.
 

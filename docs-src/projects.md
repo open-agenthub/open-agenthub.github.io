@@ -1,7 +1,7 @@
 # Projects and organizing sessions
 
-Projects group your sessions in the sidebar. A project also decides which stored secrets its
-sessions receive, lets its sessions read each other's files, and makes its sessions a fleet that
+Projects group your sessions in the sidebar. A project also decides which stored secrets and
+MCP servers its sessions receive, lets its sessions read each other's files, and makes its sessions a fleet that
 can find and message each other. This page covers creating projects, ordering and moving
 sessions, and finding them again.
 
@@ -32,7 +32,7 @@ Click the project name to collapse or expand it. Open **⋯** beside **+** for t
 | **Move up** or **Move down** | Change the order of the projects |
 | **Rename** | Rename the project |
 | **Color** | Pick a colour for the project marker |
-| **Secrets** | Choose which stored secrets the project's sessions receive. See [Secrets](/secrets). |
+| **Project settings** | Choose which stored [secrets](/secrets) and which [MCP servers](/mcp-servers#for-a-project) the project's sessions get. |
 | **Share project** | Share the project with a user or group (Enterprise). See [Sharing](/sharing). |
 | **Delete project** | Delete the project. Its sessions stay, ungrouped. |
 
@@ -41,6 +41,8 @@ Click the project name to collapse or expand it. Open **⋯** beside **+** for t
 - **Secrets:** the project's secret selection is the default for every session in it and for the
   child sessions they start in it. A session can narrow the selection or receive extra grants of
   its own. See [Secrets](/secrets).
+- **MCP servers:** the servers selected in the project are added to every session in it at its next start.
+  See [MCP servers](/mcp-servers#for-a-project).
 - **Files:** sessions of one project can list and fetch each other's files. See
   [Session files](/files).
 - **A fleet:** sessions of one project can list each other and send each other messages with the
