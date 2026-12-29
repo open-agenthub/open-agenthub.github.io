@@ -112,8 +112,8 @@ window (not on a phone). The browser opens in a separate window — for example 
 with mouse, keyboard and clipboard working there.
 
 While it is popped out, the pane in the session is hidden and the conversation takes the width;
-if Files is open, Files is shown. Return it with **Bring back** in the session, **Bring back to
-session** in the window, or by closing the window. Closing the session view also closes its
+if Files is open, Files is shown. The window shows the web page and nothing around it. Return it with
+**Bring back** in the session, or by closing the window. Closing the session view also closes its
 pop-out. If your browser blocks pop-ups, the pane asks you to allow them and stays docked.
 
 Not tested: where the window lands on a physical second monitor.

@@ -158,7 +158,11 @@ and what it is for, instead of asking in the chat. You are notified like for a q
 
 What you enter in the session does not go into the conversation. It is stored like any other secret.
 If you already have a secret with that name, **Use the stored one** gives it without typing it; a new
-value replaces the stored one wherever it is used. Only the owner of a session sees the request.
+value replaces the stored one wherever it is used.
+
+In a [shared session](/sharing), a collaborator can enter the value or refuse as well. It is stored
+with the session owner's secrets, for this session only, and the owner sees who entered it. A viewer
+only sees that a secret is waiting.
 
 **Open in Settings**, like the link in a chat message, opens the form with the name, delivery and
 purpose filled in. Both ways store the secret and grant it to **the requesting
