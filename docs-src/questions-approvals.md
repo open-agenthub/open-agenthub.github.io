@@ -39,8 +39,9 @@ The marker was checked with Claude Code and Codex; OpenCode uses the same questi
 ## Permission requests
 
 In an Interactive session, a tool the agent wants to run raises a permission request. In the
-Workspace it is one row right above the composer, in the warning colour: the tool and what the
-agent wants to run, cut to one line. Click that text to read all of it before you decide.
+Workspace it stands right above the composer, in the warning colour. For Claude Code it shows the
+tool, the agent's description and the whole command, path or address; a long one scrolls inside
+its box. For the other agents it names the tool and the kind of request.
 
 | Button | Effect |
 | --- | --- |
@@ -69,6 +70,24 @@ Where requests are raised depends on the agent:
   restart.
 - **OpenClaw** has no per-call hook: an interactive OpenClaw session asks in its own terminal only,
   and its requests do not reach the web app's buttons or the chat.
+
+### When Claude Code asks in its terminal
+
+Sometimes Claude Code opens its own permission prompt, even with [auto approve](/auto-approve) on. The
+Workspace then shows **The agent needs your approval** with the command, the reason and the same
+choices as the terminal, so you can answer without opening it. The usual reasons are:
+
+| Reason shown | What it means |
+| --- | --- |
+| *A hook in this session's agent settings asks for confirmation* | A hook in your own or the project's Claude Code settings wants a person to look at this command. Auto approve does not answer for it. Change that hook if you do not want the question. |
+| *Open AgentHub could not be reached …* | The server did not answer for a minute, so nothing could be approved automatically. Decide this one here; later requests are answered as usual once the server is back. |
+| *Open AgentHub got no answer to this request in time* | Nobody decided while the request was waiting. |
+
+Another text there is Claude Code's own reason. If the card shows lines of the terminal instead of
+the command, as it does for file changes, it also says how many lines only the terminal has. Someone
+with write access to the session can answer this prompt, as in the terminal.
+
+Sessions started before the update show the terminal's lines until they are restarted.
 
 ### Codex permissions
 
