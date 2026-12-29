@@ -83,9 +83,12 @@ choices as the terminal, so you can answer without opening it. The usual reasons
 | *Open AgentHub could not be reached …* | The server did not answer for ten seconds, so nothing could be approved automatically. Decide this one here; later requests are answered as usual once the server is back. |
 | *Open AgentHub got no answer to this request in time* | Nobody decided while the request was waiting. |
 
-Another text there is Claude Code's own reason. If the card shows lines of the terminal instead of
-the command, as it does for file changes, it also says how many lines only the terminal has. Someone
-with write access to the session can answer this prompt, as in the terminal.
+Another text there is Claude Code's own reason. The card shows lines of the terminal
+instead of the command, labelled **In the agent terminal**, when AgentHub cannot be sure that both are
+the same: for file changes, and for long commands while subagents are at work. It then says how many
+lines only the terminal has; open it to read them before you allow the command. People who can only
+view the session always see the terminal's lines. Someone with write access can answer this prompt,
+as in the terminal.
 
 Sessions started before the update show the terminal's lines until they are restarted.
 
