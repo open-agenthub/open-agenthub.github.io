@@ -80,7 +80,7 @@ choices as the terminal, so you can answer without opening it. The usual reasons
 | Reason shown | What it means |
 | --- | --- |
 | *A hook in this session's agent settings asks for confirmation* | A hook in your own or the project's Claude Code settings wants a person to look at this command. Auto approve does not answer for it. Change that hook if you do not want the question. |
-| *Open AgentHub could not be reached …* | The server did not answer for a minute, so nothing could be approved automatically. Decide this one here; later requests are answered as usual once the server is back. |
+| *Open AgentHub could not be reached …* | The server did not answer for ten seconds, so nothing could be approved automatically. Decide this one here; later requests are answered as usual once the server is back. |
 | *Open AgentHub got no answer to this request in time* | Nobody decided while the request was waiting. |
 
 Another text there is Claude Code's own reason. If the card shows lines of the terminal instead of
