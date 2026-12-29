@@ -48,6 +48,7 @@ and sign-in, repository, schedule, when it expires, and who shared it — follow
 | **Switch provider…** — see [Switch provider](/provider-switching) | Owner |
 | **✉ Messages** | Owner |
 | **Secrets (n)** — read-only: name, delivery, origin; change them in **Edit session** | Owner |
+| **Secret requests (n)** — which secrets the agent asked for before, who answered and when; see [Secrets](/secrets#when-an-agent-asks-for-a-secret) | Owner, Collaborator, Viewer; once there are any |
 | **Edit session**, **Continue locally** (Claude) | Owner |
 | **Update now**, when the session runs an outdated runtime image | Owner |
 
@@ -244,7 +245,9 @@ without pressing Enter, so you can add your words and send. People who may only 
 **Read along** there.
 
 With the keyboard, **F6** leaves the terminal for the **Terminal** button in the session bar; Tab and Esc go
-to the CLI. The top of the pane says **F6 to leave** while you type there.
+to the CLI. The top of the pane says **F6 to controls** while you type there, on a touch device once you
+use a key that an on-screen keyboard does not have. In **Your shell**, a program that uses F6 itself gets it
+with Shift, Ctrl or Alt.
 
 On a touch screen, and where the pane covers the conversation, a row of keys sits above the bar: **Esc**, **Tab**, **Ctrl-C**, **↑** and **↓**,
 the keys a phone keyboard does not have. Use them to leave a CLI menu, complete a path, interrupt

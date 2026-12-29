@@ -89,7 +89,8 @@ When the list has focus:
 | `o` or Enter | Open the card's session |
 
 Shortcuts are ignored while you type, so digits in your answer do not choose an option. You can also
-reach the field with Tab, after the last option.
+reach the field with Tab, after the last option. Tab also stops at a text that is longer than its box, so
+you can scroll it with the arrow keys. The card you tab into becomes the selected one.
 
 ## In Telegram and Slack
 

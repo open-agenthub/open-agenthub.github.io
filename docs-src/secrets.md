@@ -121,8 +121,10 @@ sessions** can also give a session a secret its project does not select.
 A session started by another session never gets more than its parent holds.
 
 For a scheduled session, changes apply from its next run; a run in progress keeps its variables.
-If the hub refuses a choice (for example a secret outside a limited token's scope), Edit session
-says why and saves nothing.
+If the hub refuses a choice (for example a secret outside a limited token's scope), Edit session stays
+open and says why. The hub checks your changes before it saves them, but it saves the session's settings
+and these levels one after the other. If something else changes in between, the settings can be saved
+without the new levels. After an error, reopen **Edit session** to see what is stored.
 
 To see what a session holds without changing it, open **⋯** in its bottom bar: **Secrets (n)**
 lists each secret with its delivery, where it comes from and whether child sessions get it.
@@ -173,7 +175,8 @@ The form starts with a new secret. If one is already stored under that name, cho
 one** to give it as it is, or to replace its value wherever it is used. What you have typed stays in the field.
 
 If the agent stops waiting while your answer is on its way, the page says what is known: your entry may have
-been in the session for a moment, or is still being removed. Who answered earlier requests is in the session's **⋯** menu
+been in the session for a moment, or is still being removed. A stored secret that you chose to replace can keep
+its new value, also in other sessions that use it; the page says so. Who answered earlier requests is in the session's **⋯** menu
 under **Secret requests**.
 
 The agent waits up to 10 minutes by default (at most 30) and then learns only *provided* — with the
