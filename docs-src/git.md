@@ -198,7 +198,7 @@ Anyone who can read the commit can see this line. It identifies the tool without
 In Community Edition, the line is on by default.
 
 - Open **Settings → Interface** and turn off **Commit trailer** to opt out for all your sessions.
-- On **New task** or in **Edit session**, expand **Developer settings** and turn off **Commit trailer** to opt out for that session.
+- On **New task**, turn off **Commit trailer** under **Development** to opt out for that session. In **Edit session** it is in **Developer settings**.
 - Administrators can turn it off for everyone under **Session defaults**. Turning it back on respects both opt-outs.
 
 In Enterprise Edition, the line is off by default. The administrator’s choice under **Session defaults** applies to all users and sessions on the instance. Personal and session controls are disabled and show “Set by your administrator”.

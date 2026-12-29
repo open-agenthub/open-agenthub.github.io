@@ -1,6 +1,6 @@
 # Connections
 
-**Connections** in the sidebar shows everything your agents may use on one page: their accounts, the
+**Settings → Connections** shows everything your agents may use on one page: their accounts, the
 places they clone from and push to, their tools, and the apps in which they can reach you. Each line
 says what is set up and has at most one button.
 
@@ -14,7 +14,8 @@ Available from version 1.40.
 | **Tools** | The [integrated browser](/browser) and your [MCP servers](/mcp-servers) | Settings → MCP servers |
 | **Messages** | [Telegram and Signal](/chat) and [Slack](/slack) | [Settings → Notifications](/settings#notifications) |
 
-The pages under **Settings** stay where they were. Connections is the overview and the way in.
+It is the first page of the [settings](/settings), at `/settings/connections`: the overview, and the way into
+the pages that hold each connection. **New task** links to it under **Development**.
 
 ## What the states mean
 

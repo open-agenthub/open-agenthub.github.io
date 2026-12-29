@@ -8,13 +8,17 @@ is a reference for the **PERSONAL** tabs; most link to a page of their own. Admi
 **Edition:** Community (Slack notifications: Enterprise) · **Who:** every signed-in user
 
 Each tab has its own address, such as `https://hub.example.com/settings/tokens`, so you can
-bookmark or share a link to it.
+bookmark or share a link to it. On a phone you choose the page from a list at the top.
+
+## Connections
+
+The first page shows the state of your accounts, tools and chat apps and leads to the page that holds
+each of them. See [Connections](/connections).
 
 ## Profile
 
 Open it from your name at the bottom left of the sidebar (or the avatar on the collapsed sidebar);
 **Sign out** is in the same menu. The button next to your name opens Settings.
-[Connections](/connections) shows the state of your accounts, tools and chat apps on one page.
 
 Your display name, email and the username you are **Signed in as**, with **Sign out**. **About**
 shows the running Open AgentHub version, with links to the source and the documentation.

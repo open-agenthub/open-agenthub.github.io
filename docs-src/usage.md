@@ -10,7 +10,7 @@ group or a single user.
 
 ## Opening the page
 
-Click your name at the bottom of the sidebar, then **Usage & cost**. You only ever see your own sessions.
+Click **Usage & cost** in the sidebar. You only ever see your own sessions.
 
 ## What the page shows
 

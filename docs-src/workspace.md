@@ -101,9 +101,9 @@ controls. Save warnings depend on the session status received in this browser ta
 
 At the top is **New task** with the search button next to it (Ctrl+K / ⌘K). Below are
 [**Inbox**](/needs-you) with the number of questions for you, **All sessions**,
-[**Routines**](/sessions#scheduled-sessions) and [**Connections**](/connections), then your sessions,
-grouped by project. At the bottom, your name opens a menu with your profile, **Usage & cost**,
-**Getting started** and **Sign out**; the button next to it opens **Settings**. Drag the sidebar's
+[**Routines**](/sessions#scheduled-sessions) and [**Usage & cost**](/usage), then your sessions,
+grouped by project. At the bottom, your name opens a menu with your profile, **Getting started** and
+**Sign out**; the button next to it opens **Settings**, with [**Connections**](/connections) first. Drag the sidebar's
 edge to resize it, or collapse it to a narrow rail with the same entries as icons.
 
 A small mark in front of each session shows its state: filled while it runs, orange when it waits

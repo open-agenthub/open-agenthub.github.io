@@ -93,14 +93,18 @@ a session.
 
 1. **Describe it** the way you would to a colleague. Leave it empty to start a session and write in
    the chat.
-2. **Pick the kind of work**: **Browser work**, **Code** or **Research**. It decides which examples
-   you see and which rules are offered. With **Code** you choose the repositories. A kind that is not
-   available says why; browser work needs the [integrated browser](/browser), which a routine does
-   not have.
-3. **When**: **Now**, or **As a routine** for a [schedule](#scheduled-sessions).
-4. **Tell the agent to ask before it** sends or submits something (pushes, for Code), spends money or
-   deletes something. All three start ticked.
-5. **Start task**. The line above the button repeats when it runs, what the agent asks about and which
+2. **Name** the session if you like, and choose a [project](/projects). Without a name it takes the
+   first words of the task.
+3. **Agent, billing and model**: see [Agent and billing](#agent-and-billing).
+4. **When**: **Now**, or **As a routine** for a [schedule](#scheduled-sessions). A routine has no
+   [browser](/browser): it can read pages that need no sign-in, but it cannot click, type or sign in.
+5. **Tell the agent to ask before it** sends or submits something, pushes to a repository, spends money
+   or deletes something. All four start ticked.
+6. **Development**, for work in a repository: choose the repositories, their branch and the
+   [Git tokens](/git) the session gets. **Connect Git accounts and servers** opens
+   [Settings → Connections](/connections) in a new tab; when you come back, your text is still there
+   and a new account is in the list.
+7. **Start task**. The line above the button repeats when it runs, what the agent asks about and which
    account it uses; each part takes you to its setting.
 
 **Or start from an example** fills in a text with parts in [brackets]. Replace them: a routine is not
@@ -116,9 +120,9 @@ such steps out and report them. The rules of a routine are fixed once it is save
 If the task and a rule contradict each other, for example "send it to the team", the page points it
 out. It knows a few English and German words and can miss a wording.
 
-**Agent, image and tools** at the end of the page has the other settings; in **Edit session** they
-are under **General** and **Developer settings**. With a connected Git provider, Developer settings
-starts open, otherwise closed. Open or close it to remember your choice on this account in this
+**More options** at the end of the page has the other settings; in **Edit session** they
+are under **General** and **Developer settings**. In **Edit session**, Developer settings starts open
+with a connected Git provider, otherwise closed. On **New task** it starts closed. Open or close it to remember your choice on this account in this
 browser. Closing the section keeps your entries. If a field such as the CPU limit fails validation,
 the section opens and focuses the field.
 
@@ -127,14 +131,14 @@ image updates under **Developer settings**.
 
 | Field | Notes |
 | --- | --- |
-| **Title**, **Description** | An empty title becomes the first words of the task. The description tells the other agents of the project what this one is for. |
+| **Session name**, **Description** | An empty name becomes the first words of the task. In **Edit session** the name is called **Title**. The description tells the other agents of the project what this one is for. |
 | **Work on its own** | The agent works without waiting for you, and the session ends when the task is done (an **Autonomous** session). |
 | **Agent** and **billing** | See [Agent and billing](#agent-and-billing). |
 | **Interface** | What the session opens with: the conversation or the agent's own terminal. The default comes from **Settings → Interface**. |
 | **System prompt** | Standing rules appended to the agent's own instructions in Interactive and Autonomous sessions, including OpenClaw, after a short note on the [built-in tools](/session-tools#what-agents-know-about-agenthub) this session has. |
 | **Project** | Puts the session in a [project](/projects); **New project…** creates one on the spot. |
 | **Secrets** | Which stored [secrets](/secrets) this session receives. |
-| **Repositories** | With **Code**: one or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
+| **Repositories** | Under **Development**: one or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
 | **Auto-delete** | Delete the session on its own after a number of hours or days, counted from its start or from its last activity. |
 | **Developer settings** | Tool policy, [MCP servers](/mcp-servers), container image, resources, **Run as root**. |
 | **Auto approve** | New sessions run tools without asking by default. Clear this before starting to review requests. |

@@ -22,6 +22,13 @@ Click **Files** in the session bar to see them. Clearing site data resets the ch
 The per-file diff of the agent's work has its own button, **Changes**, in the session bar (see
 [Workspace](/workspace#files-changes-and-the-browser)).
 
+## Finding a file
+
+**Search files** above the list filters it by name. Every word has to be in the name, in any order, so
+`report march` finds `2026-march-report.pdf`. The number above shows how many files match. **×** or
+Escape shows all files again. The search looks at names, not at what is in the files. Available from
+version 1.40.
+
 ## Uploading files
 
 | Where | How |
