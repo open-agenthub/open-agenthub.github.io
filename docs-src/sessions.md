@@ -168,9 +168,10 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
 From **1.40.0**, **Pause** asks the running agent to save its conversation before stopping the pod.
 **Resume** starts a new pod from the saved conversation. If the hub cannot verify a fresh
 save, choose **Keep running**. Finish any sign-in, save your work and try again. On older
-runtimes that cannot save on request, you may need to choose **Pause anyway**.
-Check the local time and age of the last save in the warning first. You can lose every turn since that save. If there is
-no saved conversation, you may lose the whole conversation.
+runtimes that cannot confirm a save on request, you may need to choose **Pause anyway**.
+An older runtime normally saves when it stops. If the save failed or timed out, work
+after the last confirmed save will probably be lost. Check the local time and age of
+the save before deciding. Without a saved conversation, you may lose the entire conversation.
 
 The same save check applies when restarting to change resources or secret variables.
 If you choose **Keep running**, the new settings apply at the next start.
@@ -217,8 +218,10 @@ If a fresh save cannot be verified, **Keep running** leaves the session availabl
 Choose **Update anyway** only if you accept losing progress since the displayed save.
 If you reload during an update, the session still shows progress.
 If startup fails, read the reason beside **Resume**. Open **View startup failure details**
-for the full message, correct the problem and select **Resume**. After a provider change,
-open **Session problems** to check whether the restored save predates recent activity.
+for the full message, correct the problem and select **Resume**. After any resume,
+open **⚠ Session problems** if it appears. It warns you when the restored save is
+more than five minutes older than the last recorded activity. Check the conversation
+before asking the agent to repeat work.
 
 An operator can turn on automatic updates for idle sessions (`agent.autoUpdateRuntimeImages`,
 default off). Per session, **Edit session → Automatic runtime image updates** chooses
