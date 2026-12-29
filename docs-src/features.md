@@ -42,7 +42,7 @@ Roles used on these pages:
 
 | Feature | Edition | Who | Page |
 | --- | --- | --- | --- |
-| Session view with Browser, Files, Changes and Terminal beside the conversation | Community | Owner, Collaborator | [Workspace](/workspace#one-view-with-panes-beside-it) |
+| Session view with Browser, Files and Changes beside the conversation, or the terminal in its place | Community | Owner, Collaborator | [Workspace](/workspace#one-view-with-panes-beside-it) |
 | Light and dark theme, following the system by default | Community | Every user | [Settings](/settings#theme) |
 | Composer: slash commands, suggestions, attachments | Community | Owner, Collaborator | [Workspace](/workspace#the-composer) |
 | Pending messages, Send now, Interrupt and send, queue | Community | Owner, Collaborator | [Workspace](/workspace#messages-that-wait) |

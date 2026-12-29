@@ -9,16 +9,16 @@ files, the changes to your repositories, the integrated browser and the agent's 
 
 ## One view, with panes beside it
 
-The conversation is always there. One pane at a time opens next to it: **Browser**, **Files**,
-**Changes** or **Terminal**. The buttons for them are in the session bar; the same button or **Chat** closes the pane
-again, and so does Esc while the focus is in the pane. Opening and closing panes does not restart or
-disconnect the agent.
+One pane at a time opens next to the conversation: **Browser**, **Files** or **Changes**. **Terminal**
+takes the conversation's place instead, because it shows the same work in the agent's own console. The
+buttons are in the session bar; the same button or **Chat** leads back to the conversation, and so does Esc while the focus
+is in the pane but not in the console itself. Switching does not restart or disconnect the agent.
 
 Under **Settings → Interface** you choose whether your sessions open with the conversation alone or
-with the terminal beside it. **Interface** on New task sets it for one session.
+with the terminal. **Interface** on New task sets it for one session.
 
 A pane needs room. In a window too narrow for both, the pane covers the conversation and the bar
-switches between them; **Chat** then carries a **!** when an answer is waiting behind the pane.
+switches between them. While a pane or the terminal covers the conversation, **Chat** carries a **!** when an answer is waiting there.
 
 ## The session bar
 
@@ -232,7 +232,7 @@ the find button are in the **⋯** menu.
 
 ## The Terminal pane {#the-terminal-tab}
 
-**Terminal** in the session bar opens the agent CLI's own console beside the conversation. Its tabs
+**Terminal** in the session bar opens the agent CLI's own console in place of the conversation. Its tabs
 are **Agent** and, for the owner of a running session, **Your shell**: a separate shell in the
 session's container. You type into them directly. To give the agent a file:
 
