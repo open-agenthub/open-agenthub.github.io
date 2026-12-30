@@ -98,8 +98,15 @@ and nothing moves because a username happens to match.
 
 Only the ownership changes in the database happen together, in one transaction. Copying stored
 session data and credentials before them, and setting up scheduled sessions again and removing
-the old copies after them, are separate steps. If one of them is interrupted, run the handover
-again (or open a new preview): it completes what is left.
+the old copies after them, are separate steps. If a step before the change is interrupted, nothing has
+moved: preview and hand over again. If one after it is interrupted, the hub finishes it by itself within about
+30 minutes; opening a new preview finishes it at once.
+
+If a session is being started, paused or changed at that moment, the handover stops without moving
+anything and says how many and which ones. Try again a moment later. While the ownership changes, which
+takes about a second even with thousands of sessions, starting or changing any session waits briefly.
+
+Run a handover only after an update has finished on all backend replicas.
 
 What you should know:
 
