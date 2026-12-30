@@ -107,6 +107,9 @@ anything and says how many and which ones. Try again a moment later; if the star
 interrupted, for example by a restart of the hub, this can take up to five minutes. While the ownership changes, which
 takes about a second even with thousands of sessions, starting or changing any session waits briefly.
 
+If an answer to a secret request is being delivered at that moment, the handover stops too, moves nothing
+and says so. This normally clears within a few minutes; then preview and hand over again.
+
 Run a handover only after an update has finished on all backend replicas.
 
 What you should know:
