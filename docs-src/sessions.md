@@ -339,7 +339,8 @@ list shows **Restarting**, and the Workspace shows *Restarting after an interrup
   - Sessions that finished or failed by themselves, for example an agent that crashed, was killed
     or exited with an error.
   - Sessions that ran out of memory: select **Change memory limit** beside **Resume**, save a higher
-    limit, then select **Resume**. Only the owner can do this.
+    limit, then select **Resume**. Only the owner can do this. If the session already has the most
+    the hub allows, the page says so instead; then an administrator has to raise that maximum.
   - Sessions in the middle of an agent switch: that switch finishes or rolls back on its own.
 - **Retries:** if a restart does not succeed, the hub tries again with growing waits, five times
   in total. After that, or right away when the hub refuses the start (a usage limit is reached, the
