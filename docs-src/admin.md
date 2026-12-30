@@ -87,7 +87,7 @@ team-login user: **Settings → Users & seats → Hand over data from API-key mo
 and nothing moves because a username happens to match.
 
 1. The target user signs in once, so they appear in the list.
-2. Pause the sessions of the key's user that are still running. The preview names them; a
+2. Close any running session browsers. Pause the sessions of the key's user that are still running. The preview names them; a
    running session blocks the handover.
 3. Choose **From** (the key's user, e.g. `admin`, or `dev` on older installs) and **To**, then
    **Preview**. The preview lists, per kind, what moves: sessions, projects, skills, MCP servers,
@@ -110,6 +110,11 @@ What you should know:
   stay with the key's user, and a moved session that needs them asks for a new sign-in or secret
   when it starts. The preview does not display credential values; after a hand-over with the tick,
   the user and their agents can use them.
+- **Website sign-ins in the integrated browser** are counted separately under **Stored credentials**.
+  Check the preview before you confirm. With the box ticked, the new owner receives saved website
+  sign-ins for interactive and autonomous sessions. Without it, the hub deletes those sign-ins after
+  the handover and the new owner signs in again. For scheduled sessions the hub always deletes them.
+  If cleanup is pending, the hub retries automatically.
 - **The target's own data wins.** Their API keys, logins and defaults stay as they are. A
   project, skill or MCP server whose name they already use gets a suffix (` (API key)` or
   `-api-key`); the preview lists each rename.
