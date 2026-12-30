@@ -44,7 +44,8 @@ and sign-in, repository, schedule, when it expires, and who shared it — follow
 | --- | --- |
 | **Account** — the login the session runs on; see [Provider logins](/provider-login#several-accounts-per-provider) | Owner, subscription sessions with several logins |
 | **Switch provider…** — see [Switch provider](/provider-switching) | Owner |
-| **✉ Messages** | Owner |
+| **Message queue** — what waits for the agent; see [Messages that wait](#messages-that-wait) | Everyone; only the owner also sees what waits at the hub |
+| **✉ Messages** — from other sessions | Owner |
 | **Secrets (n)** — read-only: name, delivery, origin; change them in **Edit session** | Owner |
 | **Secret requests (n)** — which secrets the agent asked for before, who answered and when; see [Secrets](/secrets#when-an-agent-asks-for-a-secret) | Owner, Collaborator, Viewer; once there are any |
 | **Edit session**, **Continue locally** (Claude) | Owner |
@@ -388,7 +389,7 @@ The bundled service is part of both editions.
 
 ## Messages that wait
 
-In the redesigned interface, open a session in **Workspace** or **Terminal** and choose
+Open a session in **Workspace** or **Terminal** and choose
 **⋯ → Message queue**. The number beside it is the waiting count. The dialog updates
 while it is open. Each message shows who sent it when known, when it was sent and why
 it waits. Use **Show more** to read a long message. If more than 200 messages are
@@ -423,7 +424,8 @@ open **Terminal** to check for a draft. Edit it and press Enter to send it, or c
 before writing a different message in Workspace. Sending the same message again can duplicate it.
 
 While the agent is not ready yet (for example while the session is starting), messages go into a
-queue above the composer, marked *Queued · will be sent when the agent is ready*. **Edit** puts
+queue above the composer, marked *Queued · will be sent when the agent is ready*. They are in
+**Message queue** as well. **Edit** puts
 one back into the composer, **Withdraw** removes it.
 
 ## Messages from other sessions

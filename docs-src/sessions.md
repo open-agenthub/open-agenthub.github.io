@@ -205,6 +205,8 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
 - Repositories, git tokens, MCP servers and secret grants can be changed as well; the dialog says
   when a change needs a restart.
 
+### Pause and Resume
+
 **Pause** stops the session. **Resume** starts it again from the saved conversation.
 From **1.39.6**, the hub requests a conversation save and checks it before stopping
 where the running runtime supports it. Sessions started before the upgrade keep
@@ -228,7 +230,7 @@ before pausing.
 
 ### Check the conversation before restarting
 
-Before you pause, update or restart a session you have used for a long time, look for the **⚠ Session problems** indicator at the message field. The session owner sees it, in Community and Enterprise, and only when there is something to report.
+Before you pause, update or restart a session you have used for a long time, look for the **⚠** indicator in the bottom bar. The session owner sees it, in Community and Enterprise, and only when there is something to report.
 
 - **State not saved**: the runtime is holding back the conversation save. A restart now would continue from the last successful save, and later messages would be missing. If a sign-in is open, finish or cancel it and wait for the warning to clear.
   **Up to 1.39.4** ordinary text about a sign-in could cause this, and the warning could then stay for good. In that case first bring everything that matters to a safe place (see below), then update. Sessions started or restarted on **1.39.5 or later** no longer have this problem in the tested cases.
@@ -258,7 +260,7 @@ a new conversation in the same workspace: the files stay, the chat history does 
 After an upgrade, sessions started from an older runtime image are marked **outdated image**.
 From **1.39.6**, the session owner in Community or Enterprise can open the session
 and choose **⋯ → Update now**. Before the first restart after an upgrade, check
-**⚠ Session problems**. If it says **State not saved**, first
+**⚠**. If it says **State not saved**, first
 save important work in [Files](/files), push commits to your remote repository or
 save skills in the [skill library](/skills). Open them there to check they arrived.
 
@@ -273,7 +275,7 @@ uses the new image when you select **Resume**.
 
 If startup fails, read the reason beside **Resume**. Open **View startup failure details**
 for the full message, correct the problem and select **Resume**. After any resume,
-open **⚠ Session problems** if it appears. It warns you when the restored save is
+open **⚠** if it appears. It warns you when the restored save is
 more than five minutes older than the last recorded activity. Check the conversation
 before asking the agent to repeat work.
 

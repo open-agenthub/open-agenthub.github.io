@@ -164,7 +164,7 @@ parent. To take access away, remove the grant that gives it.
 
 ## Share a whole project
 
-In the sidebar, hover over a project's header and click **⇪** (*Share project*). Share with a
+In the sidebar, open **⋯** on the project and choose **Share project**. Share with a
 **User** or a **Group**, as Viewer or Collaborator. Users and groups are picked from the
 suggestions the same way as in the session dialog (click or arrow keys, then **Add**); the groups
 you belong to are listed as soon as you click into the field:

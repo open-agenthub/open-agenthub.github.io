@@ -24,9 +24,9 @@ field uses the instance default. A duplicate inherits its source session's choic
 
 ## Change a running session
 
-**From the composer** — click **Auto-approve** next to the model in the Workspace composer.
-It asks first, with the warning below (including the root warning for a *Run as root* session);
-**Turn on** confirms, **Cancel** or Esc leaves it off.
+**From the message field** — it shows the setting: **Asks first**, or **Auto-approve on**. Click it to change it.
+Turning it on asks first, with the warning below (including the root warning for a *Run as root* session);
+**Turn on** confirms, **Cancel** or Esc leaves it off. Turning it off does not ask.
 
 **Straight from a prompt** — when the agent asks for permission, the prompt offers
 **Allow everything** next to *Allow* and *Always allow*. It asks the same question first; once
@@ -41,9 +41,6 @@ OpenClaw need a restart for a change to take effect. See [Questions and approval
 Switching it on also clears the prompts that are already waiting. Without that they would
 keep the agent blocked for the rest of its poll window, because auto approve only
 short-circuits *new* requests.
-
-The message field shows the setting: **Asks first**, or **Auto-approve on**; its tooltip repeats the
-warning. Click it to change it. Turning it on asks once more, turning it off does not.
 
 Only the session owner can switch it. A Collaborator on a [shared session](/sharing) sees the badge
 while it is on, without the switch; a share link shows neither.
@@ -69,13 +66,13 @@ A reasonable rule of thumb:
 | Situation | Auto approve |
 | --- | --- |
 | Throwaway container, scratch repo | Fine |
-| Long-running session on a repo you care about | Prefer *Allow (don't ask again)* per tool |
+| Long-running session on a repo you care about | Prefer *Always allow* per tool |
 | `Run as root` enabled | Only if you would hand the container over anyway |
 | Session reachable by a linked Telegram group | Remember everyone in that group could have approved anyway |
 
 ## Related: allow always
 
-**Allow (don't ask again)**, right next to it in the prompt, is the narrower tool. It
+**Always allow**, right next to it in the prompt, is the narrower tool. It
 whitelists that one tool for the rest of the session and keeps prompting for everything
 else. If you find yourself approving the same two tools over and over, that is usually the
 better answer than auto approve.

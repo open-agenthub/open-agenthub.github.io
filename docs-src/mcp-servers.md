@@ -30,7 +30,8 @@ runs inside the session pod, so the program has to exist in the session image.
 The list shows each entry's kind (`api` or `raw`), a **has secret** tag when it has a stored
 secret, and **shared ·** and the owner's name for entries other users shared with you. You can edit and
 delete only your own entries. Shared entries are read-only, and you cannot see their
-configuration. Deleting an entry does not affect sessions that already use it.
+configuration. When you delete an entry, running
+sessions keep it until they restart, and go without it from then on. Routines go without it from their next run.
 
 ## Attaching servers to a session
 
@@ -60,12 +61,21 @@ project's owner sees and changes them.
   name, that one is used.
 - A server that was deleted, is no longer shared with you or whose secret cannot be read is left out. The session
   still starts and names it behind **⚠**; the project settings mark it.
+- Taking a server out does not take it from a running session. To cut off access at once, change the credential at
+  the provider.
+- If somebody changed the project in another window, nothing is saved. The dialog then shows the current selection
+  with your own changes on top and marks what changed; check it and save again.
 - A routine created before version 1.40 may have no place for them. It then says so behind **⚠**; create it again.
 
 ### Child sessions
 
 Child sessions an agent starts get the same servers as their parent, unless the agent names
-others. A server that was deleted or unshared in the meantime is left out. See
+some of them. It can name only library servers its own session has; any other is refused. A server that
+was deleted or unshared in the meantime is left out.
+
+In its parent's project, a child gets the project's servers like its parent. In another project it gets only those
+of that project's servers its parent had. The rest is named behind **⚠**; the limit ends when you move the
+session to a project yourself. See
 [Built-in tools inside a session](/session-tools).
 
 ## How credentials are handled

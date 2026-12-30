@@ -57,7 +57,7 @@ A good first evaluation, with two or three colleagues:
    groups**). Enterprise.
 2. Create a project and share it with a reviewer as **Viewer**. Enterprise.
 3. Start an **Interactive** session from an issue: agent, model, repository and the issue text as
-   the task. Answer the first tool approval; **Allow (don't ask again)** covers that tool for the
+   the task. Answer the first tool approval; **Always allow** covers that tool for the
    rest of the session.
 4. The agent works on a branch and pushes it. Opening the pull request needs a token or OAuth app
    that allows it on your Git host.

@@ -140,8 +140,8 @@ the network for the known email address of the signed-in Claude account, also pe
 
 - **Interactive session without auto approve:** you get an approval request in the Workspace and
   in chat, with the address shown as `[account email]`. The command runs only if you allow it,
-  even when Bash is on the session's allow list or you chose **Allow (don't ask again)** for Bash
-  before. **Allow (don't ask again)** on this request applies to sending the address only, not to
+  even when Bash is on the session's allow list or you chose **Always allow** for Bash
+  before. **Always allow** on this request applies to sending the address only, not to
   every later Bash command.
 - **Autonomous and scheduled sessions, and sessions with auto approve on:** the call is refused.
   The agent is told that sending the address needs a person's approval and carries on without
@@ -157,7 +157,7 @@ from a file or an environment variable while it runs.
 
 ## Fewer interruptions
 
-- Use **Allow (don't ask again)** for tools you approve over and over.
+- Use **Always allow** for tools you approve over and over.
 - For unattended work, give the session an allow list under **Developer settings** in the
   [New task page](/sessions#tool-policy-for-unattended-sessions).
 - Turn on [auto approve](/auto-approve) for a container you would hand over anyway.

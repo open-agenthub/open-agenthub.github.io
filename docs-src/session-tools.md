@@ -80,7 +80,8 @@ tool requests. Make sure someone can respond if the child is **Autonomous**.
 See [Auto approve](/auto-approve).
 
 The child joins its parent's project and gets the same MCP servers, unless the call names
-others. It can also be given:
+some of them. It cannot be given a library server the parent does not have, see
+[Child sessions and MCP servers](/mcp-servers#child-sessions). It can also be given:
 
 - repositories, where a repository on a host the parent already pushes to gets the same
   Git provider, so the child can push;
@@ -136,7 +137,7 @@ The sender sees `next_turn`. The agent can call `agent_inbox` during the turn, o
 you can type `/inbox` in the terminal. Otherwise the next idle prompt picks up
 the message. A message taken from the inbox leaves the queue.
 
-In the redesigned interface, the session owner can open **⋯ → Message queue**
+The session owner can open **⋯ → Message queue**
 and choose **Send now** to deliver a waiting message during the turn. Use
 **Interrupt and send** only if you want to stop the current work first.
 A Viewer cannot send, and a Collaborator cannot push another owner's messages.
@@ -171,7 +172,7 @@ Dismissing a tile only hides it in your browser. The agent still receives the me
 | `account_switch` | Moves this session or a running descendant to another stored account. The agent restarts with that login and resumes its conversation. |
 | `secrets_list` | Names this session's secrets and where to find each, as an environment variable or a file in `~/.secrets`. Never the values. |
 | `secret_request` | Asks you for a secret the agent needs. You enter the value in the web app. The agent never sees it in the conversation. |
-| `decision_request` | Asks you to decide: a question, options, context, urgency and an optional deadline. You can also answer in your own words, unless the agent sets `allowText` to false. Waits for your answer and returns it with who answered. See [Needs you](/needs-you). |
+| `decision_request` | Asks you to decide: a question, options, context, urgency and an optional deadline. You can also answer in your own words, unless the agent sets `allowText` to false. Waits for your answer and returns it with who answered. See [Inbox](/needs-you). |
 | `decision_wait` | Keeps waiting for a decision that was still open when `decision_request` returned |
 | `decision_cancel` | Withdraws a decision request the agent no longer needs |
 

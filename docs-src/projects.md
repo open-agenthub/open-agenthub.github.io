@@ -34,7 +34,7 @@ Click the project name to collapse or expand it. Open **⋯** beside **+** for t
 | **Color** | Pick a colour for the project marker |
 | **Project settings** | Choose which stored [secrets](/secrets) and which [MCP servers](/mcp-servers#for-a-project) the project's sessions get. |
 | **Share project** | Share the project with a user or group (Enterprise). See [Sharing](/sharing). |
-| **Delete project** | Delete the project. Its sessions stay, ungrouped. |
+| **Delete project** | Delete the project. Its sessions stay, ungrouped. If a step fails, the project shows *Being deleted*: **Finish deleting** tries again, **Keep project** stops the deletion. |
 
 ## What a project gives its sessions
 
@@ -75,7 +75,9 @@ what changes before you confirm:
 
 A **running session is paused first**, after you confirm. Environment variables cannot be removed
 from a running process, so it would otherwise keep the old project's secrets next to the new
-project's files. Resume it afterwards to load the new configuration. If the move fails after the
+project's files. If the hub cannot confirm that the conversation was saved, it asks before it stops the
+session, as described under [Pause and Resume](/sessions#pause-and-resume). **Keep running** leaves the session
+in its project; **Pause and move anyway** moves it and may lose work since the last save. Resume a moved session to load the new configuration. If the move fails after the
 pause, the session stays paused and you can retry.
 
 ### Scheduled sessions
