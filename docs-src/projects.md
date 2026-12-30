@@ -100,8 +100,11 @@ until the move is finished.
   the repository and the date it was created. Arrow keys and Enter open a result. On a phone the results
   use the full width of the screen.
 - The **Sessions** page groups the list by **Project**, **Repository**, **Status** or **None**, and
-  filters it by **All**, **Running**, **Question open**, **Waiting**, **Scheduled**, **Paused**,
-  **Done** or **Failed**.
+  filters it by **All**, **Running**, **Your turn**, **Question open**, **Scheduled**, **Paused**,
+  **Done** or **Failed**. **Your turn** also finds sessions with an open question.
+- If your sessions or projects cannot be loaded, a notice at the top says so, and Open AgentHub keeps
+  trying. Until then the list may be out of date. **Try now** asks again at once. If your sign-in has
+  expired, the notice offers **Sign in** instead.
 - The home page lists what **needs you**: sessions with an open question or waiting for your reply.
 
 ## Related pages

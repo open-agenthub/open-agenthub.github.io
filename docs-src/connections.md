@@ -42,3 +42,7 @@ There is one unlabelled token per server. If one is stored already, the form say
 and the button reads **Replace token**; the type of the stored token stays. To keep both, or to use
 another type, add a token with a label under [Settings → Credentials](/git). While the page cannot
 read your stored tokens it does not let you add one, so nothing is replaced by accident.
+
+If a token for the same server was added, replaced or removed in another tab after you opened the page,
+Open AgentHub does not store yours and tells you what changed. What you typed stays in the form. Press
+the button again if your token should be used.

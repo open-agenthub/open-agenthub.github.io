@@ -219,7 +219,7 @@ for the project, not one per session, and a later session in an already shared p
 none. Clicking the notification opens the session. With the tab in the foreground there is no
 extra notice; the session appears in the list.
 
-Status filters such as **Question open** and **Waiting** find shared sessions for every role.
+Status filters such as **Your turn** and **Question open** find shared sessions for every role.
 The number next to **Inbox** counts a shared session only if you are
 Collaborator, because a Viewer cannot answer.
 

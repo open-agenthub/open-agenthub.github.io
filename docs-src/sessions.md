@@ -68,7 +68,11 @@ Choose the agent per session: **Claude** (Claude Code), **Codex**, **Cursor**, *
 **OpenCode**. An administrator can restrict which agents are offered (Enterprise, see
 [Administration](/admin)).
 
-**Billing** is independent of the agent and of the mode:
+**Billing** is independent of the agent and of the mode. **New task** and a new routine start with your
+last or default choice. Without one, they start with **API key** if you have stored a key for the
+agent but have no usable login for it, otherwise with **Subscription**. The selected one is highlighted;
+check it before you start, because a key costs money per use. Your administrator may allow only one.
+
 
 - **Subscription** uses your provider login. See [Provider login](/provider-login) for signing in
   and for choosing among several stored accounts.
@@ -273,7 +277,7 @@ Once confirmed, a running session restarts on its own with the new image.
 You can reload while **Updating…** is shown. A paused session stays paused and
 uses the new image when you select **Resume**.
 
-If startup fails, read the reason beside **Resume**. Open **View startup failure details**
+If startup fails, read the reason beside **Resume**. Open **View failure details**
 for the full message, correct the problem and select **Resume**. After any resume,
 open **⚠** if it appears. It warns you when the restored save is
 more than five minutes older than the last recorded activity. Check the conversation
@@ -307,7 +311,8 @@ and files.
 
 ## When a session cannot start
 
-The session list marks a session that cannot start. In the Workspace, the **⚠** indicator in the
+The session list marks it with **Cannot start** while Open AgentHub still tries, and with **Failed ·
+open for details** once it has failed. In the Workspace, the **⚠** indicator in the
 bottom bar shows why, in plain words: a failed clone
 (naming the repository), an image that cannot be pulled, a pod that cannot be scheduled, a refused
 resource request, or the agent's own last output when it exits with an error (for example an
