@@ -27,9 +27,9 @@ Claude Code, Codex, Cursor, OpenCode and OpenClaw include the built-in `agenthub
 server. Your MCP settings cannot replace it. The operator must enable the browser and the
 session must allow the server.
 
-In Cursor, ask the agent to open a page. If Cursor asks whether to load
-`agenthub_browser`, approve it to make the tools available. You can still decline a tool
-call. If an older Cursor session lacks the server, update its runtime first. OpenClaw
+In Cursor, ask the agent to open a page. AgentHub's own servers need no approval.
+Approve a server only if you know where it comes from.
+If an older Cursor session lacks the browser, update its runtime first. OpenClaw
 included it starting with [#439](https://github.com/open-agenthub/open-agenthub/issues/439).
 
 | Tool | What it does |

@@ -21,6 +21,9 @@ agent in a session, acting for the session owner
 
 All five packaged runtimes include `agenthub_files`, `agenthub_network`, `agenthub_sessions`,
 `skill-library` and `agenthub_browser`. Older Cursor images lack the [integrated browser](/browser).
+If the built-in tools in Cursor report a connection failure, update the session runtime
+and try again. AgentHub's own servers need no approval. Approve a server only if you
+know where it comes from.
 OpenClaw got `agenthub_sessions` and `agenthub_browser` with
 [#439](https://github.com/open-agenthub/open-agenthub/issues/439); an OpenClaw session started
 from an older runtime image has neither of the two. OpenClaw lists them under `openclaw mcp list`
