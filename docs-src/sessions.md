@@ -145,7 +145,7 @@ image updates under **Developer settings**.
 | **MCP servers** | Extra tools for the agent, see [MCP servers](/mcp-servers). |
 | **Secrets** | Under **Developer settings**: which stored [secrets](/secrets) this session receives. |
 | **Repositories** | Under **Developer settings**: one or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
-| **Auto-delete** | Delete the session on its own after a number of hours or days, counted from its start or from its last activity. |
+| **Auto-delete** | Delete the session on its own after a number of hours or days, counted from its start or from its last activity. See [Sessions that delete themselves](#sessions-that-delete-themselves). |
 | **Allowed tools and commands** | Under **Developer settings**, for tasks that work on their own: the [tool policy](#tool-policy-for-unattended-sessions). |
 | **Container image**, resources, **Run as root** | Under **More options**. |
 | **Auto approve** | New sessions run tools without asking by default. Clear this before starting to review requests. |
@@ -287,10 +287,22 @@ Otherwise the session keeps running. Sessions with a custom image keep that imag
 
 ## Sessions that delete themselves
 
-**Auto-delete** removes a session after the time you set, counted **after start** or **after last
-activity** (opening it, typing or sending it a message restarts the countdown). The remaining time
-is shown wherever the session is listed. The minimum is five minutes and the maximum 365 days.
-Deleting a session also deletes its stored state and files.
+Sessions can clean up after themselves: set a time under **Auto-delete**, and a session is deleted once
+it has not been used for that long. As long as its agent is working, it stays, even if the work takes
+longer than the time you set. If you need a fixed end instead, choose **after start**, and the session is
+deleted at that time in any case.
+
+- Opening the session, typing or sending it a message restarts the countdown.
+- A paused session has no running agent, so its time runs on.
+- Sessions that were already running before the update to 1.40.0 get this protection after their next
+  restart.
+
+**All sessions**, the **⋯** menu of an open session and the **Auto-delete** card in **Edit session** show
+the time that is left, for example *Deletes in 2 d 23 h (3 days after the last activity)*. The sidebar shows
+*Deletes in …* only when less than a day and less than a quarter of the set time is left.
+
+The minimum is five minutes and the maximum 365 days. Deleting a session also deletes its stored state
+and files.
 
 ## When a session cannot start
 

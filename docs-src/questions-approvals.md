@@ -80,7 +80,7 @@ choices as the terminal, so you can answer without opening it. The usual reasons
 | Reason shown | What it means |
 | --- | --- |
 | *A hook in this session's agent settings asks for confirmation* | A hook in your own or the project's Claude Code settings wants a person to look at this command. Auto approve does not answer for it. Change that hook if you do not want the question. |
-| *Open AgentHub could not be reached …* | The server did not answer for ten seconds, so nothing could be approved automatically. Decide this one here; later requests are answered as usual once the server is back. |
+| *Open AgentHub could not be reached …* | The server did not answer for five minutes, so nothing could be approved automatically. Decide this one here; later requests are answered as usual once the server is back. |
 | *Open AgentHub got no answer to this request in time* | Nobody decided while the request was waiting. |
 
 Another text there is Claude Code's own reason. When AgentHub cannot
@@ -90,6 +90,15 @@ instead, for example for file changes and for long lines.
 If a command is longer than the terminal, the card says how many lines are missing. Read all of it
 before you allow it: **Page Up** and **Page Down** on the card scroll through it, also on a phone, and
 **Show the answers** goes back to the choices. **Cancel** refuses it at any time.
+
+During an outage of Open AgentHub, Claude Code retries the same approval request for up to five minutes.
+It uses the current decision when the connection returns. If Open AgentHub stays unavailable, check the
+terminal. Press **Esc** to cancel the wait.
+
+When Claude Code asks for approval in the terminal, the [Inbox](/needs-you) shows *Approval waiting in the
+terminal*. Open the session to review the request there. The notice goes away when the dialog is answered.
+After a lost connection it can take a refresh to reappear, and after a runtime stops it can stay for up to
+30 seconds plus a refresh.
 
 People who can only view the session always see the terminal's lines. Someone with write access can
 answer this prompt, as in the terminal.
