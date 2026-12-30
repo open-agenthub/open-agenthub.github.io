@@ -92,8 +92,10 @@ before you allow it: **Page Up** and **Page Down** on the card scroll through it
 **Show the answers** goes back to the choices. **Cancel** refuses it at any time.
 
 If a call has more than a command, path or address, the card shows every value in a box of its own and
-says at the top how many follow. **This may be only part of the request** means that the session still
-runs an older image; after a restart it shows everything. Characters that you could not see, or that
+says at the top how many follow. Session secrets are masked. A very long request is shortened, and the
+card says so. **This may be only part of the request** means that the card cannot confirm that it shows
+all of it, usually because the session still runs an older image: restart the session, or read the request
+in the terminal before you allow it. Characters that you could not see, or that
 change the reading order, are written out, for example `<U+200B>`.
 
 During an outage of Open AgentHub, Claude Code retries the same approval request for up to five minutes.

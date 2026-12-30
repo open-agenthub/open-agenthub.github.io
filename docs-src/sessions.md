@@ -68,10 +68,14 @@ Choose the agent per session: **Claude** (Claude Code), **Codex**, **Cursor**, *
 **OpenCode**. An administrator can restrict which agents are offered (Enterprise, see
 [Administration](/admin)).
 
-**Billing** is independent of the agent and of the mode. **New task** and a new routine start with your
-last or default choice. Without one, they start with **API key** if you have stored a key for the
-agent but have no usable login for it, otherwise with **Subscription**. The selected one is highlighted;
-check it before you start, because a key costs money per use. Your administrator may allow only one.
+**Billing** is independent of the agent and of the mode. **New task** and a new routine start with
+**Subscription**. Only if an API key and no subscription sign-in is stored for the chosen agent, they
+start with **API key**. What you choose yourself stays. The line next to **Start task** names the
+billing; check it before you start, because a key costs money per use. A stored key or sign-in is not
+tried at this point.
+
+The task starts with the agent and billing shown when you click **Start task**. If your hub does not
+allow that agent, nothing is started and the page says so.
 
 
 - **Subscription** uses your provider login. See [Provider login](/provider-login) for signing in
@@ -277,6 +281,9 @@ Once confirmed, a running session restarts on its own with the new image.
 You can reload while **Updating…** is shown. A paused session stays paused and
 uses the new image when you select **Resume**.
 
+If the cluster does not create the session, it says **Failed** with the reason instead of staying at
+"starting"; if the hub was interrupted, this can take a little over five minutes.
+
 If startup fails, read the reason beside **Resume**. Open **View failure details**
 for the full message, correct the problem and select **Resume**. After any resume,
 open **⚠** if it appears. It warns you when the restored save is
@@ -298,7 +305,9 @@ deleted at that time in any case.
 
 - Opening the session, typing or sending it a message restarts the countdown.
 - A paused session has no running agent, so its time runs on.
+- When the agent asks you something, the time starts again with the question. Your answer restarts it too.
 - An agent that has made no progress for 24 hours no longer counts as working.
+- OpenClaw and Cursor do not report when they work. For them, output of the agent counts instead.
 - Sessions that were already running before the update to 1.40.0 get this protection after their next
   restart.
 
