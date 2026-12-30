@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Open AgentHub — AI agents for browser work and code on your server</title>
-<meta name="description" content="Open AgentHub runs AI agents for browser work and code on your own server. Watch, answer and take over from any device.">
+<title>Open AgentHub — AI agents for your apps, code and browser</title>
+<meta name="description" content="Run agents on your own server: reach internal apps, coordinate a software team and work in web apps without an API. Check the work from another device.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://open-agenthub.github.io/">
 <meta name="theme-color" content="#2746e6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open AgentHub">
 <meta property="og:url" content="https://open-agenthub.github.io/">
-<meta property="og:title" content="Browser work and code, on your own server.">
-<meta property="og:description" content="Self-hosted agent workspaces. Your cluster, your tools, your next useful task.">
+<meta property="og:title" content="Put agents to work—even when your laptop is closed.">
+<meta property="og:description" content="Run agents on your own server: reach internal apps, coordinate a software team and work in web apps without an API. Check the work from another device.">
 <meta property="og:image" content="https://open-agenthub.github.io/social-card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Open AgentHub: Browser work and code, on your own server. Self-hosted on Kubernetes.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Browser work and code, on your own server.">
-<meta name="twitter:description" content="Run isolated agent workspaces on your own Kubernetes cluster.">
+<meta name="twitter:title" content="Put agents to work—even when your laptop is closed.">
+<meta name="twitter:description" content="Run agents on your own server: reach internal apps, coordinate a software team and work in web apps without an API. Check the work from another device.">
 <meta name="twitter:image" content="https://open-agenthub.github.io/social-card.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="fonts/design-fonts.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Open AgentHub","url":"https://open-agenthub.github.io/","applicationCategory":"DeveloperApplication","operatingSystem":"Kubernetes","description":"Self-hosted workspaces for AI agents doing browser work and code, with interactive, autonomous and scheduled sessions.","license":"https://www.gnu.org/licenses/agpl-3.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Open AgentHub","url":"https://open-agenthub.github.io/","applicationCategory":"DeveloperApplication","operatingSystem":"Kubernetes","description":"Self-hosted workspaces for agents using internal tools, coordinating software work and operating web apps in a browser. Scheduled runs do not have the integrated browser.","license":"https://www.gnu.org/licenses/agpl-3.0.html"}</script>
 
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15173b);--ink:light-dark(#15183d,#f2f3ff);--mut:light-dark(#52567d,#b4b9e0);--side:light-dark(#edf0ff,#0e1030);--soft:light-dark(#d8dfff,#2a2f66);--line:light-dark(#dbe0f7,#343970);--link:light-dark(#2746e6,#9fb0ff);--blue:#2746e6;--night:#15183d;--ask:#ff9147}
@@ -73,9 +73,9 @@ nav .logo{font:600 21px 'Funnel Display',system-ui,sans-serif;margin-right:auto}
 <nav aria-label="Main"><a class="logo" href="#top"><svg width="38" height="29" viewBox="0 0 34 26" aria-hidden="true" fill="#fff"><circle cx="17" cy="5.500" r="4.500"/><path d="M9.500 19c0-5 3-7.500 7.500-7.500s7.500 2.500 7.500 7.500z"/><g opacity=".6"><circle cx="6" cy="9" r="3.200"/><path d="M.5 19c0-3.800 2-5.600 5.500-5.600.9 0 1.700.1 2.400.4A9 9 0 0 0 7.500 19z"/><circle cx="28" cy="9" r="3.200"/><path d="M33.500 19c0-3.800-2-5.600-5.500-5.600-.9 0-1.700.1-2.400.4A9 9 0 0 1 26.500 19z"/></g><rect y="21" width="34" height="4" rx="2"/></svg>Open AgentHub</a>
 <a href="#browser">Browser work</a><a href="#developers">For developers</a><a href="#pricing">Community</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a class="gh" href="https://github.com/open-agenthub/open-agenthub">GitHub</a></nav>
 <div class="top" id="top">
-<div class="say"><h1>Hand your browser work and your code to agents</h1>
-<p>Open AgentHub gives AI agents a place on your server, with files, a terminal and an integrated browser for supported agents. Keep tasks on a server that runs independently of your laptop, while the server and your chosen AI provider are available. Look in, answer or take over from another device.</p>
-<div class="cta"><a class="btn" href="#install">Install Open AgentHub</a><a class="btn o" href="#browser">See what it can do</a></div>
+<div class="say"><h1>Put agents to work—even when your laptop is closed.</h1>
+<p>Run Claude Code and other supported agents on your own server. Reach internal apps, coordinate a software team, or work in websites without a useful API. Check the work from another device and answer when a decision needs you.</p>
+<p class="hero-scope">Your server and AI provider must remain available. Internal apps need a reachable network path and the access you grant.</p><div class="cta"><a class="btn" href="#use-cases">Choose your first task</a><a class="btn o" href="#install">Install Open AgentHub</a></div>
 <svg class="bench" viewBox="0 0 330 170" role="img" aria-label="A person on a bench answers an agent on the phone, the laptop next to them is closed"><path d="M20 118h290v11H20zM42 129h10v41H42zM278 129h10v41h-10z" fill="#15183d"/><path d="M20 84h290v10H20z" fill="#15183d" opacity=".55"/><path d="M212 111h78l5 7h-90z" fill="#dfe5ff"/><path d="M212 105h78v7h-78z" fill="#fff"/><path d="M92 118c-3-38 10-58 34-58 23 0 33 20 32 58z" fill="#ff9147"/><path d="M128 60c22 1 31 21 30 58h-18c1-30-2-48-12-58z" fill="#15183d" opacity=".18"/><path d="M96 112h66c10 0 15 5 15 14v36h-17v-30H96z" fill="#0f1236"/><path d="M158 162h27c4 0 5 8 5 8h-32z" fill="#fff"/><circle cx="130" cy="36" r="20" fill="#f3c5a4"/><path d="M109 36c-3-18 9-26 22-25 11 0 19 6 19 15-14 3-24 0-29-3-2 6-6 10-12 13z" fill="#15183d"/><path d="M118 76c10 18 25 24 46 16l3 9c-28 13-52 5-62-15z" fill="#f28034"/><circle cx="168" cy="94" r="7" fill="#f3c5a4"/><rect x="166" y="66" width="17" height="30" rx="4" transform="rotate(14 174 81)" fill="#0f1236"/><g class="bob"><path d="M190 22h52a9 9 0 0 1 9 9v18a9 9 0 0 1-9 9h-38l-14 12V31a9 9 0 0 1 9-9z" fill="#fff"/><path d="m210 40 8 8 15-16" fill="none" stroke="#2746e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
 </div>
 <div>
@@ -86,13 +86,25 @@ nav .logo{font:600 21px 'Funnel Display',system-ui,sans-serif;margin-right:auto}
 <button class="room" aria-pressed="false" aria-label="Room: compare prices, waiting for an answer" style="--w:#ff9147;--c:#fff"><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#lamp" x="56"/><use href="#desk"/><use href="#eyes"/><path d="M178 72h40M178 84h90" stroke="#15183d" stroke-width="5"/><rect x="178" y="98" width="42" height="16" rx="4" fill="#15183d"/><rect x="226" y="98" width="42" height="16" rx="4" fill="#ffd9bd"/><g class="bob"><path d="M20 14h34a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-4l4 14-18-14H20a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#15183d"/><path d="M29 29c0-10 16-10 16 0 0 6-8 5-8 11m0 6v1" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g></svg></button>
 <button class="room" aria-pressed="false" aria-label="Room: job listings" style="--w:#ffd7e4;--c:#b8265f"><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#lamp" x="56"/><use href="#desk"/><use href="#eyes"/><path d="M178 68h28" stroke="#b8265f" stroke-width="5"/><g fill="none" stroke="#e7b3c6" stroke-width="2"><rect x="178" y="75" width="90" height="13"/><rect x="178" y="93" width="90" height="13"/></g><path class="typ" d="M183 81.500h58" stroke="#15183d" stroke-width="4"/><rect x="238" y="110" width="30" height="10" rx="3" fill="#b8265f"/><path d="M36 138V108h20v30z" fill="#b8265f"/><path d="M46 108c-18-6-16-24-16-24 14 2 16 12 16 24 0-14 4-24 18-28 0 0 2 22-18 28z" fill="#1b7f72"/></svg></button>
 <button class="room" aria-pressed="false" aria-label="Room: research trade fairs" style="--w:#fff;--c:#5a3fd0"><svg viewBox="0 0 320 196" aria-hidden="true"><path d="M0 0h320v176H0z" fill="#e6e0ff"/><use href="#lamp" x="56"/><use href="#desk"/><use href="#eyes"/><path d="M180 116V96h14v20zM202 116V78h14v38zM224 116V88h14v28zM246 116V68h14v48z" fill="#5a3fd0"/><g fill="#fff" stroke="#15183d" stroke-width="2"><path d="M18 26h28v36H18zM218 8h26v32h-26z"/></g><path d="M23 36h18M23 44h18M23 52h10M223 18h16M223 26h16" stroke="#5a3fd0" stroke-width="3"/></svg></button>
-<button class="room" aria-pressed="false" aria-label="Room: Monday report, sleeping until 7" style="--w:#1c2158;--c:#6875c9"><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#desk"/><path d="M82 57h10M100 57h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M170 58h106v66H170z" fill="#262c6e"/><text x="223" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="25" fill="#c3ccff">07:00</text><path d="M40 20a18 18 0 1 0 18 25 15 15 0 0 1-18-25z" fill="#ffe3cd"/><g class="bob" fill="none" stroke="#c3ccff" stroke-width="3" stroke-linejoin="round"><path d="M130 34h11l-11 13h11M147 14h9l-9 11h9"/></g></svg></button>
+<button class="room" aria-pressed="false" aria-label="Room: Monday report from a file, sleeping until 7" style="--w:#1c2158;--c:#6875c9"><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#desk"/><path d="M82 57h10M100 57h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M170 58h106v66H170z" fill="#262c6e"/><text x="223" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="25" fill="#c3ccff">07:00</text><path d="M40 20a18 18 0 1 0 18 25 15 15 0 0 1-18-25z" fill="#ffe3cd"/><g class="bob" fill="none" stroke="#c3ccff" stroke-width="3" stroke-linejoin="round"><path d="M130 34h11l-11 13h11M147 14h9l-9 11h9"/></g></svg></button>
 </div>
-<div class="now"><p>Illustrated examples, not live sessions. Pick a room to explore a task.</p><div class="in" aria-live="polite"><div><strong id="rn">Supplier invoices</strong><small id="rs">Working in the browser, 14 of 23 downloaded</small></div><p>Its task: <span id="rt">“Download all December invoices from the supplier portal, rename them by date and add the amounts to a spreadsheet.”</span></p></div></div>
+<div class="now"><p>Illustrated examples, not live sessions. Pick a room to explore a task.</p><div class="in" aria-live="polite"><div><strong id="rn">Supplier invoices</strong><small id="rs">Working in the browser, 14 of 23 read</small></div><p>Its task: <span id="rt">“Read the December invoice data visible in the supplier portal and put date, number and amount into a table.”</span></p></div></div>
 </div></div>
 </div></header>
 
 <main id="main">
+<style>
+.hero-scope{font-size:15px!important;line-height:1.55!important;margin-top:16px!important;color:#dfe5ff}.use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}.use-card{display:flex;flex-direction:column;gap:18px;padding:26px;background:var(--side);border:1px solid var(--line);border-radius:18px;scroll-margin-top:24px}.use-card h3{font-size:27px}.use-card .use-label{font-size:14px;font-weight:600;color:var(--link)}.use-card .use-result{font-size:16px}.use-card .use-scope{font-size:14px;color:var(--mut)}.use-card .use-links{display:grid;gap:8px;margin-top:auto}.use-card a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.team-flow{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:28px 0}.team-flow li{padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--side)}.team-story{margin-top:42px;padding-top:32px;border-top:1px solid var(--line)}.team-story h3{font-size:27px}.team-story p{margin-top:14px}@media(max-width:980px){.use-grid{grid-template-columns:minmax(0,1fr)}.use-card{gap:14px}.use-card h3{font-size:28px}}
+</style>
+<section class="band" id="use-cases"><div class="in"><h2>Three jobs. One place for the work.</h2><p class="lead">Start with one useful task—or bring specialised agents together for a software project.</p>
+<div class="use-grid">
+<article class="use-card" id="internal-apps"><p class="use-label">01 / YOUR AGENT, OFF YOUR LAPTOP</p><h3>Keep Claude working with your internal apps</h3><p>Give Claude Code a task that needs your internal tools or repositories. Run it on a server with the required network access, then check its work from your phone or another computer.</p><p class="use-result"><strong>The handover:</strong> a report, files or a code change you can inspect, with outstanding questions visible in the session.</p><div class="use-links"><a href="/docs/first-agent.html">Start with one task →</a><a href="/docs/getting-started.html">Set up the server and access →</a></div></article>
+<article class="use-card" id="software-team"><p class="use-label">02 / A DIGITAL SOFTWARE TEAM</p><h3>Take a software task from brief to announcement</h3><p>Give development, review and release work to specialised agents. Let them hand over code, checks and announcement drafts, with you setting direction and deciding what ships.</p><p class="use-result"><strong>The handover:</strong> a reviewed change, its checks, release notes and an announcement draft.</p><div class="use-links"><a href="/docs/first-agent.html">Set up a small agent team →</a><a href="/blog/meet-our-ai-leads/">See how we use it ourselves →</a></div></article>
+<article class="use-card" id="web-apps"><p class="use-label">03 / THE BROWSER AS A TOOL</p><h3>Work in web apps without building an integration</h3><p>Let an agent use the real browser: open pages, read them, type and fill in forms. Take over for a login, then hand the work back. Or have it build a web app and inspect that app in the browser.</p><p class="use-result"><strong>The handover:</strong> a checked table, a draft in the app, or a web-app change with browser checks.</p><p class="use-scope">Browser work uses a supported running session. Scheduled runs work without the browser for now.</p><div class="use-links"><a href="/docs/browser.html">Start a browser task →</a><a href="/blog/hallway-departure-board-prototype/">Watch a real app build and browser check →</a></div></article>
+</div>
+<div class="team-story"><h3>How our team turns a brief into a public result</h3><ol class="team-flow" aria-label="Example software-team workflow"><li>1 · Brief</li><li>2 · Development</li><li>3 · Independent review</li><li>4 · Release coordination</li><li>5 · Announcement</li></ol><p>We use AgentHub to work on AgentHub itself. Maik sets direction and reviews decisions; agents work on development, review and marketing. You configure the roles, tools and publishing permissions for your own workflow.</p><p><a href="/blog/meet-our-ai-leads/">Meet the four public pilot roles and inspect their work →</a></p></div>
+</div></section>
+
 <style>
 .jobs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);margin-top:44px}
 .pick{display:flex;flex-direction:column}.pick button{text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:16px 0;font:500 20px/1.25 'Funnel Display',system-ui,sans-serif;min-height:60px;color:var(--mut)}.pick button[aria-pressed=true]{color:var(--ink);font-weight:700}.pick button[aria-pressed=true]::before{content:"";display:inline-block;width:13px;height:17px;border-radius:4px 4px 2px 2px;background:var(--blue);margin-right:12px;vertical-align:-2px}
@@ -107,7 +119,7 @@ nav .logo{font:600 21px 'Funnel Display',system-ui,sans-serif;margin-right:auto}
 </style>
 <section class="band" id="browser"><div class="in">
 <h2>If you can do it in a browser, try handing it over</h2>
-<p class="lead">The agent opens a real browser, clicks, types, downloads and fills in forms. You describe the task in plain words. No macros, no recording, no code.</p>
+<p class="lead">The agent opens a real browser, reads pages, clicks, types and fills in forms. You describe the task in plain words. No macros, no recording, no code.</p>
 <div class="jobs"><div class="pick" id="pick"></div>
 <div><div class="win" id="win"><div class="url" id="ju"></div><div class="pg"><div><h3 id="jh"></h3><div id="jr"></div></div><ol id="js"></ol></div><div class="ctl"><span id="who">The agent is in control</span><button id="take" type="button">Take over</button></div></div>
 <p class="note">Illustrations with invented data, not app screenshots or recorded results. Press “Take over” to explore the example.</p></div></div>
@@ -121,7 +133,7 @@ nav .logo{font:600 21px 'Funnel Display',system-ui,sans-serif;margin-right:auto}
 @media(max-width:760px){.day .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band day" style="overflow:clip"><div class="in"><div><h2>Stay involved when an agent asks</h2>
-<ol><li><h3>Describe the task</h3><p>Write it the way you would to a colleague. Start it now or let it run on a schedule.</p></li>
+<ol><li><h3>Describe the task</h3><p>Write it the way you would to a colleague. Start browser work in a running session; use a schedule for tasks that do not need the integrated browser.</p></li>
 <li><h3>Close the laptop</h3><p>The task can keep running while your independent server and AI provider remain available. Open the session from another device to check its progress.</p></li>
 <li><h3>Answer when it is stuck</h3><p>Answer supported decision requests in the app, or through Telegram or Signal when enabled. Tool approvals follow your session settings and the agent’s supported approval path.</p></li></ol></div>
 <div class="ph"><div id="ph"><span>Competitor prices</span><strong id="pq">Two shops show a price with and without a voucher. Which one belongs in the table?</strong><button type="button">Without voucher</button><button type="button">With voucher</button><button type="button">Both</button></div></div></div></section>
@@ -162,14 +174,19 @@ dl{margin:0}dt{font-weight:600;font-size:19px;padding-top:16px;border-top:1px so
 .faq{margin-top:36px;border-bottom:1px solid var(--line)}.faq details{border-top:1px solid var(--line)}.faq summary{padding:18px 40px 18px 0;font:600 21px/1.3 'Funnel Display',system-ui,sans-serif;cursor:pointer;list-style:none;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:500;color:var(--link)}.faq details[open] summary::after{content:"–"}.faq p{padding:0 0 22px}
 </style>
 <section class="band" id="pricing"><div class="in"><h2>Start with the open-source Community edition</h2>
-<div class="two plans" style="grid-template-columns: minmax(0, 1fr)"><div><h3>Community</h3><big>€0</big><p>Open source under AGPL-3.0.</p><ul><li>Browser, code and scheduled sessions</li><li>Supported agents and compatible MCP servers</li><li>Telegram and Signal</li><li>Usage overview and monthly API budget</li></ul><a class="btn" href="#install">Install Open AgentHub</a></div>
+<div class="two plans" style="grid-template-columns: minmax(0, 1fr)"><div><h3>Community</h3><big>€0</big><p>Open source under AGPL-3.0.</p><ul><li>Browser work in supported running sessions</li><li>Code tasks and scheduled jobs without the integrated browser</li><li>Supported agents and compatible MCP servers</li><li>Telegram and Signal</li><li>Usage overview and monthly API budget</li></ul><a class="btn" href="#install">Install Open AgentHub</a></div>
 <div class="enterprise-plan" style="display: none" aria-hidden="true"><h3>Enterprise</h3><p>Enterprise details are currently hidden.</p></div></div>
 <p class="note">Your server and your model provider are billed separately.</p></div></section>
 
 <section class="band" style="padding-top:0"><div class="in"><h2>Questions</h2><div class="faq">
 <details open><summary>Do I need to be a developer?</summary><p>Not to use it. You write tasks in plain words and watch a normal browser. Installing it is a job for someone who is comfortable running a server.</p></details>
 <details><summary>What about logins, codes and captchas?</summary><p>Take over the browser, sign in yourself, then hand it back. The agent works on in the same window. It can use what that window can reach, so give it accounts with limited rights where you can.</p></details>
-<details><summary>Does it work with every website?</summary><p>No. Some sites block automation or forbid it in their terms, and agents make mistakes. Start with a small task, check the result, then let it run on a schedule.</p></details>
+<details><summary>Does it work with every website?</summary><p>No. Some sites block automation or forbid it in their terms, and agents make mistakes. Start with one small browser task and check the result.</p></details>
+<details><summary>Can an agent reach our internal apps?</summary><p>It can use what its server can reach through the configured network and DNS, with the credentials and permissions you grant. There is no built-in VPN. The session and browser have their own network rules; configure access to the tools you need.</p></details>
+<details><summary>Can browser work run on a schedule?</summary><p>The integrated browser is available to supported agents in running interactive sessions, or in an autonomous session that handles one task and then ends. You or another agent can send the next task to an interactive session. Scheduled sessions do not have the integrated browser.</p></details>
+<details><summary>Which agents have the integrated browser?</summary><p>The packaged Claude Code, Codex, OpenCode and OpenClaw runtimes include it when enabled and allowed for the session. The Cursor runtime does not include it.</p></details>
+<details><summary>Does a browser stay signed in after a pause?</summary><p>With S3-compatible object storage configured, the same session can restore saved cookies after a browser stop or a pause and resume. The latest changes may not have been saved. Other browser storage and the full profile are not saved, and a site may require you to sign in again.</p></details>
+<details><summary>Is an agent team an Enterprise feature?</summary><p>Agents starting sessions, messaging each other and using shared instructions are available in Community. Sharing sessions or projects with other people, Slack and organisation-level controls are Enterprise features. You configure the team roles, tools and decision points.</p></details>
 <details><summary>Do I need Kubernetes?</summary><p>It runs on Kubernetes. If you have no cluster, the quickstart creates one on a single machine. You are still the one who keeps it updated.</p></details>
 <details><summary>Can I try a hosted demo?</summary><p>Not at the moment. The quickstart is the fastest way to try it.</p></details>
 </div></div></section>
@@ -185,20 +202,20 @@ footer{background:#2746e6;color:#fff;padding:clamp(48px,7vw,96px) max(5vw,18px) 
 {
 const $=i=>document.getElementById(i),press=(all,b)=>all.forEach(x=>x.setAttribute('aria-pressed',x===b));
 const rooms=[
-['Supplier invoices','Working in the browser, 14 of 23 downloaded','Download all December invoices from the supplier portal, rename them by date and add the amounts to a spreadsheet.'],
+['Supplier invoices','Working in the browser, 14 of 23 read','Read the December invoice data visible in the supplier portal and put date, number and amount into a table.'],
 ['Fix a failing test','Working on code, repeating the test suite','The checkout test fails about one run in five. Find the cause, fix it and run the suite ten times.'],
 ['Compare prices','Waiting for your answer','Look up these 40 products in five shops and put the prices side by side.'],
 ['Job listings','Working in the browser, filling in a form','Update our six job listings on all three job boards with the text from this file.'],
 ['Trade fairs','Researching on five websites','List the logistics trade fairs in Europe next year with date, city and stand prices.'],
-['Monday report','Asleep until Monday, 07:00','Every Monday, collect last week’s numbers from the shop and write a one-page summary.']];
+['Monday report from a file','Asleep until Monday, 07:00','Every Monday, read the supplied figures from a file and write a one-page summary. No browser needed.']];
 const rb=[...document.querySelectorAll('.room')];
 rb.forEach((b,i)=>b.onclick=()=>{press(rb,b);$('rn').textContent=rooms[i][0];$('rs').textContent=rooms[i][1];$('rt').textContent='“'+rooms[i][2]+'”'});
 const jobs=[
-['Collect invoices from portals','portal.nordholz.example/invoices','Your invoices',[['NH-20418','€412.80'],['NH-20431','€1,096.00'],['NH-20447','€238.15',1],['NH-20466','€87.40']],['You signed in','Filtered by December','Created the spreadsheet','Downloading the PDFs, 14 of 23']],
+['Collect invoice data from portals','portal.nordholz.example/invoices','Your invoices',[['NH-20418','€412.80'],['NH-20431','€1,096.00'],['NH-20447','€238.15',1],['NH-20466','€87.40']],['You signed in','Filtered by December','Created the table','Reading the amounts, 14 of 23']],
 ['Compare prices across shops','kontorhaus.example/search?q=jug','Thermal jug, 1 litre',[['Steel, silver','€34.90',1],['Steel, green','€36.90'],['Glass liner','€29.50']],['Read your product list','Searched in four shops','Reading prices in the last shop']],
 ['Type a list into a web form','register.messe-nord.example/guests','Register a guest',[['First name','Jonas'],['Last name','Adler'],['Company','Werkstatt Adler',1],['Lunch','Vegetarian']],['Opened your spreadsheet, 60 guests','Registered 41 guests','Filling in guest 42']],
 ['Update listings everywhere','jobs.stadtblatt.example/edit/118','Edit job listing',[['Title','Warehouse lead'],['Start','1 March 2027',1],['Hours','38 per week']],['Read the new text from your file','Updated two job boards','Editing the third one']],
-['Watch a page for changes','tenders.kreis-nord.example','Open tenders',[['Road salt 2027','since 3 Dec'],['School furniture','since 10 Dec'],['LED street lights','new today',1]],['Opened the page at 07:00','Compared it with yesterday','Found one new entry, writing to you']]];
+['Watch a page for changes','tenders.kreis-nord.example','Open tenders',[['Road salt 2027','since 3 Dec'],['School furniture','since 10 Dec'],['LED street lights','new today',1]],['Opened the page when you asked','Compared it with the saved list','Found one new entry, writing to you']]];
 let me=false;
 const ctl=()=>{$('win').classList.toggle('me',me);$('who').textContent=me?'You are in control. The agent waits.':'The agent is in control';$('take').textContent=me?'Hand back to agent':'Take over'};
 $('take').onclick=()=>{me=!me;ctl()};
