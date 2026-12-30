@@ -19,9 +19,9 @@ agent in a session, acting for the session owner
 | `agenthub_browser` | The integrated browser | [Browser](/browser) |
 | `skill-library` | The shared, versioned skill library | [Skills](/skills) |
 
-Not every runtime image ships every server: `agenthub_files`, `agenthub_network`,
-`agenthub_sessions` and `skill-library` are in all five; `agenthub_browser` is in all of them
-except Cursor's. OpenClaw got `agenthub_sessions` and `agenthub_browser` with
+All five packaged runtimes include `agenthub_files`, `agenthub_network`, `agenthub_sessions`,
+`skill-library` and `agenthub_browser`. Older Cursor images lack the [integrated browser](/browser).
+OpenClaw got `agenthub_sessions` and `agenthub_browser` with
 [#439](https://github.com/open-agenthub/open-agenthub/issues/439); an OpenClaw session started
 from an older runtime image has neither of the two. OpenClaw lists them under `openclaw mcp list`
 in its terminal.

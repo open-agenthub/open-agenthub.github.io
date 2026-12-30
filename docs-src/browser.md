@@ -23,11 +23,14 @@ the session is paused, finishes or is deleted.
 
 ### The agent's browser tools
 
-Claude Code, Codex, OpenCode and OpenClaw sessions get the built-in `agenthub_browser` MCP server;
-a user MCP configuration cannot replace it. The Cursor runtime image does not ship it, so Cursor
-sessions have no integrated browser. OpenClaw has it since
-[#439](https://github.com/open-agenthub/open-agenthub/issues/439); an OpenClaw session on an older
-runtime image has no integrated browser.
+Claude Code, Codex, Cursor, OpenCode and OpenClaw include the built-in `agenthub_browser`
+server. Your MCP settings cannot replace it. The operator must enable the browser and the
+session must allow the server.
+
+In Cursor, ask the agent to open a page. If Cursor asks whether to load
+`agenthub_browser`, approve it to make the tools available. You can still decline a tool
+call. If an older Cursor session lacks the server, update its runtime first. OpenClaw
+included it starting with [#439](https://github.com/open-agenthub/open-agenthub/issues/439).
 
 | Tool | What it does |
 | --- | --- |
@@ -44,7 +47,8 @@ working in.
 
 ::: tip Autonomous sessions
 An autonomous session's allow list has to cover the browser tools, for example
-`mcp__agenthub_browser__*` — unless auto-approve is on. See [Auto approve](/auto-approve).
+`mcp__agenthub_browser__*` — unless auto-approve is on. To allow just a snapshot in Cursor, use
+`mcp__agenthub_browser__browser_snapshot`. See [Auto approve](/auto-approve).
 :::
 
 ## Watching and controlling the browser
