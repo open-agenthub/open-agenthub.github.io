@@ -294,6 +294,7 @@ deleted at that time in any case.
 
 - Opening the session, typing or sending it a message restarts the countdown.
 - A paused session has no running agent, so its time runs on.
+- An agent that has made no progress for 24 hours no longer counts as working.
 - Sessions that were already running before the update to 1.40.0 get this protection after their next
   restart.
 
