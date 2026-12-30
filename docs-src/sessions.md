@@ -165,9 +165,26 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
 - Repositories, git tokens, MCP servers and secret grants can be changed as well; the dialog says
   when a change needs a restart.
 
-**Pause** stops the pod and keeps the conversation; **Resume** starts a new pod and continues it.
-The workspace directory itself is not kept across a pause: push your work with git or save files
-to the session's [files](/files).
+**Pause** stops the session. **Resume** starts it again from the saved conversation.
+From **1.39.6**, the hub requests a conversation save and checks it before stopping
+where the running runtime supports it. Sessions started before the upgrade keep
+their older runtime until their next restart. It can confirm a save only while
+the agent is idle in **Workspace** view.
+
+If the hub cannot confirm a new save, the dialog shows the time of the last
+confirmed save, if there is one. Choose **Keep running** to protect recent work.
+Switch to **Workspace**, wait for the agent to finish and try again. Choose
+**Pause anyway** only if you can afford to lose work since the displayed time.
+Without a previous save, the whole conversation may be lost.
+
+The same save check applies when restarting to change resources or secret variables.
+If you choose **Keep running**, the new settings apply at the next start.
+The same question appears when you choose **Restart** after granting a requested
+secret or **Pause and move** to move a session to another project.
+
+A sudden eviction or node failure can interrupt the agent before it saves.
+On sessions with temporary workspaces, push your changes or save them in [Files](/files)
+before pausing.
 
 ### Check the conversation before restarting
 
@@ -199,13 +216,32 @@ a new conversation in the same workspace: the files stay, the chat history does 
 ## Runtime updates
 
 After an upgrade, sessions started from an older runtime image are marked **outdated image**.
-**Update now** restarts the session on the current image; it is paused and resumed like a restart.
+From **1.39.6**, the session owner in Community or Enterprise can open the session
+and choose **⋯ → Update now**. Before the first restart after an upgrade, check
+**⚠ Session problems**. If it says **State not saved**, first
+save important work in [Files](/files), push commits to your remote repository or
+save skills in the [skill library](/skills). Open them there to check they arrived.
+
+If the hub cannot tell whether the agent is busy, choose **Cancel** to wait or
+**Pause and resume now** to interrupt the current turn. Where the running runtime
+supports it, the hub requests and checks a new save before stopping. If it cannot
+confirm one, review the last save time and choose **Keep running** or **Update anyway**. Updating anyway risks losing work since the last confirmed save.
+
+Once confirmed, a running session restarts on its own with the new image.
+You can reload while **Updating…** is shown. A paused session stays paused and
+uses the new image when you select **Resume**.
+
+If startup fails, read the reason beside **Resume**. Open **View startup failure details**
+for the full message, correct the problem and select **Resume**. After any resume,
+open **⚠ Session problems** if it appears. It warns you when the restored save is
+more than five minutes older than the last recorded activity. Check the conversation
+before asking the agent to repeat work.
 
 An operator can turn on automatic updates for idle sessions (`agent.autoUpdateRuntimeImages`,
 default off). Per session, **Edit session → Automatic runtime image updates** chooses
 **Deployment default**, **On when safe** or **Off**. Automatic updates only replace a session when
-its runtime confirms that the agent has finished its turn; sessions with a custom image keep that
-image.
+its runtime confirms that the agent has finished its turn and the hub verifies a fresh save.
+Otherwise the session keeps running. Sessions with a custom image keep that image.
 
 ## Sessions that delete themselves
 
