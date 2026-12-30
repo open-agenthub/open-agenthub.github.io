@@ -26,6 +26,10 @@ except Cursor's. OpenClaw got `agenthub_sessions` and `agenthub_browser` with
 from an older runtime image has neither of the two. OpenClaw lists them under `openclaw mcp list`
 in its terminal.
 
+In Cursor sessions, `agenthub_files`, `agenthub_network`, `agenthub_sessions` and `skill-library` could not
+connect before 1.40.0. If they report a connection failure, the session still runs an older image: choose
+**Update now**, or pause and resume it.
+
 **Scheduled sessions** get none of the `agenthub_sessions`, `agenthub_network` and
 `agenthub_browser` tools. `agenthub_sessions` is on by default. Operators can turn it off
 with the chart value `spawnMcpEnabled: false`, which also removes the helper container tools.
