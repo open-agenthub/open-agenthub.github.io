@@ -130,6 +130,22 @@ The result's `deliveredVia` says where the message ended up:
 | `mod` | Handed to Claude Code's fleet mod, which adds it to the running turn or submits it as the next prompt |
 | `next_turn` | Queued for the next turn, which can start immediately at an idle prompt |
 
+In Community and Enterprise, a normal message sent to an interactive Claude Code
+terminal with the updated runtime and hub waits in the hub while the agent works.
+The sender sees `next_turn`. The agent can call `agent_inbox` during the turn, or
+you can type `/inbox` in the terminal. Otherwise the next idle prompt picks up
+the message. A message taken from the inbox leaves the queue.
+
+In the redesigned interface, the session owner can open **⋯ → Message queue**
+and choose **Send now** to deliver a waiting message during the turn. Use
+**Interrupt and send** only if you want to stop the current work first.
+A Viewer cannot send, and a Collaborator cannot push another owner's messages.
+
+A restart before pickup leaves the message waiting. If the runtime stops just
+after pickup, check the conversation before sending again. Older runtimes may
+report `mod` while a normal message is still waiting inside the session. Restarting
+can lose those messages. Finish pending work before updating.
+
 In both editions, an interactive Codex or OpenCode session can pick up a normal
 message as soon as its empty prompt is ready, including after **Resume** or automatic
 recovery. You can leave the terminal closed. You don’t need to press Enter or use priority.
