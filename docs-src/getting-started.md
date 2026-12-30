@@ -200,7 +200,7 @@ See [Provider login](/provider-login) for sign-in cards, terminal commands and s
 
 The home screen's **Shared with me** section lists direct, inherited and project-shared
 sessions with owner, role, status and, for a project share, the project; Viewer questions do
-not increase “Needs you”.
+not raise the number next to **Inbox**.
 
 ### 5. Connect an external MCP client (optional)
 

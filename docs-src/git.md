@@ -25,7 +25,7 @@ with redirect URL `https://hub.example.com/api/git/callback/forgejo` (replace th
 host). Set the provider ID and type to `forgejo`, display name to `Forgejo` and
 base URL to a dedicated HTTPS origin without a path. Supply the client ID, client
 secret and shared `Git:StateKey` through deployment secrets. Then each user can
-choose **Connect** in **Settings → Connected accounts**. A connected account takes precedence
+choose **Connect** in **Settings → Git accounts**. A connected account takes precedence
 over a manual token on the same host.
 
 Packaged sessions sign in to `gt` automatically. Run `gt api user` to check the account.
@@ -42,7 +42,7 @@ refreshed automatically.
 ### Scheduled runs
 
 In both editions, an administrator configures the Git provider. As the session
-owner, connect your account under **Settings → Connected accounts**, then select that
+owner, connect your account under **Settings → Git accounts**, then select that
 account for the repository when you create a scheduled session.
 
 With background renewal enabled, the hub keeps the schedule’s Git credentials
@@ -51,7 +51,7 @@ existing schedules. Renewal requires a provider that issues a refresh token.
 Replace expired manual tokens yourself.
 
 If the provider refuses renewal, open the session’s **⚠** details and reconnect
-the account under **Settings → Connected accounts**. The next scheduled run uses the new
+the account under **Settings → Git accounts**. The next scheduled run uses the new
 sign-in. Reconnecting does not retry a run that already failed.
 
 ### Your callback URL
@@ -198,7 +198,7 @@ Anyone who can read the commit can see this line. It identifies the tool without
 In Community Edition, the line is on by default.
 
 - Open **Settings → Interface** and turn off **Commit trailer** to opt out for all your sessions.
-- In **New session** or **Edit session**, expand **Developer settings** and turn off **Commit trailer** to opt out for that session.
+- On **New task**, turn off **Commit trailer** under **Developer settings → Git access** to opt out for that session. In **Edit session** it is in the same place.
 - Administrators can turn it off for everyone under **Session defaults**. Turning it back on respects both opt-outs.
 
 In Enterprise Edition, the line is off by default. The administrator’s choice under **Session defaults** applies to all users and sessions on the instance. Personal and session controls are disabled and show “Set by your administrator”.

@@ -2,7 +2,7 @@
 
 A session is one coding agent working in its own pod in your cluster, with its own workspace,
 network policy and credentials. This page covers creating a session, the choices in the
-**New session** dialog, and what you can change while it runs.
+**New task** page, and what you can change while it runs.
 
 **Edition:** Community · **Who:** the session owner. People a session is
 [shared](/sharing) with (Enterprise) can watch or type, but cannot change its settings.
@@ -17,10 +17,14 @@ network policy and credentials. This page covers creating a session, the choices
 
 ## Scheduled sessions
 
-In **New session**, choose **Scheduled** and enter a five-field cron expression under
-**Schedule (cron)**. **Time zone** starts with your browser’s zone. Type a city to search,
-then select an IANA name such as `Europe/Berlin`. Check **Next run** before starting.
-For example, `0 8 * * 1-5` is scheduled for 08:00 Monday through Friday in Berlin, both in
+A scheduled session is called a **routine** in the web app. **Routines** in the sidebar lists yours;
+**New routine** creates one. You can also choose **As a routine** on [New task](#the-new-session-dialog).
+
+Pick how often it **repeats** (every day, Monday to Friday, one day of the week, the first of the
+month) and the **time**. For anything else choose **Other (cron expression)** and enter a five-field
+expression. A routine cannot be saved without a time. **Time zone** starts with your browser’s zone. Type a city to search,
+then select an IANA name such as `Europe/Berlin`. Check **Next run** before saving.
+For example, Monday to Friday at 08:00 (`0 8 * * 1-5`) is scheduled for 08:00 Monday through Friday in Berlin, both in
 summer and in winter. Viewers in another time zone also see their local time.
 
 The owner can change either field in **Edit session**. The zone stays with the session
@@ -82,32 +86,68 @@ Whatever credential a session gets is readable by the agent and the tools it run
 repositories and prompts you trust while credentials are present.
 :::
 
-## The New session dialog
+## New task {#the-new-session-dialog}
 
-In **New session** and **Edit session**, use **General** for the session name, task,
-agent and model, project, secrets and schedule where available. To clone a repository,
-choose a branch or adjust tool access and resources, expand **Developer settings**.
+**New task** in the sidebar opens the page on which you describe what should get done. A task starts
+a session.
 
-With a connected Git provider, Developer settings starts open. Otherwise it starts closed.
-Open or close it to remember your choice for both dialogs on this account in this browser.
-Closing the section keeps your entries. If a field such as the CPU limit or extra tools
-configuration fails validation, the section opens and focuses the field. This leaves your
-saved preference unchanged.
+1. **Describe it** the way you would to a colleague. Leave it empty to start a session and write in
+   the chat. Below it you can open the **System prompt**, for standing rules.
+2. **Name** the session if you like, and choose a [project](/projects); the **?** next to it says what a project is. Without a name it takes the
+   first words of the task.
+3. **Agent, billing and model**: see [Agent and billing](#agent-and-billing).
+4. **When**: **Now**, or **As a routine** for a [schedule](#scheduled-sessions). A routine has no
+   [browser](/browser): it can read pages that need no sign-in, but it cannot click, type or sign in.
+5. **Tell the agent to ask before it** sends or submits something, pushes to a repository, spends money
+   or deletes something. All four start ticked.
+6. **MCP servers**: tools and data the agent can use besides its own, see
+   [MCP servers](/mcp-servers). Those of the project are listed here too.
+7. **Developer settings**: the [secrets](/secrets) the session gets, repositories with their branch, and
+   **Git access**. **Connect Git accounts and servers** opens
+   [Settings → Connections](/connections) in a new tab; when you come back, your text is still there
+   and a new account is in the list.
+8. **Start task**. The line next to the button repeats when it runs, whether tools are approved
+   automatically, how many rules are ticked and which account it uses; each part takes you to its setting.
+
+What you have written stays when you look at another page, until you start the task or cancel it. Reloading
+the browser clears it.
+
+**Or start from an example** fills in a text with parts in [brackets]. Replace them: a routine is not
+saved while one is left, and a task that starts now asks you once.
+
+::: warning The rules are instructions, not a lock
+They are added to the agent's instructions; **Adds to the instructions** shows the exact words.
+Nothing technical stops the agent. To check tool calls before they run, turn off
+[Auto approve](/auto-approve). In a routine nobody can answer, so there the agent is told to leave
+such steps out and report them. The rules of a routine are fixed once it is saved.
+:::
+
+If the task and a rule contradict each other, for example "send it to the team", the page points it
+out. It knows a few English and German words and can miss a wording.
+
+**More options** at the end of the page has the other settings; in **Edit session** they
+are under **General**. **Developer settings** starts open with a connected Git provider, otherwise closed.
+Open or close it to remember your choice on this account in this browser. Closing the section keeps your
+entries, and it says how many repositories and secrets are chosen. If a field in a closed section fails
+validation, the section opens and focuses the field.
 
 Scheduled sessions have fewer editable settings. You can still find automatic runtime
 image updates under **Developer settings**.
 
 | Field | Notes |
 | --- | --- |
-| **Title**, **Description** | The description tells the other agents of the project what this one is for. |
-| **Interface** | **Workspace** (conversation view) or **Terminal** (the agent's own console). The default comes from **Settings → Interface**. |
-| **Task** | Required for Autonomous and Scheduled; an optional first message for an Interactive Workspace session. |
+| **Session name**, **Description** | An empty name becomes the first words of the task. In **Edit session** the name is called **Title**. The description tells the other agents of the project what this one is for. |
+| **Work on its own** | The agent works without waiting for you, and the session ends when the task is done (an **Autonomous** session). |
+| **Agent** and **billing** | See [Agent and billing](#agent-and-billing). |
+| **Interface** | What the session opens with: the conversation or the agent's own terminal. The default comes from **Settings → Interface**. |
 | **System prompt** | Standing rules appended to the agent's own instructions in Interactive and Autonomous sessions, including OpenClaw, after a short note on the [built-in tools](/session-tools#what-agents-know-about-agenthub) this session has. |
 | **Project** | Puts the session in a [project](/projects); **New project…** creates one on the spot. |
-| **Secrets** | Which stored [secrets](/secrets) this session receives. |
-| **Repositories** | One or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
+| **MCP servers** | Extra tools for the agent, see [MCP servers](/mcp-servers). |
+| **Secrets** | Under **Developer settings**: which stored [secrets](/secrets) this session receives. |
+| **Repositories** | Under **Developer settings**: one or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
 | **Auto-delete** | Delete the session on its own after a number of hours or days, counted from its start or from its last activity. |
-| **Developer settings** | Tool policy, [MCP servers](/mcp-servers), container image, resources, **Run as root**. |
+| **Allowed tools and commands** | Under **Developer settings**, for tasks that work on their own: the [tool policy](#tool-policy-for-unattended-sessions). |
+| **Container image**, resources, **Run as root** | Under **More options**. |
 | **Auto approve** | New sessions run tools without asking by default. Clear this before starting to review requests. |
 
 ### Tool policy for unattended sessions

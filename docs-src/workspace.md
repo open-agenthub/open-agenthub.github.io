@@ -2,45 +2,40 @@
 
 The Workspace shows an interactive session's conversation as a chat: what you asked, what the
 agent answered, and a compact log of the tools it used. Next to it you can open the session's
-files, the Changes view and the integrated browser, and a terminal drawer when you need the
-agent's own console.
+files, the changes to your repositories, the integrated browser and the agent's own terminal.
 
 **Edition:** Community · **Who:** the session owner. A Collaborator on a
 [shared session](/sharing) (Enterprise) can read and write messages too; a Viewer can only read.
 
-## Workspace or Terminal
+## One view, with panes beside it
 
-Each session opens in one of two interfaces, chosen under **Interface** when you create it:
+One pane at a time opens next to the conversation: **Browser**, **Files** or **Changes**. **Terminal**
+takes the conversation's place instead, because it shows the same work in the agent's own console. The
+buttons are in the session bar; the same button or **Chat** leads back to the conversation, and so does Esc while the focus
+is in the pane but not in the console itself. Switching does not restart or disconnect the agent.
 
-- **Workspace**: conversation, tasks and tools in one view.
-- **Terminal**: the agent CLI's own console interface.
+Under **Settings → Interface** you choose whether your sessions open with the conversation alone or
+with the terminal. **Interface** on New task sets it for one session.
 
-The default for new sessions is set per browser under **Settings → Interface**. You can switch a
-running session between the two with the **Workspace** and **Terminal** buttons in its session
-bar, without restarting the agent.
+A pane needs room. In a window too narrow for both, the pane covers the conversation and the bar
+switches between them. While a pane or the terminal covers the conversation, **Chat** carries a **!** when an answer is waiting there.
 
 ## The session bar
 
 The session's controls are in one slim bar at the **bottom** of the page, under the conversation
-and the composer, so the full height above goes to the conversation or the terminal. There is no
-header above the session. The bar shows:
+and the message field. The bar shows:
 
-- on a wide window, the session's status and title (**● Running · Refactor billing module**),
-- the **Workspace / Terminal / Shell** switch,
+- the session's name with its mark, and on a wide window its status,
+- the views: **Chat**, **Browser** (while the agent's browser runs), **Files**, **Changes** (with a
+  repository) and **Terminal**,
 - the connection to the agent, only while it is not working: **Connecting…** or
   **Disconnected** with an icon (a healthy connection shows nothing),
 - **Read-only** when you can only watch the session; behind a share link also your role and who
   shared it (*Viewer · shared by alice*),
-- in the **Terminal** tab: the auto-approve badge and **＋ Attach**,
-- **Files**, and **Browser** while the agent's browser runs, each opening or closing its pane in
-  one click,
-- **Pause** or **Resume**, and **↗ Share** (owner),
+- the magnifier for **Find in conversation**,
+- **Pause** or **Resume**, and **Share** (owner),
 - **⚠** with a count when the session has problems (see below),
 - the **⋯** menu.
-
-The session's title and status are also in the sidebar. On narrower windows the bar shows the
-title only where no sidebar is shown: when you collapse the sidebar, on a phone, and behind a
-share link.
 
 The **⋯** menu (*Session details and actions*) opens upwards. It starts with the session's details — title, status, mode, agent
 and sign-in, repository, schedule, when it expires, and who shared it — followed by:
@@ -51,22 +46,22 @@ and sign-in, repository, schedule, when it expires, and who shared it — follow
 | **Switch provider…** — see [Switch provider](/provider-switching) | Owner |
 | **✉ Messages** | Owner |
 | **Secrets (n)** — read-only: name, delivery, origin; change them in **Edit session** | Owner |
+| **Secret requests (n)** — which secrets the agent asked for before, who answered and when; see [Secrets](/secrets#when-an-agent-asks-for-a-secret) | Owner, Collaborator, Viewer; once there are any |
 | **Edit session**, **Continue locally** (Claude) | Owner |
 | **Update now**, when the session runs an outdated runtime image | Owner |
 
 A dot on the **⋯** button means something inside wants attention: open messages, an outdated
-image, or a provider switch in progress. On narrow windows **Pause**, **Files** and **Share** show
-only their icon; their names stay available as tooltips and to screen readers. On a phone,
-**Pause**, **Resume**, **Share**, **Files** and **Browser** move into the **⋯** menu so the bar
-stays one row and the session's name keeps its room.
+image, or a provider switch in progress. On narrow windows the buttons show only their icon; their
+names stay available as tooltips and to screen readers. On a phone **Pause**, **Resume**, **Share**
+and **Find in conversation** move into the **⋯** menu; the views stay in the bar.
 
 With the keyboard, Tab reaches the conversation, then the composer, then the bar. The **⋯** menu,
 **Share** and the other panels that open from the bar take the focus, keep Tab inside, and close
 with Esc, which returns the focus to the button that opened them. In the **⋯** menu the arrow
 keys move between its entries.
 
-A Viewer, and anyone opening a share link, sees the view switch, a **Read-only** mark, **Files**
-(and **Browser**), and the **⋯** menu with the session's details.
+A Viewer, and anyone opening a share link, sees the views, a **Read-only** mark and the **⋯** menu
+with the session's details.
 
 ### Session problems
 
@@ -103,10 +98,16 @@ controls. Save warnings depend on the session status received in this browser ta
 
 ### The sidebar
 
-The sidebar holds **+ Give an agent a task**, **Find a session…** (Ctrl+K / ⌘K), Home, Usage, your
-sessions and projects, and at the bottom your profile, **⚙ Settings** and **Sign out**. Drag its
-edge to resize it. **«** collapses it to a narrow rail that keeps **»** (show the sidebar again),
-**⌕** search, Home with its Needs-you count, Settings and your profile.
+At the top is **New task** with the search button next to it (Ctrl+K / ⌘K). Below are
+[**Inbox**](/needs-you) with the number of questions for you, **All sessions**,
+[**Routines**](/sessions#scheduled-sessions), [**Usage & cost**](/usage) and **Getting started**, then your
+sessions, grouped by project. At the bottom, your name opens a menu with your profile and
+**Sign out**; the button next to it opens **Settings**, with [**Connections**](/connections) first. Drag the sidebar's
+edge to resize it, or collapse it to a narrow rail with the same entries as icons.
+
+A small mark in front of each session shows its state: a green dot while it runs, orange when it waits
+for you, an outline when nothing is running, and a cross when it failed. The words are next to it, for a running session with
+its agent: **Running · Claude**.
 
 In both editions, hover over a session you own or Tab to its title. Press Enter or Space on
 the title to open it. **Pause** or **Resume** appears beside the title when available. Choose
@@ -116,31 +117,23 @@ Viewers and collaborators can open a shared session but cannot manage it from th
 
 ### On a phone
 
-The sidebar opens as a drawer over the page. Tap **☰** at the bottom left: in a session it sits in
-the bar together with the session's name, and on Home, Settings and other pages it has a bar of
-its own. Tap outside the drawer, press Esc, or pick something in it to close it. On a touch screen
-a project's controls (move, rename, colour, secrets, share, delete) show under its name.
-The session you have open shows its actions (organize, pause or resume, duplicate, edit, share,
-delete) under its title and status; tap another session to open it and reach its actions.
+The session's name has a row of its own at the top. Tap it to open the sidebar over the page; tap
+beside it, press Esc or pick something in it to close it. On Inbox, Settings and the other pages the
+same button is at the bottom left. On a touch screen a project's controls (move, rename, colour,
+secrets, share, delete) show under its name, and the session you have open shows its actions under
+its title.
 
-The bar and the composer stay above the on-screen keyboard while you type; the conversation gets
-smaller instead of being covered. Every button is at least 44 px high. To keep the composer to
-one row, **Auto approve** reads **Auto**, **Send**, **Queue** and **Stop** show only their mark, and
-the account the session runs on is in the **⋯** menu.
+- **Reading:** scroll on in the conversation and the name, the bar and the message field make room.
+  They come back when you scroll up, at the end, and when the agent needs an answer. The round button
+  at the bottom right brings them back at any time and puts you into the message field.
+- **Writing:** while the on-screen keyboard is open, only the conversation and the message field are
+  left above it.
+- **Browser:** the agent's browser stands above the conversation. **Full screen** gives it the whole
+  page, **Show chat** brings the conversation back. **Pop out** is not offered on a phone.
+- **Questions** come up as a sheet at the bottom; see [In the session](/needs-you#in-the-session).
 
-Nothing sits above the conversation: it starts right under any notices and uses the full height
-down to the composer. To see the agent's console without leaving the Workspace, open the **⋯** menu
-and choose **⌘ Terminal below conversation**; it opens in a drawer under the conversation.
-**›_ Shell below conversation** opens a separate shell in the session's container the same way.
-Only the session owner can open a shell. In a legacy chat session, you can also use **›_ Shell**
-in the composer. The **Terminal** and **Shell** tabs show the console at full height.
-
-To close the drawer, select **×** in its header or choose the same menu entry again. With the
-keyboard, focus the close button and press **Escape**. While you type in the console, **Escape**
-goes to the program running there. Closing the drawer returns focus to the control you used to
-open it. You can reopen the drawer without restarting the shell.
-
-The model, account and auto-approve controls sit together in the composer.
+Buttons are at least 44 px high to the touch. To keep the message field to one row, **Asks first**
+reads **Asks**, and the account the session runs on is in the **⋯** menu.
 
 ## The conversation
 
@@ -152,7 +145,7 @@ The model, account and auto-approve controls sit together in the composer.
   links, the API and the MCP tools. The agent itself keeps its whole conversation: a resumed
   session continues with everything, and so does one you [continue locally](/local-sessions).
   The terminal history is limited separately, to its last 1 MB.
-- **Find in the conversation** with the magnifier button in the session bar at the bottom (on a
+- **Find in the conversation** with the magnifier button in the session bar (on a
   phone: **⋯** › **Find in conversation**), or with **Ctrl+F** (**⌘F** on a Mac) while the
   conversation is on screen. A small search row opens
   over the bottom of the conversation; nothing else moves. Every occurrence is highlighted in place,
@@ -163,6 +156,8 @@ The model, account and auto-approve controls sit together in the composer.
   terminal, Ctrl+F belongs to the agent's console; pressing it a second time while the search row
   has focus opens the browser's own find. For a session without its own transcript the row says
   **Find in terminal history…**.
+- What the agent did between two answers is folded into one line, such as **Worked for 4 min**.
+  Open it to see the tools it used.
 - Each message has **Copy** and **Quote** actions; **Quote** puts the text into your draft.
 - Hover a time stamp for the full date and time.
 - The conversation survives a pause, a restart and a runtime update, and it follows the agent's
@@ -171,9 +166,8 @@ The model, account and auto-approve controls sit together in the composer.
 
 ## OpenCode conversations
 
-Choose **OpenCode** and **Workspace** when creating a session, or switch an existing OpenCode
-session to Workspace from its header. The conversation shows your messages, completed answers,
-tool calls and tool results from OpenCode's own history. Open **Agent terminal** for the CLI's
+Choose **OpenCode** when creating a session. The conversation shows your messages, completed answers,
+tool calls and tool results from OpenCode's own history. Open **Terminal** for the CLI's
 menus, login and an answer while it is still streaming.
 
 Earlier messages remain available after reconnecting; use **Load earlier messages** in a long
@@ -217,8 +211,8 @@ small dot.
   the conversation. With one login there is no switch. API keys and custom endpoints
   show their type. On named shares, Collaborators and Viewers see only the account type
   and cannot switch accounts. Share links show no account information.
-- **Auto-approve**: whether tools run without asking. Off, it is a quiet toggle; on, it reads
-  **⚠ Auto-approve on** in the warning colour. Where the composer is narrow it reads **Auto**.
+- **Asks first** or **Auto-approve on**: whether the agent's tools wait for your approval. Click it to
+  change it. Where the composer is narrow it reads **Asks** or **Auto**.
   See [Auto approve](/auto-approve).
 
 All of these sit in one row under the input, at every window width; the model and account names
@@ -233,26 +227,32 @@ while you look at another one.
 Where there is no composer, the model, account and auto-approve state move to the session bar at
 the bottom: a Viewer sees the model there, read-only; a stopped or autonomous session shows the
 model, the account and the auto-approve state there. On a phone, or when the bar is too narrow for them, they and
-the find button are in the **⋯** menu. In the **Terminal** and **Shell** tabs, the auto-approve badge sits in the session bar, so
-it stays in sight on every tab; the model is switched there with the CLI's own command.
+the find button are in the **⋯** menu.
 
-## The Terminal tab
+## The Terminal pane {#the-terminal-tab}
 
-The **Terminal** tab shows the agent CLI's own console. You type into it directly; there is no
-separate message line below it. To give the agent a file:
+**Terminal** in the session bar opens the agent CLI's own console in place of the conversation. Its tabs
+are **Agent** and, for the owner of a running session, **Your shell**: a separate shell in the
+session's container. You type into them directly. To give the agent a file:
 
 - paste an image into the terminal, or
-- click **＋ Attach** in the session bar and pick one or more files.
+- click **＋** (**Attach files**) at the top of the pane and pick one or more files.
 
 Either way the file is uploaded to the session and its path is pasted into the CLI's input
-without pressing Enter, so you can add your words and send.
+without pressing Enter, so you can add your words and send. People who may only read the session see
+**Read along** there.
 
-On a touch screen a row of keys sits above the bar: **Esc**, **Tab**, **Ctrl-C**, **↑** and **↓**,
+With the keyboard, **F6** leaves the terminal for the **Terminal** button in the session bar; Tab and Esc go
+to the CLI. The top of the pane says **F6 to controls** while you type there, on a touch device once you
+use a key that an on-screen keyboard does not have. In **Your shell**, a program that uses F6 itself gets it
+with Shift, Ctrl or Alt.
+
+On a touch screen, and where the pane covers the conversation, a row of keys sits above the bar: **Esc**, **Tab**, **Ctrl-C**, **↑** and **↓**,
 the keys a phone keyboard does not have. Use them to leave a CLI menu, complete a path, interrupt
-a command or go through earlier input; the on-screen keyboard stays open. The row works in the
-**Shell** tab too. On a phone it also holds **Auto** approve and **＋ Attach**. Attaching needs write access to a
+a command or go through earlier input; the on-screen keyboard stays open. The row works for
+**Your shell** too and also holds the auto-approve toggle. Attaching needs write access to a
 running session; Viewers and share links do not get the button. Dictation is offered in the
-Workspace composer only.
+message field only.
 
 ## Dictate a message
 
@@ -285,9 +285,7 @@ The first use of each mode in a tab asks for your consent.
 
 Both editions support dictation for signed-in users who can write in the
 composer, including named Enterprise Collaborators. Viewers and share links
-have no microphone. In an interactive session, use the **Workspace** tab.
-Both chat and terminal sessions support dictation there. The raw terminal
-and shell have no dictation control.
+have no microphone. The terminal and the shell have no dictation control.
 
 ### When browser dictation does not work
 
@@ -418,18 +416,15 @@ to stop the current work first. How sessions message each other is described in
 
 ## Files, Changes and the browser
 
-**Files** and **Browser** in the session bar open companion panes beside the conversation (on a
-phone, in the **⋯** menu):
-
 - **Files**: the session's files, with previews. See [Session files](/files).
-- **Changes**, a view inside the Files pane: a per-file Git diff of the agent's work in the
-  repositories under the workspace. It needs a running session.
+- **Changes**: a per-file Git diff of the agent's work in the repositories under the workspace. It
+  needs a running session. The button is in the bar for sessions with a repository, otherwise in
+  the **⋯** menu.
 - **Browser**: the integrated browser, once the agent has started it. See
   [Integrated browser](/browser).
 
-Drag the separator between the conversation and the pane to resize it between 25 % and 75 %; with
-the keyboard, focus the separator and use the arrow keys. On a phone the panes take turns with the
-conversation.
+Drag the separator between the pane and the conversation to resize them, or focus it and use the
+arrow keys. The conversation keeps the width it needs for approvals and the message field.
 
 ## Starting, waiting and stopped states
 
@@ -478,7 +473,7 @@ For now this applies to Codex sessions only.
 
 ## When the connection drops
 
-The Workspace, the Terminal and Shell tabs, the browser view (also when popped out) and the Files
+The conversation, the terminal and the shell, the browser view (also when popped out) and the Files
 pane reconnect on their own. You do not need to reload the page:
 
 - **Back from another tab or window.** When the page becomes visible again, a connection that is

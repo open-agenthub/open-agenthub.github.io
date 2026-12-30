@@ -11,10 +11,9 @@ step needs an administrator.
 
 ## When it appears
 
-- **Automatically** the first time you open Home, if you don't have any sessions of your own yet.
+- **Automatically** the first time you open the Inbox, if you don't have any sessions of your own yet.
   If you already work with Open AgentHub, it stays out of your way.
-- **Any time later** from the sidebar (**Getting started**, or **?** when the sidebar is
-  collapsed), from **Settings → Interface → Show the getting-started guide**, or at
+- **Any time later** from **Getting started** in the sidebar, below **Usage & cost**, from **Settings → Interface → Show the getting-started guide**, or at
   `/getting-started` on your Open AgentHub address.
 
 You can skip it on every screen (**Skip guide**; on the first screen also the Escape key) and go
@@ -32,7 +31,7 @@ Your progress is saved with your account, so your phone and your computer show t
 Not sure? Start with the suggested one: the work assistant needs neither code nor the built-in
 browser.
 
-Words such as *agent*, *session*, *project* and *Needs you* are underlined with dots in the guide.
+Words such as *agent*, *session*, *project* and *Inbox* are underlined with dots in the guide.
 Click or tap one (or hover over it with the mouse) for a one-sentence explanation; Escape or a click
 elsewhere closes it.
 
@@ -49,42 +48,41 @@ the agent must not do:
 | Personal | Keep an eye on a price | The lowest total price found at your chosen shops, with a source and check date. |
 
 These describe the result you ask for, not a guaranteed one. **Preview the task** shows the full
-text; **Edit this task** opens New session with it and a title filled in, with the cursor on the
+text; **Edit this task** opens New task with it and a title filled in, with the cursor on the
 first part in [brackets]. Replace every such part: a scheduled task is not started while one is
 left, and an interactive one asks you once whether the agent should ask you instead. If you leave
-New session without starting, the task is dropped — the next **Give an agent a task** opens empty. Each run uses your AI account and counts against your plan's limits or
+New task without starting, the task is dropped — the next **New task** opens empty. Each run uses your AI account and counts against your plan's limits or
 incurs API usage charges.
 
 ### Every weekday at a fixed time
 
-Tick **Run on weekdays at 8:00 your time** on a task to open New session in **Scheduled** mode instead. You
+Tick **Run on weekdays at 8:00 your time** on a task to open New task **As a routine** instead. You
 can still change the time there before you start.
 
 - **The guide uses your browser’s time zone.** A weekday task set for 8:00 stays
-  scheduled for 8:00 in that zone through daylight saving changes. In **New session**, check **Next run**
+  scheduled for 8:00 in that zone through daylight saving changes. In **New task**, check **Next run**
   and search **Time zone** by city to change it. You can also
   [edit the schedule later](/sessions#scheduled-sessions).
 - **Nobody watches a scheduled run.** The note shows whether [Auto approve](/auto-approve) is on
   or off by default on your instance; **Details** explains the rest. With it on, tool-approval requests
   handled by Open AgentHub are approved automatically; the agent's own checks and MCP restrictions
   still apply. With it off, requests that need approval wait for the session owner for a limited
-  time — under [Needs you](/needs-you), for agents that send them to Open AgentHub; unanswered
+  time — in the [Inbox](/needs-you), for agents that send them to Open AgentHub; unanswered
   requests expire and the requested action is denied. The instructions in
   the task tell the agent what to do and avoid; they are not a technical restriction. Start with
   one manual run and review the result before you schedule it.
 - **It needs a saved sign-in.** A scheduled run cannot sign in by itself. If you have no saved plan
   sign-in or API key yet, the guide says so: run the task once by hand and sign in there — the
-  sign-in is saved for later runs — or add an API key under **Settings → Credentials**. New session
+  sign-in is saved for later runs — or add an API key under **Settings → Credentials**. New task
   will not start an Autonomous or Scheduled session whose billing has no saved sign-in or key; it
   names a saved one that would work, and you choose it under the agent's billing.
 
 ### Where to find my answer tomorrow
 
-On **Home**, under **What your agents are up to**, by the task's title — open it to read the latest
-answer. If the agent has a question for you, it is at the top under [Needs you](/needs-you). Home
-shows the latest six sessions; if yours is not there, choose **All sessions** or type the title into
-**Find a session** in the sidebar. The
-guide has an **Open Home** button for this, on the first screen and in **Make it regular**.
+Your session is in the sidebar and under **All sessions**, with the task's title — open it to read
+the answer. A scheduled task is listed under **Routines**; open it to read the latest run. If the
+agent has a question for you, it is in your [Inbox](/needs-you). Can't see it? Use the search button
+next to **New task** and type the title.
 
 ## Connect your AI account
 
@@ -108,8 +106,8 @@ The browser and assistant paths offer a short demo:
   and click into the browser in the Browser pane. See [Integrated browser](/browser). If your
   administrator has not switched the built-in browser on, the guide explains the demo instead of
   offering it.
-- **Demo · Assistant** introduces itself and asks you one question. The question appears under
-  [Needs you](/needs-you) on Home. Once you have answered it, the guide says so and continues.
+- **Demo · Assistant** introduces itself and asks you one question. The question appears in
+  the [Inbox](/needs-you). Once you have answered it, the guide says so and continues.
 
 Before a demo starts you confirm it, because it uses your AI account. The confirmation shows:
 
@@ -127,7 +125,7 @@ guide has **Remove demo sessions**.
 
 ## Your first real task
 
-Every path ends with one task. **Edit this task** opens the New session form with it filled in:
+Every path ends with one task. **Edit this task** opens New task with it filled in:
 replace the parts in [brackets] and start it. **Cancel** there takes you back to the guide, and
 **Continue without starting** skips it. A path you started a task from shows **Done** on the first
 screen; one you only looked at shows **Viewed**. The work assistant's task, for
@@ -145,8 +143,8 @@ picture the result before you start.
 The browser path also explains what agents can do there (read and compare pages, fill in forms,
 collect data into a file, hand over to you for a login), the assistant path how to answer from your
 phone ([Telegram and Signal](/chat), [Slack](/slack) if your administrator enabled them). Both have
-a **Make it regular** step: **Give an agent a scheduled task** opens New session in Scheduled mode
-with a scheduled version of the task and a title, so you find it on Home the next day: the
+a **Make it regular** step: **Give an agent a scheduled task** opens New task as a routine
+with a scheduled version of the task and a title, so you find it under **Routines** the next day: the
 browser task every Monday at 8:00 your time, the assistant's on weekdays at 8:00, shown the same way
 as above. Every run uses your AI account, so check
 [Usage and cost](/usage) after the first runs.
@@ -154,7 +152,7 @@ as above. Every run uses your AI account, so check
 ## Later: a team of agents
 
 Start with one agent. When you want more, a [project](/projects) bundles related sessions, and its
-agents can work together as a team: they send each other messages and ask you under Needs you.
+agents can work together as a team: they send each other messages and ask you in the Inbox.
 
 The guide shows an example team for one purpose — preparing a well-reasoned product decision: a
 **lead** who writes a one-page decision, a **research** agent that finds sources and options, and a

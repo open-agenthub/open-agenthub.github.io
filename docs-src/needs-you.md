@@ -1,9 +1,9 @@
-# Needs you: one place to supervise your agents
+# The Inbox: one place for your agents’ questions
 
 Several agents running at once means several places where one of them may be waiting for you.
-**Needs you** on the home page collects all of them: decisions an agent asked you to make,
-tool approvals, open questions in a CLI, sessions that failed, and agents waiting for your reply.
-You answer most of them right there, or from Telegram and Slack.
+The **Inbox** is the start page of the web app and collects all of them: decisions an agent asked
+you to make, tool approvals and open questions in a CLI. You answer most of them right there, or
+from Telegram and Slack. Until version 1.40 this list was called **Needs you** on **Home**.
 
 **Edition:** Community. Slack is Enterprise, and so is sharing a session with Collaborators and
 Viewers. **Who:** see [Who can answer](#who-can-answer).
@@ -35,33 +35,46 @@ Every agent gets the tool: Claude Code, Codex, Cursor, OpenCode and OpenClaw. It
 where nobody may be watching. A session's tool policy does not need to allow it: asking you is
 what an approval would do anyway.
 
-## The inbox on the home page
+## What the Inbox shows {#the-inbox-on-the-home-page}
 
-**Needs you** lists every item across all your sessions and the sessions shared with you. The
-most pressing comes first: urgent items, then tool approvals (they stop the agent mid-step), then
-the item that has waited longest. Each item shows its session, how long it has waited, and for a
-decision the question, context, urgency and deadline.
+At the top are the questions an agent is stuck on, from all your sessions and the sessions shared
+with you. The most pressing comes first: urgent items, then tool approvals (they stop the agent
+mid-step), then the item that has waited longest. Each card shows its session, how long it has
+waited, and for a decision the question, context, urgency and deadline.
 
-| Item | Answer in place |
+| Card | Answer in place |
 | --- | --- |
 | Decision | Click an option, or write in **Answer in your own words…** and press **Send** |
-| Tool approval | **Allow**, **Always allow** or **Deny** |
-| Question open in a CLI | **Open** the session and answer it there |
-| Failed session | **Open** the session |
-| Agent waiting for your reply | **Open** the session |
+| Tool approval | **Allow once**, **Always allow this tool** or **Don’t allow** |
+| Question open in a CLI | **Open and answer** opens the session |
 
-The number next to **Home** in the sidebar counts the items. The list refreshes every few seconds
-and right after you answer. Something answered elsewhere disappears; if you answer it at the same
-moment, you are told it was *already answered elsewhere*.
+The number next to **Inbox** in the sidebar counts the questions you can answer. Sessions that
+failed or are waiting for your next message are listed below and are not counted, because no agent
+is stuck there.
 
-A decision also appears above the conversation of its session. A link from Telegram or Slack
-opens the session with the request highlighted.
+Below the questions:
 
-In the inbox and above the conversation, answer buttons and text fields stay compact with
-a mouse. When touch is your primary input, you get larger tap targets, even on a tablet.
-On a touch phone, each option and approval takes a full row, with the field for your own words below.
+- **Running or starting**: your sessions at work, with a link to the paused ones.
+- **Your turn**: the agent has finished its turn and waits for your next message.
+- **Finished since yesterday**: ended sessions, failed ones with their reason.
+- **Shared with you** (Enterprise).
+- Older failed sessions are folded into one line. **See what failed** lists them; **Remove** shows
+  exactly which sessions it would delete and asks once more. Their conversations and files are
+  deleted too.
 
-Enter sends your answer and Shift+Enter starts a new line. The field grows as you write.
+The page refreshes every few seconds and right after you answer. Something answered elsewhere
+disappears; if you answer it at the same moment, you are told it was *already answered elsewhere*.
+
+### In the session
+
+A decision also appears in its session: above the conversation, and on a phone as a sheet at the
+bottom in the place of the message field. **Later** on that sheet brings the message field back; the
+question then waits in one line as **Review question**. A question that arrives while you are typing
+on a phone starts as that line, so it does not take your field away. A link from Telegram or Slack
+opens the session with the request.
+
+When touch is your primary input, you get larger tap targets, even on a tablet. Enter sends your
+answer and Shift+Enter starts a new line. The field grows as you write.
 
 ### Keyboard
 
@@ -69,14 +82,15 @@ When the list has focus:
 
 | Key | Action |
 | --- | --- |
-| `j` / `k` or ↓ / ↑ | Move between items |
+| `j` / `k` or ↓ / ↑ | Move between cards |
 | `1` … `9` | Choose that option of a decision |
 | `t` | Answer a decision in your own words; Escape goes back to the list |
-| `a` / `A` / `d` | Allow / always allow / deny a tool approval |
-| `o` or Enter | Open the item's session |
+| `a` / `A` / `d` | Allow once / always allow this tool / don’t allow |
+| `o` or Enter | Open the card's session |
 
 Shortcuts are ignored while you type, so digits in your answer do not choose an option. You can also
-reach the field with Tab, after the last option.
+reach the field with Tab, after the last option. Tab also stops at a text that is longer than its box, so
+you can scroll it with the arrow keys. The card you tab into becomes the selected one.
 
 ## In Telegram and Slack
 
@@ -102,7 +116,7 @@ A Telegram group linked to your account answers as you: anyone in the group can 
 
 ## Who can answer {#who-can-answer}
 
-| | Decisions | Tool approvals | Questions, failures, waiting agents |
+| | Decisions | Tool approvals | Questions open in a CLI |
 | --- | --- | --- | --- |
 | **Owner** | Answer | Answer | Listed |
 | **Collaborator** (Enterprise) | Answer | Not listed | Listed |
@@ -128,4 +142,4 @@ session. They are deleted with the session.
   enough.
 - A deadline of at most one week.
 - Questions inside a CLI (such as Claude Code's own question dialog) are answered in the
-  session, not in the inbox.
+  session, not in the Inbox.
