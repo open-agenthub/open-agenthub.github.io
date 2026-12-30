@@ -42,6 +42,9 @@ runtime image has no integrated browser.
 Before each action the agent's tab is brought to the front, so you always see the page it is
 working in.
 
+A file downloaded in this browser stays in the browser. It reaches neither the agent nor the session's
+[Files](/files), and it is gone when the browser stops. The agent has no tool to upload a file to a page.
+
 ::: tip Autonomous sessions
 An autonomous session's allow list has to cover the browser tools, for example
 `mcp__agenthub_browser__*` — unless auto-approve is on. See [Auto approve](/auto-approve).

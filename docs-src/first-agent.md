@@ -2,7 +2,8 @@
 
 An agent is an AI tool — Claude Code or Codex — that works on a task for you: it researches,
 compares, writes drafts, uses a browser or changes code, and asks you when it needs a decision.
-Open AgentHub runs these agents on your organisation's server, with **your own** AI account.
+Open AgentHub runs these agents on your organisation's server, with **your own** AI account
+or a model server in your own network.
 
 This page walks you through the getting-started guide in the app, screen by screen. You don't
 need to be a developer. For a short reference of the guide itself (when it opens, how to skip
@@ -14,12 +15,12 @@ user. You can follow the guide as a regular user once your instance is set up. Y
 administrator may need to enable an agent or chat integration.
 
 **What you need:** the address of your Open AgentHub (ask your administrator, or
-[install it yourself](/getting-started)) and an account at one AI provider — a Claude plan, a
-ChatGPT plan, or an API key.
+[install it yourself](/getting-started)) and a model: a Claude plan, a ChatGPT plan, an API key, or
+[your own model server](/sessions#own-endpoint).
 
 Agents that keep working while your laptop is closed need more than the guide: your
-organisation's server and the AI provider must remain available, and the server must run
-independently of your laptop.
+organisation's server and the chosen model endpoint (local or provider-hosted) must remain
+available, and the server must run independently of your laptop.
 
 ## 1. Choose what you want to get done
 
@@ -49,6 +50,8 @@ are signed in already (**Not yet** in the picture).
 - **Codex with a ChatGPT plan** (Plus, Pro or Team): open the link the session shows and enter the
   one-time code. Your ChatGPT plan signs in the **Codex agent**. It is not the ChatGPT app.
 - **With an API key** (pay per use): add the key under **Settings → Credentials**.
+- **With your own model server:** the guide shows no card for it. Choose **Own endpoint** on
+  **New task**; see [Your own model server](/sessions#own-endpoint).
 
 Your administrator decides which agents are available; the guide only shows those. More detail:
 [Sign in to an agent provider](/provider-login).

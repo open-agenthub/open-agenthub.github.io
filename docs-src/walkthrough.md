@@ -43,7 +43,8 @@ because it needs neither code nor the built-in browser. Words with a dotted unde
 
 Agents run on your Open AgentHub server with **your own** AI account. Choose one: a Claude plan
 (Pro, Max or Team), a ChatGPT plan (Plus, Pro or Team) for the Codex agent — it is not the
-ChatGPT app — or an API key, paid per use. You sign in when your first session opens.
+ChatGPT app — or an API key, paid per use. You sign in when your first session opens. A model server in
+your own network works too: see [Your own model server](/sessions#own-endpoint).
 
 </WalkthroughStep>
 

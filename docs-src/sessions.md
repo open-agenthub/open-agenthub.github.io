@@ -83,11 +83,32 @@ allow that agent, nothing is started and the page says so.
 - **API key** uses a key stored under **Settings → Credentials**. Only that key is given to the
   agent process. For OpenClaw you also pick which stored key it uses.
 - **Own endpoint** points Claude, Codex or OpenCode at a self-hosted model server: enter the
-  endpoint URL and the model name. The dialog names the protocol the agent expects. Cursor and
-  OpenClaw cannot use an own endpoint.
+  endpoint URL and the model name. See [Your own model server](#own-endpoint).
 
 Below billing, **Model** sets the model the session starts on and lists the models the chosen
 account offers. See [Choosing a model](/models).
+
+### Your own model server {#own-endpoint}
+
+A session does not need a cloud provider: Claude Code, Codex and OpenCode can use a model that runs in
+your own network. Cursor and OpenClaw cannot. The server must offer the API that the agent speaks:
+
+| Agent | API of the model server |
+| --- | --- |
+| Claude Code | Anthropic Messages, `/v1/messages` |
+| Codex | OpenAI Responses, `/v1/responses` |
+| OpenCode | OpenAI Chat Completions, `/v1/chat/completions` |
+
+- **Key:** only if your server asks for one. Store it under **Settings → Credentials** as
+  **Custom endpoint API key**.
+- **Network:** sessions reach servers on ports 80 and 443. For a model server inside the cluster, or on
+  another port, an administrator opens the way with the chart values `agent.modelEndpoints` or
+  `agent.extraEgressPorts`.
+- **No public address needed:** you can open AgentHub under an internal address or through a VPN.
+  Telegram and Slack (Enterprise) need only outgoing connections. Their messages do pass through those
+  services.
+- **Not tested:** an installation without any internet access. The installation downloads images, and
+  agents can make network requests of their own.
 
 ::: warning Credentials are visible to the agent
 Whatever credential a session gets is readable by the agent and the tools it runs. Run only

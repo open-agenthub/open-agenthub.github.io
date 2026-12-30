@@ -6,6 +6,8 @@ later sessions. Signing in to the AgentHub web app is a separate login.
 
 **Edition:** Community · **Who:** every user, for their own provider logins.
 
+You need no provider login for a session on [your own model server](/sessions#own-endpoint).
+
 ## Sign in from the Workspace
 
 For **Claude Code** and **Codex**, the sign-in happens in the Workspace of an Interactive session:

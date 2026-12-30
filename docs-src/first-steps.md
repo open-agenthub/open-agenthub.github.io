@@ -87,8 +87,9 @@ next to **New task** and type the title.
 ## Connect your AI account
 
 Agents are AI tools such as Claude Code and Codex. They run on your Open AgentHub server and use
-**your own** account at the AI provider. Choose one account; you sign in when your first session
-opens. The guide shows whether you are already signed in.
+**your own** account at an AI provider, or [your own model server](/sessions#own-endpoint), which you
+choose on **New task**. For an account, choose one; you sign in when your first session opens. The
+guide shows whether you are already signed in.
 
 - **With a plan** (Claude Pro, Max or Team; ChatGPT Plus, Pro or Team): your first session shows a
   **Sign in** card. For Claude, open the sign-in page, sign in and paste the code you get. For
