@@ -166,9 +166,10 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
   when a change needs a restart.
 
 **Pause** stops the session. **Resume** starts it again from the saved conversation.
-Where the running runtime supports it, the hub requests a conversation save and
-checks it before stopping. Sessions on an older runtime can confirm a save only
-while the agent is idle in **Workspace** view.
+From **1.39.6**, the hub requests a conversation save and checks it before stopping
+where the running runtime supports it. Sessions started before the upgrade keep
+their older runtime until their next restart. It can confirm a save only while
+the agent is idle in **Workspace** view.
 
 If the hub cannot confirm a new save, the dialog shows the time of the last
 confirmed save, if there is one. Choose **Keep running** to protect recent work.
@@ -178,6 +179,9 @@ Without a previous save, the whole conversation may be lost.
 
 The same save check applies when restarting to change resources or secret variables.
 If you choose **Keep running**, the new settings apply at the next start.
+The same question appears when you choose **Restart** after granting a requested
+secret or **Pause and move** to move a session to another project.
+
 A sudden eviction or node failure can interrupt the agent before it saves.
 On sessions with temporary workspaces, push your changes or save them in [Files](/files)
 before pausing.
@@ -212,8 +216,9 @@ a new conversation in the same workspace: the files stay, the chat history does 
 ## Runtime updates
 
 After an upgrade, sessions started from an older runtime image are marked **outdated image**.
-In Community and Enterprise, the session owner can open the session and choose
-**⋯ → Update now**. If **⚠ Session problems** shows **State not saved**, first
+From **1.39.6**, the session owner in Community or Enterprise can open the session
+and choose **⋯ → Update now**. Before the first restart after an upgrade, check
+**⚠ Session problems**. If it says **State not saved**, first
 save important work in [Files](/files), push commits to your remote repository or
 save skills in the [skill library](/skills). Open them there to check they arrived.
 
