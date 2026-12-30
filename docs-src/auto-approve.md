@@ -56,6 +56,10 @@ With *Run as root*, the agent may run any command as root inside that container,
 unattended — combine the two only for a container you would have handed over anyway. The
 UI warns when both are on.
 
+Auto approve does not overrule a Claude Code hook of your own or of the project that asks for
+confirmation. The Workspace shows such a prompt with its reason; see
+[When Claude Code asks in its terminal](/questions-approvals#when-claude-code-asks-in-its-terminal).
+
 What does not change: the session's own container is still the boundary. Network policies,
 the unprivileged pod spec, and the per-session secret copies all still apply, so the blast
 radius stays that one container. Auto approve grants nothing outside it.
