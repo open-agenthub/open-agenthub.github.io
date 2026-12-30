@@ -91,6 +91,11 @@ If a command is longer than the terminal, the card says how many lines are missi
 before you allow it: **Page Up** and **Page Down** on the card scroll through it, also on a phone, and
 **Show the answers** goes back to the choices. **Cancel** refuses it at any time.
 
+If a call has more than a command, path or address, the card shows every value in a box of its own and
+says at the top how many follow. **This may be only part of the request** means that the session still
+runs an older image; after a restart it shows everything. Characters that you could not see, or that
+change the reading order, are written out, for example `<U+200B>`.
+
 During an outage of Open AgentHub, Claude Code retries the same approval request for up to five minutes.
 It uses the current decision when the connection returns. If Open AgentHub stays unavailable, check the
 terminal. Press **Esc** to cancel the wait.
