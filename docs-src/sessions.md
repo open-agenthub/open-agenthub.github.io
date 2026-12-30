@@ -165,13 +165,16 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
 - Repositories, git tokens, MCP servers and secret grants can be changed as well; the dialog says
   when a change needs a restart.
 
-From **1.40.0**, **Pause** asks the running agent to save its conversation before stopping the pod.
-**Resume** starts a new pod from the saved conversation. If the hub cannot verify a fresh
-save, choose **Keep running**. Finish any sign-in, save your work and try again. On older
-runtimes that cannot confirm a save on request, you may need to choose **Pause anyway**.
-An older runtime normally saves when it stops. If the save failed or timed out, work
-after the last confirmed save will probably be lost. Check the local time and age of
-the save before deciding. Without a saved conversation, you may lose the entire conversation.
+**Pause** stops the session. **Resume** starts it again from the saved conversation.
+Where the running runtime supports it, the hub requests a conversation save and
+checks it before stopping. Sessions on an older runtime can confirm a save only
+while the agent is idle in **Workspace** view.
+
+If the hub cannot confirm a new save, the dialog shows the time of the last
+confirmed save, if there is one. Choose **Keep running** to protect recent work.
+Switch to **Workspace**, wait for the agent to finish and try again. Choose
+**Pause anyway** only if you can afford to lose work since the displayed time.
+Without a previous save, the whole conversation may be lost.
 
 The same save check applies when restarting to change resources or secret variables.
 If you choose **Keep running**, the new settings apply at the next start.
@@ -209,14 +212,20 @@ a new conversation in the same workspace: the files stay, the chat history does 
 ## Runtime updates
 
 After an upgrade, sessions started from an older runtime image are marked **outdated image**.
-From **1.40.0**, the session owner in Community or Enterprise can select **Update now** from the session
-menu. If the hub cannot tell whether the agent is busy, wait for the turn to finish or
-choose **Pause and resume now** to interrupt it. The confirmation closes while the hub
-checks the save, pauses the session and resumes the same conversation on the current image.
+In Community and Enterprise, the session owner can open the session and choose
+**⋯ → Update now**. If **⚠ Session problems** shows **State not saved**, first
+save important work in [Files](/files), push commits to your remote repository or
+save skills in the [skill library](/skills). Open them there to check they arrived.
 
-If a fresh save cannot be verified, **Keep running** leaves the session available.
-Choose **Update anyway** only if you accept losing progress since the displayed save.
-If you reload during an update, the session still shows progress.
+If the hub cannot tell whether the agent is busy, choose **Cancel** to wait or
+**Pause and resume now** to interrupt the current turn. Where the running runtime
+supports it, the hub requests and checks a new save before stopping. If it cannot
+confirm one, review the last save time and choose **Keep running** or **Update anyway**. Updating anyway risks losing work since the last confirmed save.
+
+Once confirmed, a running session restarts on its own with the new image.
+You can reload while **Updating…** is shown. A paused session stays paused and
+uses the new image when you select **Resume**.
+
 If startup fails, read the reason beside **Resume**. Open **View startup failure details**
 for the full message, correct the problem and select **Resume**. After any resume,
 open **⚠ Session problems** if it appears. It warns you when the restored save is
