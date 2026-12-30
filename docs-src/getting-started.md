@@ -2,26 +2,79 @@
 
 ## You have a Kubernetes cluster
 
-Prebuilt images come from `ghcr.io/open-agenthub/open-agenthub/*`, the chart from the
-project's Helm repository:
+Prebuilt images come from `ghcr.io/open-agenthub/open-agenthub/*`, the chart from the project's Helm
+repository. Your settings go into a file of your own.
+
+**1. Create `agenthub-values.yaml`** and replace every example value:
+
+```yaml
+postgres:
+  # Generate it once: openssl rand -hex 16
+  password: "replace-with-a-generated-password"
+
+ingress:
+  host: hub.your-org.example
+  className: nginx              # list yours: kubectl get ingressclass
+  tlsSecretName: agenthub-tls   # Secret with the certificate, in the namespace agenthub
+  # clusterIssuer: your-issuer  # with cert-manager: it creates that Secret for you
+
+# Object storage you already run. The bucket must exist.
+s3:
+  serviceUrl: https://s3.your-org.example
+  region: us-east-1
+  bucket: agenthub
+  accessKey: "replace-with-your-access-key"
+  secretKey: "replace-with-your-secret-key"
+
+# Login through your identity provider. Without this block you sign in with a generated API key.
+# oidc:
+#   authority: https://identity.your-org.example
+#   clientId: agenthub
+#   audience: agenthub
+# ee:
+#   admins: "your-username"
+```
+
+**2. Install:**
 
 ```bash
 helm repo add agenthub https://open-agenthub.github.io/open-agenthub
-helm install agenthub agenthub/open-agenthub -n agenthub --create-namespace \
-  --set postgres.password=$(openssl rand -hex 16) \
-  --set ingress.host=hub.your-org.example
+helm repo update
+helm install agenthub agenthub/open-agenthub --namespace agenthub --create-namespace -f agenthub-values.yaml
 ```
 
-Keep the generated Postgres password — Postgres keeps the password it was initialised with,
-so every later upgrade has to pass the same one.
+::: warning Keep this file, and keep it private
+- **The Postgres password has to stay the same for every upgrade.** Postgres keeps the one it was first
+  started with. With another one in the file, the hub can no longer open its database.
+- **The file contains passwords and keys.** Do not put it into a public repository.
+:::
+
+For a later change or a new version, edit the file and run
+`helm repo update && helm upgrade agenthub agenthub/open-agenthub -n agenthub -f agenthub-values.yaml`. Read
+[Upgrading](/upgrading) first. If you follow a command with `--set` elsewhere in these docs, add the value to
+the file too: the next upgrade with the file alone drops it otherwise.
+
+Without object storage of your own, replace the `s3` block with this one. The chart then runs
+[Garage](https://garagehq.deuxfleurs.fr/) in your cluster:
+
+```yaml
+objectStorage:
+  enabled: true
+  accessKey: "GK..."    # GK followed by the output of: openssl rand -hex 12
+  secretKey: "..."      # openssl rand -hex 32
+  rpcSecret: "..."      # openssl rand -hex 32
+  adminToken: "..."     # openssl rand -hex 16
+```
+
+Garage needs one setup step after the installation: run the commands from `kubectl … rollout status` on in the
+[README](https://github.com/open-agenthub/open-agenthub#object-storage), with `AK` and `SK` set to the
+`accessKey` and `secretKey` from your file. Skip the `helm upgrade` there, because it would generate other keys.
 
 ::: tip Object storage is strongly recommended
 Without S3-compatible object storage the hub runs, but sessions cannot be resumed in a fresh
 pod, finished sessions keep no history, and uploaded files and artifacts disappear with the
-agent pod. Point `s3.*` at a provider you already run, or let the chart deploy Garage
-(`objectStorage.enabled=true` plus a one-time bootstrap — see the
-[README](https://github.com/open-agenthub/open-agenthub#object-storage)). The quickstart
-below sets it up automatically.
+agent pod. If you want to start without it, leave out both blocks. The quickstart below sets it up
+automatically.
 :::
 
 ## You don't have Kubernetes
@@ -220,5 +273,5 @@ Keep your environment-specific values in a file rather than a growing pile of `-
 flags. It makes upgrades reproducible and sidesteps the `--reuse-values` trap entirely:
 
 ```bash
-helm upgrade agenthub agenthub/open-agenthub -n agenthub -f my-values.yaml
+helm upgrade agenthub agenthub/open-agenthub -n agenthub -f agenthub-values.yaml
 ```
