@@ -169,6 +169,16 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
 The workspace directory itself is not kept across a pause: push your work with git or save files
 to the session's [files](/files).
 
+### Check the conversation before restarting
+
+Before you pause, update or restart a session you have used for a long time, look for the **⚠ Session problems** indicator at the message field. The session owner sees it, in Community and Enterprise, and only when there is something to report.
+
+- **State not saved**: the runtime is holding back the conversation save. A restart now would continue from the last successful save, and later messages would be missing. If a sign-in is open, finish or cancel it and wait for the warning to clear.
+  **Up to 1.39.4** ordinary text about a sign-in could cause this, and the warning could then stay for good. In that case first bring everything that matters to a safe place (see below), then update. Sessions started or restarted on **1.39.5 or later** no longer have this problem in the tested cases.
+- **Earlier messages could not be joined** (1.39.5 and later): there is a gap between the saved history and the conversation the agent restored. You may see messages the agent cannot recall. Tell it what to continue from before asking it to repeat a task.
+
+**Safe places that survive a restart:** files uploaded to the session's [Files](/files), commits pushed to your remote repository, and skills saved in the shared [skill library](/skills). Open them there once to confirm. A file or commit that exists only in the session's workspace can be lost; a conversation save does not back up the workspace.
+
 ## Duplicate a session
 
 **Duplicate session** copies a session's configuration into a new, independent session: agent,

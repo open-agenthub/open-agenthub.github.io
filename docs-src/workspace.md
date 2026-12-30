@@ -403,6 +403,12 @@ waiting at the hub, use **Next** and **Previous** to move between pages.
 - **✕** beside a reminder in the conversation hides the reminder. The message stays
   in **Message queue** until delivered.
 
+**Sending…** means the composer is already handing off the message. You can see
+how many files it carries. If the send fails, the remaining messages wait.
+Check the conversation first in case the agent received the message. Review the
+restored draft, including any edits or attachments, before choosing **Send again**.
+**Discard** asks before clearing the draft and letting the remaining messages go on.
+
 A paused session must resume first. A starting session must finish starting.
 If delivery fails, check the message for the reason. If another tab or the agent
 has already taken the message, it leaves the list automatically.
