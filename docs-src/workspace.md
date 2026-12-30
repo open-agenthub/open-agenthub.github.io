@@ -390,12 +390,27 @@ The bundled service is part of both editions.
 
 ## Messages that wait
 
-When the agent is busy, a message you send is shown as pending until the agent takes it:
+In the redesigned interface, open a session in **Workspace** or **Terminal** and choose
+**⋯ → Message queue**. The number beside it is the waiting count. The dialog updates
+while it is open. Each message shows who sent it when known, when it was sent and why
+it waits. Use **Show more** to read a long message. If more than 200 messages are
+waiting at the hub, use **Next** and **Previous** to move between pages.
 
-- **Send now** delivers it into the running turn as a priority message instead of waiting for the
-  turn to end.
-- **Interrupt and send** stops the agent's turn, and the agent then takes your message at once.
-- **✕** stops showing it as pending.
+- **Send now** adds a waiting hub message to the current work.
+- **Interrupt and send** stops the current work first. If the agent already has the
+  text in its own queue, this is the only shortcut. Sending another copy could repeat
+  the task.
+- **✕** beside a reminder in the conversation hides the reminder. The message stays
+  in **Message queue** until delivered.
+
+A paused session must resume first. A starting session must finish starting.
+If delivery fails, check the message for the reason. If another tab or the agent
+has already taken the message, it leaves the list automatically.
+
+In Community and Enterprise, only the session owner can see and push messages held
+by the hub. Collaborators can follow their own composer messages in this browser.
+Viewers cannot send messages. Sharing a session does not share the owner's inbox.
+Composer queues are local to the browser tab and do not survive a reload.
 
 **Stop** interrupts the current turn. It does not empty the agent's queue. Claude Code may
 start a queued message immediately. Codex can put a follow-up queued with Tab back in the
