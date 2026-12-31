@@ -154,12 +154,13 @@ Allow it for sites you trust: a page can try to give the agent instructions, and
 
 **Routines that exist already:** saving the switch also updates the routine's runtime, from its next run. A run in
 progress is not touched. A routine with a container image of its own keeps that image. If it is built on an older
-runtime, the browser works, but the agent assumes that you are watching and may wait for you at a sign-in.
+runtime, the routine gets no browser until you build it on a newer one.
 
 If the agent reports *Too many browsers are running*, as many runs as the administrator allows have one right
 now. Give your routines different times.
 
-A run you start by hand with `kubectl create job --from=cronjob/…` gets no browser. Cursor routines have none either.
+A run you start by hand with `kubectl create job --from=cronjob/…` gets no browser. For Cursor routines
+the switch is not available yet.
 
 ## Previewing what the agent builds
 
