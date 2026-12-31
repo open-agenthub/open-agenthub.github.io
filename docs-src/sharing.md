@@ -234,7 +234,7 @@ do not qualify.
 [Link your account](./chat.md#_4-link-your-account) in a private chat with the bot
 and enable **Send me Telegram notifications**. Messages are on by default for each
 direct share. To stop them for one session, tap **Turn off messages** in Telegram
-or change **Send me messages** under **Inbox → Shared with you**. Use the same
+or change **Send me messages on Telegram** under **Inbox → Shared with you**. Use the same
 switch to turn them back on. This changes only your own notifications.
 
 For a decision, choose the numbered option or, when the request allows a written
@@ -245,7 +245,8 @@ who answered. A command approval notice tells you the owner needs to act.
 You cannot approve commands from these copies.
 
 Messages already delivered stay in your chat after access ends. Their buttons
-stop working, even if the owner shares the session with you again.
+stop working, even if the owner shares the session with you again. A hub restart
+or a full queue can drop a copy; the session itself always shows the result.
 
 ## MCP restrictions for the whole session
 
