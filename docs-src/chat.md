@@ -88,6 +88,9 @@ Each user links themselves: **Settings → Notifications → Telegram notificati
 Generate link code**, then click **Open in Telegram**, or send `/link <code>` to the bot
 directly. The code expires after 10 minutes.
 
+In Enterprise, you can also receive [messages for sessions shared directly with
+you as a Collaborator](./sharing.md#telegram-messages-for-collaborators) in a private chat.
+
 ### Completion messages
 
 Leave **Send me Telegram notifications** checked to hear when your autonomous or
