@@ -372,6 +372,29 @@ A configured endpoint takes precedence. Service failures never switch users
 to browser recognition. To hide the microphone, clear the endpoint and set
 the browser option to false. Reload Workspace after configuration changes.
 
+### Use the browser first, then your server
+
+With both available you can put them in an order:
+
+```yaml
+dictation:
+  order: "browser,server"
+  endpoint: https://example.com/v1/audio/transcriptions   # or bundled.enabled: true
+  model: local
+```
+
+Speech then goes to the browser's own recognition. If the browser has none, or its service does not work, the
+page moves on to your server, says so, and stays there until it is loaded again. The notice names both places
+before the first word.
+
+::: warning Audio reaches the browser vendor
+With this order audio may go to the browser vendor although you run a server. Leave `order` empty to keep
+all audio on your server.
+:::
+
+The other way does not exist: the chart refuses `server,browser`, because an outage of your service would then
+send its audio to the browser vendor.
+
 ### Run the bundled speech service
 
 The chart can run a speech-to-text service inside your cluster, so recordings
