@@ -77,6 +77,10 @@ When touch is your primary input, you get larger tap targets, even on a tablet. 
 answer and Shift+Enter starts a new line. The field grows as you write.
 
 ### Keyboard
+On desktop the Inbox highlights the first question when the list opens. On a phone or tablet
+with touch as the primary input, the list opens without a highlight. With a keyboard connected,
+Tab to the list or use an arrow key to show the selection. A number pressed before the list
+has focus highlights the question without answering it.
 
 When the list has focus:
 
