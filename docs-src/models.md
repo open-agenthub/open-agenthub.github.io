@@ -47,7 +47,9 @@ model of the same family, for example Opus 5.6 while the session runs on Opus 5.
 which one, or open the picker: **Switch to …** at the top switches to it like any other pick. Where
 a switch needs a restart, the entry says so. AgentHub never switches by itself.
 
-Owners and collaborators see the dot, viewers do not. There is none when AgentHub cannot be sure:
+The dot is for the session's owner. Collaborators find **Switch to …** when they open the picker:
+AgentHub does not tell them the session's account, so it cannot be sure before that. Viewers see
+neither. There is no dot and no entry when AgentHub cannot be sure:
 
 - the list was not checked against the session's account. API-key logins and OpenCode show no hint:
   there the agent lists all models it knows, also ones the key may not use, so the switch could be
