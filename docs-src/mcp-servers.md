@@ -59,6 +59,7 @@ The notice covers up to 50 entries. It describes startup configuration only.
 A server can still be offline or require sign-in. The whole configuration
 must be valid JSON with an `mcpServers` object when supplying a server map.
 Older runtime images may still stop on the first unsupported entry.
+Claude Code skips an unsupported entry silently, while OpenCode reports it only in the log.
 
 ## Attaching servers to a session
 
