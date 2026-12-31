@@ -201,7 +201,10 @@ In Community Edition, the line is on by default.
 - On **New task**, turn off **Commit trailer** under **Developer settings → Git access** to opt out for that session. In **Edit session** it is in the same place.
 - Administrators can turn it off for everyone under **Session defaults**. Turning it back on respects both opt-outs.
 
-In Enterprise Edition, the line is off by default. The administrator’s choice under **Session defaults** applies to all users and sessions on the instance. Personal and session controls are disabled and show “Set by your administrator”.
+In Enterprise Edition the trailer is off by default. Administrators set it for everyone
+in **Settings → Session defaults → Commits**. The disabled checkbox in **New task**,
+**Edit session** and **Settings → Interface** shows whether it is on or off for the instance.
+Administrators can open the setting in a new tab without losing a draft.
 
 Changes apply when a session starts, including the next scheduled run. Restart a running session to pick up a change. Existing commits keep their original messages.
 
