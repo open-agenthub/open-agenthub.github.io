@@ -171,15 +171,17 @@ reads **Asks**, and the account the session runs on is in the **⋯** menu.
 Some lines in a Claude Code conversation were written by neither you nor the agent. They are short and
 centred, and most open with a click or with Enter:
 
-- **Background task finished**, **failed** or **stopped**, with the exit code or the reason. Several in a
-  row share one line, for example "4 background tasks: 3 finished, 1 failed".
-- **Earlier conversation was summarised**: the agent's context was full and was compacted. The summary
-  the agent works on with is inside; your conversation above stays readable.
+- **Background task finished**, **failed** or **stopped**, with the exit code or the reason when available.
+  Several in a row share one line, for example "4 background tasks: 3 finished, 1 failed".
+- **Earlier conversation was summarised**: the conversation was compacted, because the agent's context was
+  full or because somebody ran `/compact`. The summary the agent works on with is inside; your
+  conversation above stays readable.
 - **Command** and **Shell**: a command typed in the agent's terminal, with its output.
 - **Scheduled prompt**: the agent set itself a reminder and has now started on it.
 - **System message**: anything else the CLI added.
 
-What you paste stays your message, even if it is a copy of such a block.
+What you paste stays your message, even if it is a copy of such a block. Only in conversations recorded by
+an older Claude Code can a message that consists of nothing else be mistaken for one.
 
 ## OpenCode conversations
 
