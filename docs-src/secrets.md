@@ -158,6 +158,9 @@ relying on a new value. For a running interactive session, the owner can select
 **Restart now** under **Restart to apply secret changes**. Other sessions receive
 the update at their next start. Files update separately without a restart.
 
+Both the hub and the session runtime need the update. Older runtimes can miss
+a change under the same name.
+
 ## When an agent asks for a secret
 
 An agent that needs a secret it does not have calls `secret_request` with a name, file or variable,
