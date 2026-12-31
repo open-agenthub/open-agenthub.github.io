@@ -34,6 +34,11 @@ older 07:00 UTC task to 08:00 Berlin time, change **both** the hour and the zone
 apply to future runs. To change the agent, billing, policy, system prompt or runtime settings,
 [duplicate the session](#duplicate-a-session) with the new values and delete the old one.
 
+### Browser
+
+A routine can use the [integrated browser](/browser) if you turn on **Let this routine use the browser**. Every run
+then starts with a new browser that is signed out everywhere. See [Routines in the browser](/browser#routines).
+
 ### The task of a scheduled session
 
 Before its first run a scheduled session has no conversation yet, so the task it will run is shown
@@ -215,11 +220,34 @@ to its workspace, `$HOME` and `/tmp`.
 
 ### CPU and memory
 
-**CPU request** and **Memory request** are reserved on the node. **CPU limit** and **Memory limit**
-cap the session: above the limit CPU is throttled and the agent is stopped for memory. Memory is
-given in `Mi` or `Gi`. An empty limit means the instance default; the operator sets the defaults
-and the highest limit a session may ask for (see [Chart values](/chart-values)). Values that make
-no sense, such as `10m` of memory, are refused when you save.
+In both editions, the owner of a session other than a routine can set requests
+and limits under **Edit session** → **More options**. Use **Memory request** for what a typical busy session needs.
+The scheduler uses requests to decide how many sessions fit on a node. A low request
+can put too many sessions together. A high request can leave a session waiting for space.
+
+Set **Memory limit** above the request with room for short peaks such as a build.
+For example, if work usually needs 1 GiB and builds reach 2 GiB, try a request of
+`1Gi` and a limit of `3Gi`. Check again after a representative build.
+**CPU request** also affects placement. At the CPU limit work slows down.
+At the memory limit the session can stop. Leave a limit empty for the instance default.
+Administrators set defaults and ceilings in [Chart values](/chart-values).
+
+### When a session runs out of memory
+
+The notice compares estimated use with the limit and says how long before
+the stop the agent reported it. The estimate includes shared memory and leaves
+out ordinary file cache. Reports normally arrive every 30 seconds during work.
+Use can rise sharply between reports.
+
+- **Limit probably reached.** Try smaller steps or select **Change memory limit**
+  before **Resume**. At the hub maximum, ask an administrator about raising the ceiling.
+- **Low estimate.** Memory use may have risen quickly or the machine may have
+  run short. Select **Resume**. If it happens again,
+  run fewer sessions together, raise the request to match normal use or ask
+  an administrator to add memory. A higher limit alone does not reserve space.
+- **Cause unclear.** Select **Resume**. If it happens again, ask an
+  administrator to check the session limit and the machine running it. Older images, idle sessions
+  and early stops can leave too little evidence to identify a cause.
 
 ## Changing a running session
 
@@ -368,9 +396,8 @@ list shows **Restarting**, and the Workspace shows *Restarting after an interrup
   - Sessions you paused.
   - Sessions that finished or failed by themselves, for example an agent that crashed, was killed
     or exited with an error.
-  - Sessions that ran out of memory: select **Change memory limit** beside **Resume**, save a higher
-    limit, then select **Resume**. Only the owner can do this. If the session already has the most
-    the hub allows, the page says so instead; then an administrator has to raise that maximum.
+  - Sessions that ran out of memory. [Check the last report](#when-a-session-runs-out-of-memory)
+    before selecting **Resume**.
   - Sessions in the middle of an agent switch: that switch finishes or rolls back on its own.
 - **Retries:** if a restart does not succeed, the hub tries again with growing waits, five times
   in total. After that, or right away when the hub refuses the start (a usage limit is reached, the
