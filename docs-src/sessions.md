@@ -215,14 +215,14 @@ to its workspace, `$HOME` and `/tmp`.
 
 ### CPU and memory
 
-In both editions, the session owner can set requests and limits under **Edit session**
-→ **More options**. Use **Memory request** for what a typical busy session needs.
+In both editions, the owner of a session other than a routine can set requests
+and limits under **Edit session** → **More options**. Use **Memory request** for what a typical busy session needs.
 The scheduler uses requests to decide how many sessions fit on a node. A low request
 can put too many sessions together. A high request can leave a session waiting for space.
 
 Set **Memory limit** above the request with room for short peaks such as a build.
-For example, if work usually needs 3 GiB and builds reach 5 GiB, try a request of
-`3Gi` and a limit of `6Gi`. Check again after a representative build.
+For example, if work usually needs 1 GiB and builds reach 2 GiB, try a request of
+`1Gi` and a limit of `3Gi`. Check again after a representative build.
 **CPU request** also affects placement. At the CPU limit work slows down.
 At the memory limit the session can stop. Leave a limit empty for the instance default.
 Administrators set defaults and ceilings in [Chart values](/chart-values).
@@ -236,11 +236,12 @@ Use can rise sharply between reports.
 
 - **Limit probably reached.** Try smaller steps or select **Change memory limit**
   before **Resume**. At the hub maximum, ask an administrator about raising the ceiling.
-- **Node probably short of memory.** Select **Resume**. If it happens again,
+- **Low estimate.** Memory use may have risen quickly or the machine may have
+  run short. Select **Resume**. If it happens again,
   run fewer sessions together, raise the request to match normal use or ask
   an administrator to add memory. A higher limit alone does not reserve space.
-- **Cause unclear.** Select **Resume**. If it happens again, try a higher
-  limit or ask an administrator to check the node. Older images, idle sessions
+- **Cause unclear.** Select **Resume**. If it happens again, ask an
+  administrator to check the session limit and the machine running it. Older images, idle sessions
   and early stops can leave too little evidence to identify a cause.
 
 ## Changing a running session
