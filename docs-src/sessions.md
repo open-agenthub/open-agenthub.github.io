@@ -215,11 +215,32 @@ to its workspace, `$HOME` and `/tmp`.
 
 ### CPU and memory
 
-**CPU request** and **Memory request** are reserved on the node. **CPU limit** and **Memory limit**
-cap the session: above the limit CPU is throttled and the agent is stopped for memory. Memory is
-given in `Mi` or `Gi`. An empty limit means the instance default; the operator sets the defaults
-and the highest limit a session may ask for (see [Chart values](/chart-values)). Values that make
-no sense, such as `10m` of memory, are refused when you save.
+In both editions, the session owner can set requests and limits under **Edit session**
+→ **More options**. Use **Memory request** for what a typical busy session needs.
+The scheduler uses requests to decide how many sessions fit on a node. A low request
+can put too many sessions together. A high request can leave a session waiting for space.
+
+Set **Memory limit** above the request with room for short peaks such as a build.
+For example, if work usually needs 3 GiB and builds reach 5 GiB, try a request of
+`3Gi` and a limit of `6Gi`. Check again after a representative build.
+**CPU request** also affects placement. At the CPU limit work slows down.
+At the memory limit the session can stop. Leave a limit empty for the instance default.
+Administrators set defaults and ceilings in [Chart values](/chart-values).
+
+### When a session runs out of memory
+
+The last report shows total memory, including file cache, and an estimate of memory
+that is hard to reclaim, including shared memory, when available. Reports normally arrive
+every 30 seconds during work. Memory can rise sharply after the last report.
+
+- **Limit probably reached.** Try smaller steps or select **Change memory limit**
+  before **Resume**. At the hub maximum, ask an administrator about raising the ceiling.
+- **Node probably short of memory.** Run fewer sessions together. If your request
+  understates normal use, raise it. Ask an administrator to check node capacity.
+  Raising the limit alone does not reserve space.
+- **Cause unclear.** Older images, idle sessions or an early stop may leave too
+  little evidence. Ask the administrator to compare session and node metrics at
+  the time shown before changing either setting.
 
 ## Changing a running session
 
@@ -368,9 +389,8 @@ list shows **Restarting**, and the Workspace shows *Restarting after an interrup
   - Sessions you paused.
   - Sessions that finished or failed by themselves, for example an agent that crashed, was killed
     or exited with an error.
-  - Sessions that ran out of memory: select **Change memory limit** beside **Resume**, save a higher
-    limit, then select **Resume**. Only the owner can do this. If the session already has the most
-    the hub allows, the page says so instead; then an administrator has to raise that maximum.
+  - Sessions that ran out of memory. [Check the last report](#when-a-session-runs-out-of-memory)
+    before selecting **Resume**.
   - Sessions in the middle of an agent switch: that switch finishes or rolls back on its own.
 - **Retries:** if a restart does not succeed, the hub tries again with growing waits, five times
   in total. After that, or right away when the hub refuses the start (a usage limit is reached, the
