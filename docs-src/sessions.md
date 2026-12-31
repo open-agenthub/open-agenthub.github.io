@@ -229,18 +229,19 @@ Administrators set defaults and ceilings in [Chart values](/chart-values).
 
 ### When a session runs out of memory
 
-The last report shows total memory, including file cache, and an estimate of memory
-that is hard to reclaim, including shared memory, when available. Reports normally arrive
-every 30 seconds during work. Memory can rise sharply after the last report.
+The notice compares estimated use with the limit and says how long before
+the stop the agent reported it. The estimate includes shared memory and leaves
+out ordinary file cache. Reports normally arrive every 30 seconds during work.
+Use can rise sharply between reports.
 
 - **Limit probably reached.** Try smaller steps or select **Change memory limit**
   before **Resume**. At the hub maximum, ask an administrator about raising the ceiling.
-- **Node probably short of memory.** Run fewer sessions together. If your request
-  understates normal use, raise it. Ask an administrator to check node capacity.
-  Raising the limit alone does not reserve space.
-- **Cause unclear.** Older images, idle sessions or an early stop may leave too
-  little evidence. Ask the administrator to compare session and node metrics at
-  the time shown before changing either setting.
+- **Node probably short of memory.** Select **Resume**. If it happens again,
+  run fewer sessions together, raise the request to match normal use or ask
+  an administrator to add memory. A higher limit alone does not reserve space.
+- **Cause unclear.** Select **Resume**. If it happens again, try a higher
+  limit or ask an administrator to check the node. Older images, idle sessions
+  and early stops can leave too little evidence to identify a cause.
 
 ## Changing a running session
 
