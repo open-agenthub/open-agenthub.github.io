@@ -143,8 +143,12 @@ A restart interrupts a turn in progress, so it asks once more. If recent progres
 saved, it also asks you to confirm. A short message confirms the restart, and the conversation
 continues afterwards. Only a session running interactively is offered the restart. Pausing the session takes a value away at once.
 
-The agent can list what it has with the `secrets_list` tool — names, delivery and location, never
-values.
+The agent can use `secrets_list` to check a secret's name, delivery, location and availability.
+The tool never returns the value. For a variable, `present: true` means the session started
+with that name. If you grant a new variable while the session is running, the agent can see
+the name but must wait for a restart to use it. Changing a value under the same name also
+requires a restart, even if the name is already present. A file can become available without
+a restart.
 
 ## When an agent asks for a secret
 
