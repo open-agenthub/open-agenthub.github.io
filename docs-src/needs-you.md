@@ -78,6 +78,10 @@ answer and Shift+Enter starts a new line. The field grows as you write.
 
 ### Keyboard
 
+On desktop the Inbox highlights the first question when the list opens. On a phone or tablet
+with touch as the primary input, the list opens without a highlight. With a keyboard connected,
+press any key or Tab to show the selection. Then use the shortcuts below.
+
 When the list has focus:
 
 | Key | Action |
