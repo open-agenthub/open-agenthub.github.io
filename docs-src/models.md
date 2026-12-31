@@ -40,6 +40,23 @@ It cannot verify how an endpoint routed the request.
 This works in Community and Enterprise. Owners and collaborators can switch models where
 the session supports it. Viewers can read the model.
 
+## When a newer model is available
+
+A small dot on the model button means that your account's list has a newer model of the same
+family, for example Opus 5.6 while the session runs on Opus 5.5. Hover over the button to read
+which one, or open the picker: **Switch to …** at the top switches to it like any other pick. Where
+a switch needs a restart, the entry says so. AgentHub never switches by itself.
+
+Owners and collaborators see the dot, viewers do not. There is none when AgentHub cannot be sure:
+
+- the list was not checked against your account (an API key, OpenCode), or it is an endpoint's own
+  list;
+- the agent has not reported a model yet, or does not report one (Cursor);
+- the name does not follow the pattern of the Claude or GPT models, or it is a preview or a variant
+  such as *fast*;
+- the session was started on a model with the larger 1M context;
+- another choice is already saved for the next restart.
+
 ## Switching the model of a running session
 
 The Workspace composer shows the model described above,
