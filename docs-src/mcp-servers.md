@@ -33,6 +33,34 @@ delete only your own entries. Shared entries are read-only, and you cannot see t
 configuration. When you delete an entry, running
 sessions keep it until they restart, and go without it from then on. Routines go without it from their next run.
 
+## When a server is missing at startup
+
+With updated Codex, Cursor and OpenClaw runtimes, the session starts with the
+entries it can use. Open **⚠ Session problems** in the session bar. Under
+**MCP servers at startup**, the session owner can see which server was
+skipped and why. The agent gets the same information. The notice omits
+configuration values. Keep secrets out of server names.
+
+For example, if a server uses a token directly in its Authorization header,
+set a session variable such as `DOCS_TOKEN` and use
+`"Authorization": "Bearer ${DOCS_TOKEN}"` instead. Edit your saved entry in
+**Settings → MCP servers**, or correct a session-only entry in **Edit session**.
+Ask the entry owner to change a shared entry. Restart the session to use
+the correction. For a routine, check the next run.
+
+- Repeated command arguments are allowed.
+- `"disabled": true` skips the server silently. `false` leaves it enabled
+  unless another setting disables it.
+- An `autoApprove` list grants no approvals. A notice explains that the
+  session's approval settings apply. The server can still be used.
+- Built-in server names are reserved. Give your own server a different name.
+
+The notice covers up to 50 entries. It describes startup configuration only.
+A server can still be offline or require sign-in. The whole configuration
+must be valid JSON with an `mcpServers` object when supplying a server map.
+Older runtime images may still stop on the first unsupported entry.
+Claude Code skips an unsupported entry silently, while OpenCode reports it only in the log.
+
 ## Attaching servers to a session
 
 **MCP servers** is a section of its own on **New task** and in **Edit session**:
