@@ -364,6 +364,9 @@ deleted at that time in any case.
 the time that is left, for example *Deletes in 2 d 23 h (3 days after the last activity)*. The sidebar shows
 *Deletes in …* only when less than a day and less than a quarter of the set time is left.
 
+People you share the session with by name, through a group or through a project see the time that is left too,
+but cannot change it. Someone who opens it through a share link does not see it.
+
 The minimum is five minutes and the maximum 365 days. Deleting a session also deletes its stored state
 and files.
 
