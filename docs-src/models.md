@@ -32,8 +32,9 @@ until the agent reports a model. A confirmed live switch appears immediately. Af
 in the terminal, such as `/model`, check again after the next answer. Subagent models do not
 change this display.
 
-Claude Code, Codex, OpenCode and OpenClaw can report a model. Cursor and older runtimes may
-only show your choice or **CLI default**. The report tells you what the agent recorded.
+Claude Code, Codex, OpenCode and OpenClaw can report a model. If your session was already running when the hub was updated, it shows your choice or
+**CLI default** until you restart it with the new runtime image and the agent reports a model.
+Cursor may only show your choice or **CLI default**. The report tells you what the agent recorded.
 It cannot verify how an endpoint routed the request.
 
 This works in Community and Enterprise. Owners and collaborators can switch models where
@@ -41,7 +42,7 @@ the session supports it. Viewers can read the model.
 
 ## Switching the model of a running session
 
-The Workspace composer shows the model the session runs on (**CLI default** until one was chosen),
+The Workspace composer shows the model described above,
 next to **Stop** and **Send**. Click it to pick another model from the account's list, or type an
 id, then press **Switch** or **Save for restart**. The picker opens upwards and says which of the
 two happens before you press it; Esc closes it. Where there is no composer (a stopped session, a
