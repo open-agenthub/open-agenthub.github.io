@@ -49,8 +49,9 @@ a switch needs a restart, the entry says so. AgentHub never switches by itself.
 
 Owners and collaborators see the dot, viewers do not. There is none when AgentHub cannot be sure:
 
-- the list was not checked against your account (an API key, OpenCode), or it is an endpoint's own
-  list;
+- the list was not checked against your account. With an API key and in OpenCode the agent lists all
+  models it knows, also ones your key may not use, so the switch could be refused. The same goes for
+  an endpoint's own list;
 - the agent has not reported a model yet, or does not report one (Cursor);
 - the name does not follow the pattern of the Claude or GPT models, or it is a preview or a variant
   such as *fast*;
