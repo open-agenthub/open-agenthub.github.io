@@ -28,6 +28,7 @@ environment. This works in Community and Enterprise when the integrated
 browser is enabled.
 
 1. Give the secret a name such as `shop-login` and enter its value.
+   Use a strong password. Typing by name requires at least eight characters.
 2. Enter each allowed HTTPS address on its own line. Check the address of
    the sign-in form itself. Allowing `https://example.com` covers every path
    on that site. It does not cover `https://login.example.com` or a different
@@ -44,9 +45,13 @@ they enter themselves. Viewers cannot approve requests. For a routine,
 grant the secret and allow its sites before the run starts.
 
 **Allow only sites you trust.** The site receives the value. AgentHub covers
-the field in tool screenshots and masks values in page text. A screenshot
-can still show a value displayed elsewhere on the page, and an agent
-that deliberately inspects the browser may read the field.
+the field in tool screenshots and masks the value in page text on allowed
+sites, including in other tabs. Text on other sites is outside that protection.
+A site that repeats what you enter can reveal clues about the value. A
+screenshot can still show a value displayed elsewhere on the page.
+
+If you grant access after the browser starts, [the first use can restart it](./browser).
+Save unfinished work before you continue.
 
 Pausing keeps sign-in cookies. If you change or delete a secret while the
 browser is stopped, a page still showing the old value can display it
