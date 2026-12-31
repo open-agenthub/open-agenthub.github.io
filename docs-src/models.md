@@ -1,6 +1,6 @@
 # Choosing a model
 
-The **Model** field in the **New session**, **Edit session** and **Duplicate session** dialogs
+The **Model** field on **New task** and in the **Edit session** and **Duplicate session** dialogs
 sets the model a session starts on. Below the field the dialog lists the models the selected
 account offers, with the controls each one has (reasoning effort levels, context size, image
 input, fast mode) as the agent's own CLI reports them.

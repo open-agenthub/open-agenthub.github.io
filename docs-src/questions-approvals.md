@@ -4,7 +4,7 @@ An agent stops and waits for a person in two situations. It **asks a question**:
 some free text, such as which of two approaches to take. Or it **asks for permission** to run a
 tool. This page explains where both appear, who can answer, and how to reduce the interruptions.
 An agent can also ask you to make a decision with `decision_request`. Those decisions, approvals
-and questions of all sessions are collected on the home page under [Needs you](/needs-you).
+and questions of all sessions are collected in the [Inbox](/needs-you).
 
 **Edition:** Community · **Who:** the session owner answers permission requests. A Collaborator
 on a [shared session](/sharing) (Enterprise) can answer questions too, but not permission
@@ -23,7 +23,7 @@ with its options:
   the agent's console to answer there.
 
 While a question is open, the session gets a **?** marker in the sidebar, with the question as its
-tooltip, and its status reads **Question open**. The home page lists it under **Needs you**, and
+tooltip, and its status reads **Question open**. The Inbox lists it, and
 the session list can be filtered by **Question open**. The marker disappears when the question is
 answered or cancelled, at the end of the turn, when the context is cleared and on a restart. A
 session that has simply finished its turn and waits for your next message shows *The agent is
@@ -39,8 +39,9 @@ The marker was checked with Claude Code and Codex; OpenCode uses the same questi
 ## Permission requests
 
 In an Interactive session, a tool the agent wants to run raises a permission request. In the
-Workspace it is one row right above the composer, in the warning colour: the tool and what the
-agent wants to run, cut to one line. Click that text to read all of it before you decide.
+Workspace it stands right above the composer, in the warning colour. For Claude Code it shows the
+tool, the agent's description and the whole command, path or address; a long one scrolls inside
+its box. For the other agents it names the tool and the kind of request.
 
 | Button | Effect |
 | --- | --- |
@@ -69,6 +70,47 @@ Where requests are raised depends on the agent:
   restart.
 - **OpenClaw** has no per-call hook: an interactive OpenClaw session asks in its own terminal only,
   and its requests do not reach the web app's buttons or the chat.
+
+### When Claude Code asks in its terminal
+
+Sometimes Claude Code opens its own permission prompt, even with [auto approve](/auto-approve) on. The
+Workspace then shows **The agent needs your approval** with the command, the reason and the same
+choices as the terminal, so you can answer without opening it. The usual reasons are:
+
+| Reason shown | What it means |
+| --- | --- |
+| *A hook in this session's agent settings asks for confirmation* | A hook in your own or the project's Claude Code settings wants a person to look at this command. Auto approve does not answer for it. Change that hook if you do not want the question. |
+| *Open AgentHub could not be reached …* | The server did not answer for five minutes, so nothing could be approved automatically. Decide this one here; later requests are answered as usual once the server is back. |
+| *Open AgentHub got no answer to this request in time* | Nobody decided while the request was waiting. |
+
+Another text there is Claude Code's own reason. When AgentHub cannot
+prove that the command it knows is the one on the screen, the card shows the lines of the terminal
+instead, for example for file changes and for long lines.
+
+If a command is longer than the terminal, the card says how many lines are missing. Read all of it
+before you allow it: **Page Up** and **Page Down** on the card scroll through it, also on a phone, and
+**Show the answers** goes back to the choices. **Cancel** refuses it at any time.
+
+If a call has more than a command, path or address, the card shows every value in a box of its own and
+says at the top how many follow. Session secrets are masked. A very long request is shortened, and the
+card says so. **This may be only part of the request** means that the card cannot confirm that it shows
+all of it, usually because the session still runs an older image: restart the session, or read the request
+in the terminal before you allow it. Characters that you could not see, or that
+change the reading order, are written out, for example `<U+200B>`.
+
+During an outage of Open AgentHub, Claude Code retries the same approval request for up to five minutes.
+It uses the current decision when the connection returns. If Open AgentHub stays unavailable, check the
+terminal. Press **Esc** to cancel the wait.
+
+When Claude Code asks for approval in the terminal, the [Inbox](/needs-you) shows *Approval waiting in the
+terminal*. Open the session to review the request there. The notice goes away when the dialog is answered.
+After a lost connection it can take a refresh to reappear, and after a runtime stops it can stay for up to
+30 seconds plus a refresh.
+
+People who can only view the session always see the terminal's lines. Someone with write access can
+answer this prompt, as in the terminal.
+
+Sessions started before the update show the terminal's lines until they are restarted.
 
 ### Codex permissions
 
@@ -101,8 +143,8 @@ Two other kinds of request appear in the same place:
 
 - **Network ports:** *The agent asks to open network port …* when the agent wants to accept or make
   a connection on a port that is closed by default. See [Network ports](/network-ports).
-- **Secrets:** a banner when the agent asks for a secret with `secret_request`, with a link to the
-  form where you enter the value. See [Secrets](/secrets#when-an-agent-asks-for-a-secret).
+- **Secrets:** when the agent asks for a secret with `secret_request`, you enter the value right there; it
+  does not go into the conversation. See [Secrets](/secrets#when-an-agent-asks-for-a-secret).
 
 ### The account email check
 
@@ -114,8 +156,8 @@ the network for the known email address of the signed-in Claude account, also pe
 
 - **Interactive session without auto approve:** you get an approval request in the Workspace and
   in chat, with the address shown as `[account email]`. The command runs only if you allow it,
-  even when Bash is on the session's allow list or you chose **Allow (don't ask again)** for Bash
-  before. **Allow (don't ask again)** on this request applies to sending the address only, not to
+  even when Bash is on the session's allow list or you chose **Always allow** for Bash
+  before. **Always allow** on this request applies to sending the address only, not to
   every later Bash command.
 - **Autonomous and scheduled sessions, and sessions with auto approve on:** the call is refused.
   The agent is told that sending the address needs a person's approval and carries on without
@@ -131,9 +173,9 @@ from a file or an environment variable while it runs.
 
 ## Fewer interruptions
 
-- Use **Allow (don't ask again)** for tools you approve over and over.
+- Use **Always allow** for tools you approve over and over.
 - For unattended work, give the session an allow list under **Developer settings** in the
-  [New session dialog](/sessions#tool-policy-for-unattended-sessions).
+  [New task page](/sessions#tool-policy-for-unattended-sessions).
 - Turn on [auto approve](/auto-approve) for a container you would hand over anyway.
 
 ## Related pages

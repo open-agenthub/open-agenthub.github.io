@@ -26,6 +26,10 @@ except Cursor's. OpenClaw got `agenthub_sessions` and `agenthub_browser` with
 from an older runtime image has neither of the two. OpenClaw lists them under `openclaw mcp list`
 in its terminal.
 
+In Cursor sessions, `agenthub_files`, `agenthub_network`, `agenthub_sessions` and `skill-library` could not
+connect before 1.40.0. If they report a connection failure, the session still runs an older image: choose
+**Update now**, or pause and resume it.
+
 **Scheduled sessions** get none of the `agenthub_sessions`, `agenthub_network` and
 `agenthub_browser` tools. `agenthub_sessions` is on by default. Operators can turn it off
 with the chart value `spawnMcpEnabled: false`, which also removes the helper container tools.
@@ -80,7 +84,8 @@ tool requests. Make sure someone can respond if the child is **Autonomous**.
 See [Auto approve](/auto-approve).
 
 The child joins its parent's project and gets the same MCP servers, unless the call names
-others. It can also be given:
+some of them. It cannot be given a library server the parent does not have, see
+[Child sessions and MCP servers](/mcp-servers#child-sessions). It can also be given:
 
 - repositories, where a repository on a host the parent already pushes to gets the same
   Git provider, so the child can push;
@@ -130,6 +135,22 @@ The result's `deliveredVia` says where the message ended up:
 | `mod` | Handed to Claude Code's fleet mod, which adds it to the running turn or submits it as the next prompt |
 | `next_turn` | Queued for the next turn, which can start immediately at an idle prompt |
 
+In Community and Enterprise, a normal message sent to an interactive Claude Code
+terminal with the updated runtime and hub waits in the hub while the agent works.
+The sender sees `next_turn`. The agent can call `agent_inbox` during the turn, or
+you can type `/inbox` in the terminal. Otherwise the next idle prompt picks up
+the message. A message taken from the inbox leaves the queue.
+
+The session owner can open **⋯ → Message queue**
+and choose **Send now** to deliver a waiting message during the turn. Use
+**Interrupt and send** only if you want to stop the current work first.
+A Viewer cannot send, and a Collaborator cannot push another owner's messages.
+
+A restart before pickup leaves the message waiting. If the runtime stops just
+after pickup, check the conversation before sending again. Older runtimes may
+report `mod` while a normal message is still waiting inside the session. Restarting
+can lose those messages. Finish pending work before updating.
+
 In both editions, an interactive Codex or OpenCode session can pick up a normal
 message as soon as its empty prompt is ready, including after **Resume** or automatic
 recovery. You can leave the terminal closed. You don’t need to press Enter or use priority.
@@ -155,7 +176,7 @@ Dismissing a tile only hides it in your browser. The agent still receives the me
 | `account_switch` | Moves this session or a running descendant to another stored account. The agent restarts with that login and resumes its conversation. |
 | `secrets_list` | Names this session's secrets and where to find each, as an environment variable or a file in `~/.secrets`. Never the values. |
 | `secret_request` | Asks you for a secret the agent needs. You enter the value in the web app. The agent never sees it in the conversation. |
-| `decision_request` | Asks you to decide: a question, options, context, urgency and an optional deadline. You can also answer in your own words, unless the agent sets `allowText` to false. Waits for your answer and returns it with who answered. See [Needs you](/needs-you). |
+| `decision_request` | Asks you to decide: a question, options, context, urgency and an optional deadline. You can also answer in your own words, unless the agent sets `allowText` to false. Waits for your answer and returns it with who answered. See [Inbox](/needs-you). |
 | `decision_wait` | Keeps waiting for a decision that was still open when `decision_request` returned |
 | `decision_cancel` | Withdraws a decision request the agent no longer needs |
 

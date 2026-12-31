@@ -20,7 +20,7 @@ ordinary hardware with a fast network the quickstart itself takes about a minute
 | An OIDC identity provider | One account per person; groups for Enterprise roles | Public client with PKCE, JWT access tokens for audience `agenthub`, a `preferred_username` claim, refresh tokens (`offline_access`), and a `groups` claim if you want group roles |
 | The username of your first administrator | `ee.admins`; nobody is an admin until one is named | Use the identity provider's `preferred_username` |
 | Access to your Git host | Agents clone and push with your credentials | A personal access token in Settings → Credentials, or a GitHub/GitLab OAuth app — see [Git](/git) |
-| A model account or your own endpoint | Agents need a model | Subscription login, an API key, or your own Messages-API-compatible endpoint — see [Provider login](/provider-login) and [Choosing a model](/models) |
+| A model account or your own endpoint | Agents need a model | Subscription login, an API key, or [your own model server](/sessions#own-endpoint) for Claude Code, Codex or OpenCode — see [Provider login](/provider-login) and [Choosing a model](/models) |
 | For Enterprise features: a licence | Sharing, group roles, usage limits, the agent allowlist | Obtained from **Settings → License → Get enterprise license**; see [Admin](/admin) |
 
 ## Steps and measured times
@@ -57,7 +57,7 @@ A good first evaluation, with two or three colleagues:
    groups**). Enterprise.
 2. Create a project and share it with a reviewer as **Viewer**. Enterprise.
 3. Start an **Interactive** session from an issue: agent, model, repository and the issue text as
-   the task. Answer the first tool approval; **Allow (don't ask again)** covers that tool for the
+   the task. Answer the first tool approval; **Always allow** covers that tool for the
    rest of the session.
 4. The agent works on a branch and pushes it. Opening the pull request needs a token or OAuth app
    that allows it on your Git host.

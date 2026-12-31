@@ -164,7 +164,7 @@ parent. To take access away, remove the grant that gives it.
 
 ## Share a whole project
 
-In the sidebar, hover over a project's header and click **⇪** (*Share project*). Share with a
+In the sidebar, open **⋯** on the project and choose **Share project**. Share with a
 **User** or a **Group**, as Viewer or Collaborator. Users and groups are picked from the
 suggestions the same way as in the session dialog (click or arrow keys, then **Add**); the groups
 you belong to are listed as soon as you click into the field:
@@ -190,7 +190,7 @@ tokens of a local test provider.
 
 ## "Shared with me"
 
-Sessions shared with you, directly, through a group or through a project, appear in the sidebar, on Home and on
+Sessions shared with you, directly, through a group or through a project, appear in the sidebar, in the Inbox and on
 the **Sessions** page in the group **Shared with me**. In the sidebar, expand a project name
 to see the sessions in it. **No project** holds sessions outside a project. Click or tap a name
 again to collapse it. This browser remembers which groups you closed. Search by project name
@@ -219,8 +219,8 @@ for the project, not one per session, and a later session in an already shared p
 none. Clicking the notification opens the session. With the tab in the foreground there is no
 extra notice; the session appears in the list.
 
-Status filters such as **Question open** and **Waiting** find shared sessions for every role.
-**Needs you** on Home and the **SESSIONS** badge count a shared session only if you are
+Status filters such as **Your turn** and **Question open** find shared sessions for every role.
+The number next to **Inbox** counts a shared session only if you are
 Collaborator, because a Viewer cannot answer.
 
 ## MCP restrictions for the whole session

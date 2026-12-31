@@ -2,7 +2,8 @@
 
 An agent is an AI tool — Claude Code or Codex — that works on a task for you: it researches,
 compares, writes drafts, uses a browser or changes code, and asks you when it needs a decision.
-Open AgentHub runs these agents on your organisation's server, with **your own** AI account.
+Open AgentHub runs these agents on your organisation's server, with **your own** AI account
+or a model server in your own network.
 
 This page walks you through the getting-started guide in the app, screen by screen. You don't
 need to be a developer. For a short reference of the guide itself (when it opens, how to skip
@@ -14,19 +15,19 @@ user. You can follow the guide as a regular user once your instance is set up. Y
 administrator may need to enable an agent or chat integration.
 
 **What you need:** the address of your Open AgentHub (ask your administrator, or
-[install it yourself](/getting-started)) and an account at one AI provider — a Claude plan, a
-ChatGPT plan, or an API key.
+[install it yourself](/getting-started)) and a model: a Claude plan, a ChatGPT plan, an API key, or
+[your own model server](/sessions#own-endpoint).
 
 Agents that keep working while your laptop is closed need more than the guide: your
-organisation's server and the AI provider must remain available, and the server must run
-independently of your laptop.
+organisation's server and the chosen model endpoint (local or provider-hosted) must remain
+available, and the server must run independently of your laptop.
 
 ## 1. Choose what you want to get done
 
-The guide opens by itself the first time you open Home. You can also open it at any time with
+The guide opens by itself the first time you open the Inbox. You can also open it at any time with
 **Getting started** in the sidebar.
 
-![The first screen of the getting-started guide asks "What would you like to get done first?" and offers three cards: Set up a personal work assistant (marked Suggested), Build or improve something, and Get a recurring browser task done. Below them, "Or start from a ready-made task" begins with the Office and Sales cards.](/img/walkthrough/choose-a-goal.png)
+![The first screen of the getting-started guide asks "What would you like to get done first?" and offers three cards: Set up a personal work assistant (marked Suggested), Build or improve something, and Get a recurring browser task done.](/img/walkthrough/choose-a-goal.png)
 
 | Choose | If you want | You need |
 |---|---|---|
@@ -49,6 +50,8 @@ are signed in already (**Not yet** in the picture).
 - **Codex with a ChatGPT plan** (Plus, Pro or Team): open the link the session shows and enter the
   one-time code. Your ChatGPT plan signs in the **Codex agent**. It is not the ChatGPT app.
 - **With an API key** (pay per use): add the key under **Settings → Credentials**.
+- **With your own model server:** the guide shows no card for it. Choose **Own endpoint** on
+  **New task**; see [Your own model server](/sessions#own-endpoint).
 
 Your administrator decides which agents are available; the guide only shows those. More detail:
 [Sign in to an agent provider](/provider-login).
@@ -87,15 +90,15 @@ the guide**.
 
 ### The assistant asks you something
 
-This demo shows how an agent can ask you for a decision. The question appears under **Needs you** on Home. Click an answer (or type your own) and the
+This demo shows how an agent can ask you for a decision. The question appears in your **Inbox**. Click an answer (or type your own) and the
 agent carries on.
 
-![Home with the "Needs you" panel. A decision card from "Demo · Assistant" asks "Which of these do you want first?" with three answers: A short research summary, A draft e-mail, A weekly to-do list, and a field to type your own answer. A bar at the top offers "Back to the guide".](/img/start/needs-you.png)
+![The Inbox with the headline "One agent needs an answer". A card from "Demo · Assistant" asks "Which of these do you want first?" with three answers: A short research summary, A draft e-mail, A weekly to-do list, and a field to answer in your own words.](/img/start/needs-you.png)
 
 ## 4. Give an agent its first real task
 
-Every path ends with one task you can use straight away. **Edit this task** opens the New session
-form with the text filled in: replace the parts in [brackets] and start it. **Copy** puts the text
+Every path ends with one task you can use straight away. **Edit this task** opens **New task**
+with the text filled in: replace the parts in [brackets] and start it. **Copy** puts the text
 on your clipboard, **Continue without starting** moves on.
 
 ![The screen "Your first real task" with the work assistant's task in a text box and the buttons "Edit this task", "Continue without starting" and "Copy".](/img/start/first-task.png)
@@ -142,24 +145,24 @@ anything.
 ## 5. Make it regular
 
 A browser task or an assistant task can run on a schedule — for example every Monday — and
-report back. **Give an agent a scheduled task** opens New session in Scheduled mode with a weekly
+report back. **Give an agent a scheduled task** opens New task as a routine with a weekly
 version of the task filled in.
 
-![The screen "Make it regular" with a weekly browser task in a text box, the note "Every run uses your AI account. Start with a weekly schedule and look at the cost after the first runs under Usage & cost", and the button "Give an agent a scheduled task".](/img/start/make-it-regular.png)
+![The screen "Make it regular" with a weekly browser task in a text box, the note that each run uses your AI account, "Runs every Mon at 8:00 your time", the button "Give an agent a scheduled task", and a box "Where to find my answer tomorrow" with the button "Open Routines".](/img/start/make-it-regular.png)
 
 Every run uses your AI account. Start weekly and look at [Usage and cost](/usage) after the first
 runs before you make it more frequent.
 
 ## 6. Answer from anywhere
 
-When an agent needs a decision, it asks you under [Needs you](/needs-you) on Home — so you can
+When an agent needs a decision, it asks you in your [Inbox](/needs-you) — so you can
 leave it working and check in when it suits you. You can also answer from your phone:
 
-- **In your phone's browser**: open your Open AgentHub address; Needs you works the same there.
+- **In your phone's browser**: open your Open AgentHub address; the Inbox works the same there.
 - **In Telegram or Signal** — if your administrator has enabled them. See [Chat](/chat).
 - **In Slack** — Enterprise, if your administrator has enabled it. See [Slack](/slack).
 
-![The screen "Answer from anywhere": when an agent needs a decision, it asks you under Needs you on Home, and you can also answer from your phone. Button "Open Needs you". Note: chat apps such as Telegram or Slack are not set up here; your administrator can enable them; until then, open AgentHub in your phone's browser.](/img/start/answer-from-anywhere.png)
+![The screen "Answer from anywhere": when an agent needs a decision, it asks you in your Inbox, and you can also answer from your phone. Button "Open Inbox". Note: chat apps such as Telegram or Slack are not set up here; your administrator can enable them; until then, open AgentHub in your phone's browser.](/img/start/answer-from-anywhere.png)
 
 The guide tells you whether chat apps are set up on your instance.
 
@@ -167,7 +170,7 @@ The guide tells you whether chat apps are set up on your instance.
 
 Start with one agent. When you want more, a [project](/projects) bundles related sessions, and
 the agents in it can work together as a team: they send each other messages, and they ask you
-under Needs you.
+in the Inbox.
 
 ### A small team for one decision
 
@@ -229,6 +232,6 @@ colleagues is part of the Enterprise edition — see [Sharing](/sharing).
 
 - Pick one outcome, sign in with one account, start one task.
 - Write into the task when the agent should ask you ("ask me before…"), review its work, and use
-  tool approvals for actions you want to check first. Its questions wait for you under Needs you.
+  tool approvals for actions you want to check first. Its questions wait for you in the Inbox.
 - Everything runs on your AI account: demos clean up after two hours, schedules and teams cost
   with every run — check [Usage and cost](/usage) early.
