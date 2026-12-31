@@ -6,8 +6,8 @@ Existing sessions keep their own setting.
 
 ## Choose before starting
 
-In **Give an agent a task**, clear **Auto approve** to review tool requests.
-Check this before enabling **Developer settings → Run as root**. With both options selected,
+On **New task**, under **More options**, clear **Auto approve** to review tool requests.
+Check this before enabling **More options → Run as root**. With both options selected,
 the agent can run commands as root inside its container without waiting for you.
 An unattended task can stall or fail if nobody answers its requests.
 
@@ -24,9 +24,9 @@ field uses the instance default. A duplicate inherits its source session's choic
 
 ## Change a running session
 
-**From the composer** — click **Auto-approve** next to the model in the Workspace composer.
-It asks first, with the warning below (including the root warning for a *Run as root* session);
-**Turn on** confirms, **Cancel** or Esc leaves it off.
+**From the message field** — it shows the setting: **Asks first**, or **Auto-approve on**. Click it to change it.
+Turning it on asks first, with the warning below (including the root warning for a *Run as root* session);
+**Turn on** confirms, **Cancel** or Esc leaves it off. Turning it off does not ask.
 
 **Straight from a prompt** — when the agent asks for permission, the prompt offers
 **Allow everything** next to *Allow* and *Always allow*. It asks the same question first; once
@@ -42,10 +42,6 @@ Switching it on also clears the prompts that are already waiting. Without that t
 keep the agent blocked for the rest of its poll window, because auto approve only
 short-circuits *new* requests.
 
-While it is on, the composer shows **⚠ Auto-approve on** in the warning colour; its tooltip
-repeats the warning. In the Terminal and Shell tabs the same badge sits in the session bar. Click
-it to turn auto approve off without a confirmation step.
-
 Only the session owner can switch it. A Collaborator on a [shared session](/sharing) sees the badge
 while it is on, without the switch; a share link shows neither.
 
@@ -57,6 +53,10 @@ With *Run as root*, the agent may run any command as root inside that container,
 unattended — combine the two only for a container you would have handed over anyway. The
 UI warns when both are on.
 
+Auto approve does not overrule a Claude Code hook of your own or of the project that asks for
+confirmation. The Workspace shows such a prompt with its reason; see
+[When Claude Code asks in its terminal](/questions-approvals#when-claude-code-asks-in-its-terminal).
+
 What does not change: the session's own container is still the boundary. Network policies,
 the unprivileged pod spec, and the per-session secret copies all still apply, so the blast
 radius stays that one container. Auto approve grants nothing outside it.
@@ -66,13 +66,13 @@ A reasonable rule of thumb:
 | Situation | Auto approve |
 | --- | --- |
 | Throwaway container, scratch repo | Fine |
-| Long-running session on a repo you care about | Prefer *Allow (don't ask again)* per tool |
+| Long-running session on a repo you care about | Prefer *Always allow* per tool |
 | `Run as root` enabled | Only if you would hand the container over anyway |
 | Session reachable by a linked Telegram group | Remember everyone in that group could have approved anyway |
 
 ## Related: allow always
 
-**Allow (don't ask again)**, right next to it in the prompt, is the narrower tool. It
+**Always allow**, right next to it in the prompt, is the narrower tool. It
 whitelists that one tool for the rest of the session and keeps prompting for everything
 else. If you find yourself approving the same two tools over and over, that is usually the
 better answer than auto approve.

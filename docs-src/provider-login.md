@@ -6,6 +6,8 @@ later sessions. Signing in to the AgentHub web app is a separate login.
 
 **Edition:** Community · **Who:** every user, for their own provider logins.
 
+You need no provider login for a session on [your own model server](/sessions#own-endpoint).
+
 ## Sign in from the Workspace
 
 For **Claude Code** and **Codex**, the sign-in happens in the Workspace of an Interactive session:
@@ -32,7 +34,7 @@ this way: such a session starts as usual, and the CLI asks you to sign in again.
 ## Sign in from the terminal
 
 Cursor, OpenClaw and OpenCode sign in in the session's terminal. Open the Terminal interface, or
-**⌘ Agent terminal** in the Workspace, and run:
+**Terminal** in the session bar, and run:
 
 | Agent | Login in the session terminal |
 | --- | --- |
@@ -56,7 +58,7 @@ chat.
 
 **Settings → Credentials → Provider logins** lists your stored logins per agent. For each one you
 can **rename** it, **make default** for new sessions, or remove it. When you have more than one
-login for an agent, the **New session** dialog offers an **Account** choice.
+login for an agent, **New task** offers an **Account** choice.
 
 To move a running session to another login, open the **⋯** menu in its session bar and pick it
 under **Account** (owner only, subscription sessions with more than one login). The list shows

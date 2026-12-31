@@ -49,7 +49,7 @@ another name.
 
 ### Add a secret while setting up a session
 
-In **New session**, or when editing a session you own, choose **+ New secret** below
+On **New task** (under **More options**) choose **+ New secret**; when editing a session you own, it is below
 **Project**. Enter the name, choose how to deliver it and enter the masked value.
 For **File in ~/.secrets** the value is the same multi-line field as in Settings, with **Show**
 and **Load from file…** (see [The value of a file secret](#the-value-of-a-file-secret)).
@@ -86,13 +86,13 @@ Selection works on two levels: the project picks, and each session can narrow it
 
 ### For a project
 
-Click the **⚿** (*Secrets*) button on a project in the sidebar. Each secret is either **Not
+Open **⋯ → Project settings** on a project in the sidebar. Under **Secrets**, each secret is either **Not
 allowed** or **Sessions in this project**. Sessions in the project — and the child sessions they
 start in it — receive what is allowed here, including secrets you add to the project later.
 
 ### For a session
 
-In **New session** or **⋯ → Edit session**, go to **General → Secrets**. Secrets the session
+On **New task** and in **⋯ → Edit session**, open **Developer settings**. Secrets the session
 can use appear first, including those selected by its project. The duplicate dialog uses the
 same list.
 
@@ -121,8 +121,10 @@ sessions** can also give a session a secret its project does not select.
 A session started by another session never gets more than its parent holds.
 
 For a scheduled session, changes apply from its next run; a run in progress keeps its variables.
-If the hub refuses a choice (for example a secret outside a limited token's scope), Edit session
-says why and saves nothing.
+If the hub refuses a choice (for example a secret outside a limited token's scope), Edit session stays
+open and says why. The hub checks your changes before it saves them, but it saves the session's settings
+and these levels one after the other. If something else changes in between, the settings can be saved
+without the new levels. After an error, reopen **Edit session** to see what is stored.
 
 To see what a session holds without changing it, open **⋯** in its bottom bar: **Secrets (n)**
 lists each secret with its delivery, where it comes from and whether child sessions get it.
@@ -141,26 +143,49 @@ A restart interrupts a turn in progress, so it asks once more. If recent progres
 saved, it also asks you to confirm. A short message confirms the restart, and the conversation
 continues afterwards. Only a session running interactively is offered the restart. Pausing the session takes a value away at once.
 
-The agent can list what it has with the `secrets_list` tool — names, delivery and location, never
-values.
+The agent can use `secrets_list` to check a secret's name, delivery, location and availability.
+The tool never returns the value. For a variable, `present: true` means the session started
+with that name. If you grant a new variable while the session is running, the agent can see
+the name but must wait for a restart to use it. Changing a value under the same name also
+requires a restart, even if the name is already present. A file can become available without
+a restart.
 
 ## When an agent asks for a secret
 
 An agent that needs a secret it does not have calls `secret_request` with a name, file or variable,
 and what it is for, instead of asking in the chat. You are notified like for a question:
 
-- In the session: *The agent asks for a secret: `NAME`* with **Add it…** and **Refuse**.
+- In the session, directly above the message field: *The agent asks for the secret `NAME`*. Enter the
+  value there and choose **Give it to the agent**, or **Refuse**. From version 1.40; before, the
+  session showed a link to the form.
 - In Settings → Secrets, under *Asked for by your sessions*.
 - In [Slack](/slack), [Telegram or Signal](/chat), as a message with a link to the pre-filled form.
   The value never goes through a chat.
 
-**Add it…** opens the form with the name, delivery and purpose filled in — or the stored secret of
-that name, whose value you can keep. Saving stores the secret and grants it to **the requesting
+What you enter in the session does not go into the conversation. It is stored like any other secret.
+If you already have a secret with that name, it is listed with its description, and **Use the stored
+one** gives it without typing it. A value you type becomes a new secret for this session. To replace a
+stored one wherever it is used, choose it under **Save the new value as**.
+
+In a [shared session](/sharing), a collaborator can enter the value or refuse as well. It is stored
+with the session owner's secrets, for this session only, and the owner sees who entered or refused it,
+and when. If two people answer at once, the first answer counts. A viewer only sees that a secret is waiting.
+
+**Open in Settings**, like the link in a chat message, opens the form with the name, delivery and
+purpose filled in. Both ways store the secret and grant it to **the requesting
 session only**, not to its children or the project. You can widen that later.
+
+The form starts with a new secret. If one is already stored under that name, choose **Use or replace this
+one** to give it as it is, or to replace its value wherever it is used. What you have typed stays in the field.
+
+If the agent stops waiting while your answer is on its way, the page says what is known: your entry may have
+been in the session for a moment, or is still being removed. A stored secret that you chose to replace can keep
+its new value, also in other sessions that use it; the page says so. Who answered earlier requests is in the session's **⋯** menu
+under **Secret requests**.
 
 The agent waits up to 10 minutes by default (at most 30) and then learns only *provided* — with the
 name and where to find it — or *not provided*. It never sees the value through the tool. A file
-appears in the running session; a variable needs a restart, which the page offers.
+appears in the running session; a variable needs a restart, which is offered right after you answer.
 
 In an interactive session you may first see an ordinary tool approval for `secret_request`. A
 session can have at most five open requests.

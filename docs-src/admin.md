@@ -87,7 +87,7 @@ team-login user: **Settings → Users & seats → Hand over data from API-key mo
 and nothing moves because a username happens to match.
 
 1. The target user signs in once, so they appear in the list.
-2. Pause the sessions of the key's user that are still running. The preview names them; a
+2. Close any running session browsers. Pause the sessions of the key's user that are still running. The preview names them; a
    running session blocks the handover.
 3. Choose **From** (the key's user, e.g. `admin`, or `dev` on older installs) and **To**, then
    **Preview**. The preview lists, per kind, what moves: sessions, projects, skills, MCP servers,
@@ -98,8 +98,19 @@ and nothing moves because a username happens to match.
 
 Only the ownership changes in the database happen together, in one transaction. Copying stored
 session data and credentials before them, and setting up scheduled sessions again and removing
-the old copies after them, are separate steps. If one of them is interrupted, run the handover
-again (or open a new preview): it completes what is left.
+the old copies after them, are separate steps. If a step before the change is interrupted, nothing has
+moved: preview and hand over again. If one after it is interrupted, the hub finishes it by itself within about
+30 minutes; opening a new preview finishes it at once.
+
+If a session is being started, paused or changed at that moment, the handover stops without moving
+anything and says how many and which ones. Try again a moment later; if the start of a session was
+interrupted, for example by a restart of the hub, this can take up to five minutes. While the ownership changes, which
+takes about a second even with thousands of sessions, starting or changing any session waits briefly.
+
+If an answer to a secret request is being delivered at that moment, the handover stops too, moves nothing
+and says so. This normally clears within a few minutes; then preview and hand over again.
+
+Run a handover only after an update has finished on all backend replicas.
 
 What you should know:
 
@@ -110,6 +121,11 @@ What you should know:
   stay with the key's user, and a moved session that needs them asks for a new sign-in or secret
   when it starts. The preview does not display credential values; after a hand-over with the tick,
   the user and their agents can use them.
+- **Website sign-ins in the integrated browser** are counted separately under **Stored credentials**.
+  Check the preview before you confirm. With the box ticked, the new owner receives saved website
+  sign-ins for interactive and autonomous sessions. Without it, the hub deletes those sign-ins after
+  the handover and the new owner signs in again. For scheduled sessions the hub always deletes them.
+  If cleanup is pending, the hub retries automatically.
 - **The target's own data wins.** Their API keys, logins and defaults stay as they are. A
   project, skill or MCP server whose name they already use gets a suffix (` (API key)` or
   `-api-key`); the preview lists each rename.

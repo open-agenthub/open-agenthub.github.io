@@ -30,11 +30,12 @@ runs inside the session pod, so the program has to exist in the session image.
 The list shows each entry's kind (`api` or `raw`), a **has secret** tag when it has a stored
 secret, and **shared ·** and the owner's name for entries other users shared with you. You can edit and
 delete only your own entries. Shared entries are read-only, and you cannot see their
-configuration. Deleting an entry does not affect sessions that already use it.
+configuration. When you delete an entry, running
+sessions keep it until they restart, and go without it from then on. Routines go without it from their next run.
 
 ## Attaching servers to a session
 
-In the new-session dialog, open **Developer settings**:
+**MCP servers** is a section of its own on **New task** and in **Edit session**:
 
 - **Saved MCP servers — from your library**: tick the entries this session should get. Each
   one has a tag: **Mine**, **Org** or **Shared**. The list appears only when your library
@@ -48,8 +49,33 @@ The hub merges all three into the session's MCP config. When a name appears twic
 inline `.mcp.json` entry wins over a library entry. That way you can override a saved
 definition for one session.
 
+### For a project
+
+To give every session of a [project](/projects) the same servers, open **⋯ → Project settings** on the project
+in the sidebar and tick them under **MCP servers**. Only entries of your library can be chosen, and only the
+project's owner sees and changes them.
+
+- The sessions get them **at their next start**, in addition to their own. Running sessions keep the servers they
+  started with; the next run of a routine has the new ones.
+- **New task** and **Edit session** list them as **From the project**. If the session has its own server of the same
+  name, that one is used.
+- A server that was deleted, is no longer shared with you or whose secret cannot be read is left out. The session
+  still starts and names it behind **⚠**; the project settings mark it.
+- Taking a server out does not take it from a running session. To cut off access at once, change the credential at
+  the provider.
+- If somebody changed the project in another window, nothing is saved. The dialog then shows the current selection
+  with your own changes on top and marks what changed; check it and save again.
+- A routine created before version 1.40 may have no place for them. It then says so behind **⚠**; create it again.
+
+### Child sessions
+
 Child sessions an agent starts get the same servers as their parent, unless the agent names
-others. A server that was deleted or unshared in the meantime is left out. See
+some of them. It can name only library servers its own session has; any other is refused. A server that
+was deleted or unshared in the meantime is left out.
+
+In its parent's project, a child gets the project's servers like its parent. In another project it gets only those
+of that project's servers its parent had. The rest is named behind **⚠**; the limit ends when you move the
+session to a project yourself. See
 [Built-in tools inside a session](/session-tools).
 
 ## How credentials are handled
@@ -79,7 +105,7 @@ with narrow permissions that you can revoke.
 Admins manage organisation-wide entries under **Settings → Org MCP catalog**, with the same
 form as the personal library. Who can use them:
 
-- **Without an Enterprise licence**: every signed-in user, in the new-session dialog,
+- **Without an Enterprise licence**: every signed-in user, on **New task**,
   tagged **Org**.
 - **With an Enterprise licence**: whoever the admin shares each entry with, using the entry's
   **Sharing** control: everyone, specific users, or groups from your OIDC provider.
@@ -97,7 +123,7 @@ licence lapses or the share is removed.
 
 Two settings narrow what a session may call:
 
-- For autonomous and scheduled sessions, the new-session **Developer settings** section has **Full MCP
+- For autonomous and scheduled sessions, the **Developer settings** section has **Full MCP
   tool names and patterns**, an allow list such as `mcp__docs__search` or `mcp__git__*`.
   Whether a tool outside the list is denied or asked about depends on auto-approve. See
   [Auto approve](/auto-approve).

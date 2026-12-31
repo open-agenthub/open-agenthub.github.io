@@ -10,7 +10,7 @@ is explained in full in [Your first agent, step by step](/first-agent), and
 [First steps in the app](/first-steps) is the reference for the guide itself.
 
 **Edition:** Community. Sharing a project with colleagues and Slack are Enterprise. **Who:** every
-user, once your instance is set up. **Screenshots:** Open AgentHub 1.36.0.
+user, once your instance is set up. **Screenshots:** Open AgentHub 1.40.0.
 
 <Walkthrough>
 
@@ -19,12 +19,12 @@ user, once your instance is set up. **Screenshots:** Open AgentHub 1.36.0.
   title="Choose what you want to get done"
   src="/img/walkthrough/choose-a-goal.png"
   src-dark="/img/walkthrough/choose-a-goal-dark.png"
-  width="954"
-  height="588"
-  alt="The first screen of the getting-started guide, “What would you like to get done first?”, with three cards: Set up a personal work assistant (marked Suggested), Build or improve something, and Get a recurring browser task done. Below them, “Or start from a ready-made task” with the first two task cards, Office and Sales."
+  width="948"
+  height="231"
+  alt="The first screen, “What would you like to get done first?”, with three cards: Set up a personal work assistant (suggested), Build or improve something, and Get a recurring browser task done."
 >
 
-For users without sessions of their own, the guide opens on Home; you can reopen it any time from
+For users without sessions of their own, the guide opens in place of the Inbox; you can reopen it any time from
 **Getting started** in the sidebar. Pick one of three goals — the work assistant is suggested,
 because it needs neither code nor the built-in browser. Words with a dotted underline, such as
 *agent*, show a one-sentence explanation.
@@ -36,14 +36,15 @@ because it needs neither code nor the built-in browser. Words with a dotted unde
   title="Connect your AI account"
   src="/img/walkthrough/connect-your-ai-account.png"
   src-dark="/img/walkthrough/connect-your-ai-account-dark.png"
-  width="964"
-  height="378"
-  alt="The screen “Connect your AI account” with two cards, Claude (marked API key stored) and Codex (OpenAI) (marked Not yet). Each explains signing in with a plan or adding an API key, and shows what you will see in the session. Above the cards: “A ChatGPT plan signs in the Codex agent — it is not the ChatGPT app.”"
+  width="948"
+  height="415"
+  alt="The screen “Connect your AI account” with a card for Claude, marked API key stored, and one for Codex, marked Not yet. Each explains the sign-in with a plan and with an API key."
 >
 
 Agents run on your Open AgentHub server with **your own** AI account. Choose one: a Claude plan
 (Pro, Max or Team), a ChatGPT plan (Plus, Pro or Team) for the Codex agent — it is not the
-ChatGPT app — or an API key, paid per use. You sign in when your first session opens.
+ChatGPT app — or an API key, paid per use. You sign in when your first session opens. A model server in
+your own network works too: see [Your own model server](/sessions#own-endpoint).
 
 </WalkthroughStep>
 
@@ -51,9 +52,10 @@ ChatGPT app — or an API key, paid per use. You sign in when your first session
   id="try-a-demo"
   title="Try a demo — and see what it costs first"
   src="/img/walkthrough/demo-confirm.png"
-  width="824"
-  height="418"
-  alt="The demo confirmation: “The demo uses your AI account. You sign in to your plan when it opens; it then counts against your plan’s usage limits. It deletes itself two hours after its last activity.” Below it a choice between Claude and Codex (OpenAI), the checkbox “Let the demo act without asking”, and the buttons Start demo and Cancel."
+  src-dark="/img/walkthrough/demo-confirm-dark.png"
+  width="948"
+  height="366"
+  alt="The confirmation before a demo starts: it uses your AI account, is billed per use to your API key and deletes itself two hours after its last activity. Below, the choice Let the demo act without asking and the buttons Start demo and Cancel."
 >
 
 The work-assistant path offers a short demo; the browser demo is available only if the
@@ -66,14 +68,15 @@ Each demo deletes itself two hours after its last activity.
 
 <WalkthroughStep
   id="needs-you"
-  title="Answer the agent under Needs you"
+  title="Answer the agent in your Inbox"
   src="/img/walkthrough/needs-you.png"
-  width="1192"
-  height="530"
-  alt="Home with the Needs you panel: a decision card from Demo · Assistant asks “Which of these do you want first?” with three answers — A short research summary, A draft e-mail, A weekly to-do list — and a field to type your own answer. A bar at the top says the demo agent is starting and offers Back to the guide."
+  src-dark="/img/walkthrough/needs-you-dark.png"
+  width="904"
+  height="333"
+  alt="The Inbox with the headline “One agent needs an answer” and a card from Demo · Assistant: “Which of these do you want first?” with three answers — A short research summary, A draft e-mail, A weekly to-do list — and a field to answer in your own words."
 >
 
-The demo assistant asks you one question. It appears under [Needs you](/needs-you) on Home: click
+The demo assistant asks you one question. It appears in your [Inbox](/needs-you): click
 an answer or type your own, and the agent carries on.
 
 </WalkthroughStep>
@@ -83,12 +86,12 @@ an answer or type your own, and the agent carries on.
   title="Give an agent its first real task"
   src="/img/walkthrough/first-task.png"
   src-dark="/img/walkthrough/first-task-dark.png"
-  width="984"
-  height="368"
+  width="948"
+  height="396"
   alt="The screen “Your first real task”: the work assistant’s task in a text box, the buttons Edit this task, Continue without starting and Copy, and below it one row of a result table — option, cost, fit and source — marked example."
 >
 
-Every path ends with one task. **Edit this task** opens New session with the text filled in:
+Every path ends with one task. **Edit this task** opens New task with the text filled in:
 replace the parts in [brackets] and start it. The example row below shows the kind of result
 you ask for.
 
@@ -98,9 +101,10 @@ you ask for.
   id="ready-made-task"
   title="Or start from a ready-made task"
   src="/img/walkthrough/ready-made-task.png"
-  width="954"
-  height="750"
-  alt="“Or start from a ready-made task” with four cards: Office, Sales, Research and Personal. On the Personal card, Keep an eye on a price, “Run on weekdays at 8:00 your time” is ticked; the note below says it runs on weekdays at 8:00 your time (9:00 after the clocks change), Mon–Fri at 07:00 UTC, and that scheduled runs work unattended."
+  src-dark="/img/walkthrough/ready-made-task-dark.png"
+  width="948"
+  height="675"
+  alt="“Or start from a ready-made task” with four cards: Office, Sales, Research and Personal. On the Personal card, Keep an eye on a price, “Run on weekdays at 8:00 your time” is ticked; the note below says that scheduled runs work unattended and that auto approve is on by default here."
 >
 
 The first screen also offers four tasks by job: a morning briefing (office), possible customers
@@ -115,15 +119,15 @@ usage charges.
   title="Make it regular"
   src="/img/walkthrough/make-it-regular.png"
   src-dark="/img/walkthrough/make-it-regular-dark.png"
-  width="994"
-  height="568"
-  alt="The screen “Make it regular”: a weekday-morning summary task in a text box, the cost note, the schedule note “Runs on weekdays at 8:00 your time (9:00 after the clocks change). In UTC: Mon–Fri at 07:00 UTC”, the button Give an agent a scheduled task, and a box “Where to find my answer tomorrow” with the button Open Home."
+  width="948"
+  height="538"
+  alt="The screen “Make it regular”: a weekday-morning summary task in a text box, the cost note, “Runs on weekdays at 8:00 your time”, the button Give an agent a scheduled task, and a box “Where to find my answer tomorrow” with the button Open Routines."
 >
 
-A scheduled task is set to run unattended; open its session from Home, by the task's title, to
+A scheduled task is set to run unattended; open it under **Routines**, by the task's title, to
 check the result. The guide now keeps weekday tasks at 8:00 in your browser’s time zone.
-The pictures show the earlier UTC preview. You can [change the zone](/sessions#scheduled-sessions)
-in New session or Edit session. Whether Open AgentHub's tool-approval requests
+You can [change the zone](/sessions#scheduled-sessions)
+in New task or Edit session. Whether Open AgentHub's tool-approval requests
 are approved automatically follows [Auto approve](/auto-approve); the agent's own checks and MCP
 restrictions still apply, and task instructions are not a technical restriction — so start with
 one manual run and check [Usage and cost](/usage).
@@ -135,12 +139,12 @@ one manual run and check [Usage and cost](/usage).
   title="Answer from anywhere"
   src="/img/walkthrough/answer-from-anywhere.png"
   src-dark="/img/walkthrough/answer-from-anywhere-dark.png"
-  width="944"
-  height="178"
-  alt="The screen “Answer from anywhere”: when an agent needs a decision, it asks you under Needs you on Home, and you can also answer from your phone. The button Open Needs you and the note that chat apps such as Telegram or Slack are not set up on this instance."
+  width="948"
+  height="179"
+  alt="The screen “Answer from anywhere”: when an agent needs a decision, it asks you in your Inbox, and you can also answer from your phone. The button Open Inbox and the note that chat apps such as Telegram or Slack are not set up here."
 >
 
-When an agent sends a decision request to Open AgentHub, it appears under Needs you — open your
+When an agent sends a decision request to Open AgentHub, it appears in your Inbox — open your
 Open AgentHub address in your phone's browser to answer on the go. [Telegram and Signal](/chat) or [Slack](/slack)
 (Enterprise) work too if your administrator has enabled them; the guide tells you whether they
 are set up.
@@ -152,8 +156,8 @@ are set up.
   title="Later: a team of agents"
   src="/img/walkthrough/team.png"
   src-dark="/img/walkthrough/team-dark.png"
-  width="944"
-  height="528"
+  width="948"
+  height="571"
   alt="The screen “Later: a team of agents”: an example org chart, marked example roles, for preparing a well-reasoned product decision — a Lead who writes a one-page decision, with Research and Reviewer below. Under it the button Copy the lead’s instructions, and the note that sharing a project with colleagues is part of the Enterprise edition."
 >
 
@@ -172,5 +176,5 @@ on your AI account, so grow step by step and check [Usage and cost](/usage).
 - [Your first agent, step by step](/first-agent) — the same journey in full, with every task text.
 - [First steps in the app](/first-steps) — when the guide opens, ready-made tasks, schedules and
   demos in detail.
-- [Needs you](/needs-you) and [Usage and cost](/usage) — where questions wait and what your
+- [The Inbox](/needs-you) and [Usage and cost](/usage) — where questions wait and what your
   agents cost.

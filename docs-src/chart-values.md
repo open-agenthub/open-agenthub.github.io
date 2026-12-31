@@ -118,6 +118,7 @@ but cannot be resumed and have no history.
 | `s3.publicUrl` | empty | Leave empty to stream browser uploads and downloads through the API. |
 | `agent.storageEgress.cidrs` | `[]` | Destination networks for external storage reached **by DNS name on a port other than 80 or 443**. |
 | `agent.extraEgressPorts` | `[]` | Extra TCP ports session pods may reach, to **any** destination. Ports 53, 80, 443 and 22 are always open. |
+| `agent.modelEndpoints` | `[]` | Model servers inside the cluster that sessions with [Own endpoint](/sessions#own-endpoint) may reach: `namespace`, `podLabels` and `ports`. Use the container port, not the port of the Service. |
 | `trustedCa.pem` | empty | Inline PEM CA bundle for the backend and all session workloads. Use it alone or leave it empty to reference existing maps. See [Your organisation’s CA](/trusted-ca). |
 | `agent.trustedCaConfigMap` | empty | ConfigMap in the sessions namespace with your organisation's PEM CA bundle under `ca.crt`. Trust is configured for the agent container, the repository clone, helper containers and the integrated browser, in addition to the public roots of `agent.gitCloneImage`; images or tools that ignore these settings are not covered. See [Your organisation's CA](/trusted-ca). Applies when a session pod, browser or helper starts. |
 
@@ -166,6 +167,8 @@ The API key, rotation and GitOps setup are described in [Upgrading](/upgrading#i
 | --- | --- | --- |
 | `browser.enabled` | `true` | The integrated browser ([Browser](/browser)). |
 | `browser.previewPorts` | `[3000, 4173, 5173, 8000, 8080]` | Ports on the session's own pod the browser may open. `[]` disables it. See [Preview](/preview). |
+| `browser.scheduled.enabled` | `true` | Owners may allow the browser in their [routines](/browser#routines). |
+| `browser.scheduled.maxRunning` | `5` | Routine runs that may have a browser at the same time, for the whole instance. |
 | `mcp.enabled` | `false` | Remote MCP endpoint at `/mcp` for external clients. See [MCP](/mcp). |
 | `mcp.publicUrl` | empty | External HTTPS origin of that endpoint. Empty means it is derived from `ingress.host`. |
 | `sharing.userSuggestionsEnabled` | `true` | Enterprise. The share dialog suggests users after two typed characters. `false` allows only an exact username or email. |

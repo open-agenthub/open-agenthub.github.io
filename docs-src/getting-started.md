@@ -238,8 +238,8 @@ OAuth instead; see [Git integrations](/git).
 
 ### 4. Start a session
 
-Pick an agent (Claude Code, Codex, Cursor, OpenClaw, or OpenCode), the billing mode (subscription or API
-key), and a session mode:
+Pick an agent (Claude Code, Codex, Cursor, OpenClaw, or OpenCode), the billing (subscription, API
+key, or [your own model server](/sessions#own-endpoint) for Claude Code, Codex and OpenCode), and a session mode:
 
 | Mode | What it does |
 | --- | --- |
@@ -253,7 +253,7 @@ See [Provider login](/provider-login) for sign-in cards, terminal commands and s
 
 The home screen's **Shared with me** section lists direct, inherited and project-shared
 sessions with owner, role, status and, for a project share, the project; Viewer questions do
-not increase “Needs you”.
+not raise the number next to **Inbox**.
 
 ### 5. Connect an external MCP client (optional)
 

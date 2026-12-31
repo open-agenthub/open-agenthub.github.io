@@ -8,12 +8,17 @@ is a reference for the **PERSONAL** tabs; most link to a page of their own. Admi
 **Edition:** Community (Slack notifications: Enterprise) · **Who:** every signed-in user
 
 Each tab has its own address, such as `https://hub.example.com/settings/tokens`, so you can
-bookmark or share a link to it.
+bookmark or share a link to it. On a phone you choose the page from a list at the top.
+
+## Connections
+
+The first page shows the state of your accounts, tools and chat apps and leads to the page that holds
+each of them. See [Connections](/connections).
 
 ## Profile
 
-Open it from your name and avatar at the bottom left of the sidebar (or the avatar on the
-collapsed sidebar). **⚙** next to it opens Settings, **Sign out** signs you out.
+Open it from your name at the bottom left of the sidebar (or the avatar on the collapsed sidebar);
+**Sign out** is in the same menu. The button next to your name opens Settings.
 
 Your display name, email and the username you are **Signed in as**, with **Sign out**. **About**
 shows the running Open AgentHub version, with links to the source and the documentation.
@@ -69,7 +74,7 @@ Choose the **Preferred interface** for your sessions and the new-session dialog:
 Click **Save preference**. The choice is stored in this browser only, so another browser or device
 starts with Workspace again.
 
-## Connected accounts
+## Git accounts {#connected-accounts}
 
 Connect your GitHub, GitLab or Forgejo account, so sessions can clone and push without a personal access
 token. The tab only appears when the operator has configured a git provider. See [Git](/git).

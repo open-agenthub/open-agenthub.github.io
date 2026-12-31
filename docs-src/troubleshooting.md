@@ -167,7 +167,7 @@ after a minute, or reloading the page, starts a new connection.
 
 This happened on 1.0.0-rc.1, where a Workspace session could lack a terminal. Since 1.1.0,
 Claude Code and Codex show a sign-in card in the Workspace, and every agent can sign in through
-**⌘ Agent terminal**. Update to a current release; see [Provider login](/provider-login).
+**Terminal** in the session bar. Update to a current release; see [Provider login](/provider-login).
 
 ## Local continuation and MCP
 

@@ -51,7 +51,7 @@ with the agent's reason below it. Your choices:
 | Button | Effect |
 | --- | --- |
 | **Allow** | Opens the port for this session |
-| **Allow (don't ask again)** | Opens it, and later requests for the same direction, port and protocol in this session are approved without asking |
+| **Always allow** | Opens it, and later requests for the same direction, port and protocol in this session are approved without asking |
 | **Allow everything** | Opens it and turns on [auto approve](/auto-approve) for the session |
 | **Deny** | Keeps it closed; the agent is told you denied it |
 

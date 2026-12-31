@@ -2,7 +2,7 @@
 
 A session is one coding agent working in its own pod in your cluster, with its own workspace,
 network policy and credentials. This page covers creating a session, the choices in the
-**New session** dialog, and what you can change while it runs.
+**New task** page, and what you can change while it runs.
 
 **Edition:** Community · **Who:** the session owner. People a session is
 [shared](/sharing) with (Enterprise) can watch or type, but cannot change its settings.
@@ -17,10 +17,14 @@ network policy and credentials. This page covers creating a session, the choices
 
 ## Scheduled sessions
 
-In **New session**, choose **Scheduled** and enter a five-field cron expression under
-**Schedule (cron)**. **Time zone** starts with your browser’s zone. Type a city to search,
-then select an IANA name such as `Europe/Berlin`. Check **Next run** before starting.
-For example, `0 8 * * 1-5` is scheduled for 08:00 Monday through Friday in Berlin, both in
+A scheduled session is called a **routine** in the web app. **Routines** in the sidebar lists yours;
+**New routine** creates one. You can also choose **As a routine** on [New task](#the-new-session-dialog).
+
+Pick how often it **repeats** (every day, Monday to Friday, one day of the week, the first of the
+month) and the **time**. For anything else choose **Other (cron expression)** and enter a five-field
+expression. A routine cannot be saved without a time. **Time zone** starts with your browser’s zone. Type a city to search,
+then select an IANA name such as `Europe/Berlin`. Check **Next run** before saving.
+For example, Monday to Friday at 08:00 (`0 8 * * 1-5`) is scheduled for 08:00 Monday through Friday in Berlin, both in
 summer and in winter. Viewers in another time zone also see their local time.
 
 The owner can change either field in **Edit session**. The zone stays with the session
@@ -29,6 +33,11 @@ check **Next run** before saving. To move an
 older 07:00 UTC task to 08:00 Berlin time, change **both** the hour and the zone. Changes
 apply to future runs. To change the agent, billing, policy, system prompt or runtime settings,
 [duplicate the session](#duplicate-a-session) with the new values and delete the old one.
+
+### Browser
+
+A routine can use the [integrated browser](/browser) if you turn on **Let this routine use the browser**. Every run
+then starts with a new browser that is signed out everywhere. See [Routines in the browser](/browser#routines).
 
 ### The task of a scheduled session
 
@@ -64,50 +73,115 @@ Choose the agent per session: **Claude** (Claude Code), **Codex**, **Cursor**, *
 **OpenCode**. An administrator can restrict which agents are offered (Enterprise, see
 [Administration](/admin)).
 
-**Billing** is independent of the agent and of the mode:
+**Billing** is independent of the agent and of the mode. **New task** and a new routine start with
+**Subscription**. Only if an API key and no subscription sign-in is stored for the chosen agent, they
+start with **API key**. What you choose yourself stays. The line next to **Start task** names the
+billing; check it before you start, because a key costs money per use. A stored key or sign-in is not
+tried at this point.
+
+The task starts with the agent and billing shown when you click **Start task**. If your hub does not
+allow that agent, nothing is started and the page says so.
+
 
 - **Subscription** uses your provider login. See [Provider login](/provider-login) for signing in
   and for choosing among several stored accounts.
 - **API key** uses a key stored under **Settings → Credentials**. Only that key is given to the
   agent process. For OpenClaw you also pick which stored key it uses.
 - **Own endpoint** points Claude, Codex or OpenCode at a self-hosted model server: enter the
-  endpoint URL and the model name. The dialog names the protocol the agent expects. Cursor and
-  OpenClaw cannot use an own endpoint.
+  endpoint URL and the model name. See [Your own model server](#own-endpoint).
 
 Below billing, **Model** sets the model the session starts on and lists the models the chosen
 account offers. See [Choosing a model](/models).
+
+### Your own model server {#own-endpoint}
+
+A session does not need a cloud provider: Claude Code, Codex and OpenCode can use a model that runs in
+your own network. Cursor and OpenClaw cannot. The server must offer the API that the agent speaks:
+
+| Agent | API of the model server |
+| --- | --- |
+| Claude Code | Anthropic Messages, `/v1/messages` |
+| Codex | OpenAI Responses, `/v1/responses` |
+| OpenCode | OpenAI Chat Completions, `/v1/chat/completions` |
+
+- **Key:** only if your server asks for one. Store it under **Settings → Credentials** as
+  **Custom endpoint API key**.
+- **Network:** sessions reach servers on ports 80 and 443. For a model server inside the cluster, or on
+  another port, an administrator opens the way with the chart values `agent.modelEndpoints` or
+  `agent.extraEgressPorts`.
+- **No public address needed:** you can open AgentHub under an internal address or through a VPN.
+  Telegram and Slack (Enterprise) need only outgoing connections. Their messages do pass through those
+  services.
+- **Not tested:** an installation without any internet access. The installation downloads images, and
+  agents can make network requests of their own.
 
 ::: warning Credentials are visible to the agent
 Whatever credential a session gets is readable by the agent and the tools it runs. Run only
 repositories and prompts you trust while credentials are present.
 :::
 
-## The New session dialog
+## New task {#the-new-session-dialog}
 
-In **New session** and **Edit session**, use **General** for the session name, task,
-agent and model, project, secrets and schedule where available. To clone a repository,
-choose a branch or adjust tool access and resources, expand **Developer settings**.
+**New task** in the sidebar opens the page on which you describe what should get done. A task starts
+a session.
 
-With a connected Git provider, Developer settings starts open. Otherwise it starts closed.
-Open or close it to remember your choice for both dialogs on this account in this browser.
-Closing the section keeps your entries. If a field such as the CPU limit or extra tools
-configuration fails validation, the section opens and focuses the field. This leaves your
-saved preference unchanged.
+1. **Describe it** the way you would to a colleague. Leave it empty to start a session and write in
+   the chat. Below it you can open the **System prompt**, for standing rules.
+2. **Name** the session if you like, and choose a [project](/projects); the **?** next to it says what a project is. Without a name it takes the
+   first words of the task.
+3. **Agent, billing and model**: see [Agent and billing](#agent-and-billing).
+4. **When**: **Now**, or **As a routine** for a [schedule](#scheduled-sessions). A routine has no
+   [browser](/browser): it can read pages that need no sign-in, but it cannot click, type or sign in.
+5. **Tell the agent to ask before it** sends or submits something, pushes to a repository, spends money
+   or deletes something. All four start ticked.
+6. **MCP servers**: tools and data the agent can use besides its own, see
+   [MCP servers](/mcp-servers). Those of the project are listed here too.
+7. **Developer settings**: the [secrets](/secrets) the session gets, repositories with their branch, and
+   **Git access**. **Connect Git accounts and servers** opens
+   [Settings → Connections](/connections) in a new tab; when you come back, your text is still there
+   and a new account is in the list.
+8. **Start task**. The line next to the button repeats when it runs, whether tools are approved
+   automatically, how many rules are ticked and which account it uses; each part takes you to its setting.
+
+What you have written stays when you look at another page, until you start the task or cancel it. Reloading
+the browser clears it.
+
+**Or start from an example** fills in a text with parts in [brackets]. Replace them: a routine is not
+saved while one is left, and a task that starts now asks you once.
+
+::: warning The rules are instructions, not a lock
+They are added to the agent's instructions; **Adds to the instructions** shows the exact words.
+Nothing technical stops the agent. To check tool calls before they run, turn off
+[Auto approve](/auto-approve). In a routine nobody can answer, so there the agent is told to leave
+such steps out and report them. The rules of a routine are fixed once it is saved.
+:::
+
+If the task and a rule contradict each other, for example "send it to the team", the page points it
+out. It knows a few English and German words and can miss a wording.
+
+**More options** at the end of the page has the other settings; in **Edit session** they
+are under **General**. **Developer settings** starts open with a connected Git provider, otherwise closed.
+Open or close it to remember your choice on this account in this browser. Closing the section keeps your
+entries, and it says how many repositories and secrets are chosen. If a field in a closed section fails
+validation, the section opens and focuses the field.
 
 Scheduled sessions have fewer editable settings. You can still find automatic runtime
 image updates under **Developer settings**.
 
 | Field | Notes |
 | --- | --- |
-| **Title**, **Description** | The description tells the other agents of the project what this one is for. |
-| **Interface** | **Workspace** (conversation view) or **Terminal** (the agent's own console). The default comes from **Settings → Interface**. |
-| **Task** | Required for Autonomous and Scheduled; an optional first message for an Interactive Workspace session. |
+| **Session name**, **Description** | An empty name becomes the first words of the task. In **Edit session** the name is called **Title**. The description tells the other agents of the project what this one is for. |
+| **Work on its own** | The agent works without waiting for you, and the session ends when the task is done (an **Autonomous** session). |
+| **Agent** and **billing** | See [Agent and billing](#agent-and-billing). |
+| **Interface** | What the session opens with: the conversation or the agent's own terminal. The default comes from **Settings → Interface**. |
 | **System prompt** | Standing rules appended to the agent's own instructions in Interactive and Autonomous sessions, including OpenClaw, after a short note on the [built-in tools](/session-tools#what-agents-know-about-agenthub) this session has. |
 | **Project** | Puts the session in a [project](/projects); **New project…** creates one on the spot. |
-| **Secrets** | Which stored [secrets](/secrets) this session receives. |
-| **Repositories** | One or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
-| **Auto-delete** | Delete the session on its own after a number of hours or days, counted from its start or from its last activity. |
-| **Developer settings** | Tool policy, [MCP servers](/mcp-servers), container image, resources, **Run as root**. |
+| **MCP servers** | Extra tools for the agent, see [MCP servers](/mcp-servers). |
+| **Secrets** | Under **Developer settings**: which stored [secrets](/secrets) this session receives. |
+| **Repositories** | Under **Developer settings**: one or more repositories to clone into the workspace, and which [git tokens](/git) the session gets. |
+| **Auto-delete** | Delete the session on its own after a number of hours or days, counted from its start or from its last activity. See [Sessions that delete themselves](#sessions-that-delete-themselves). |
+| **Allowed tools and commands** | Under **Developer settings**, for tasks that work on their own: the [tool policy](#tool-policy-for-unattended-sessions). |
+| **Container image**, resources, **Run as root** | Under **More options**. |
 | **Auto approve** | New sessions run tools without asking by default. Clear this before starting to review requests. |
 
 ### Tool policy for unattended sessions
@@ -165,6 +239,8 @@ Open **Edit session** from the session list or from the **⋯** menu in the sess
 - Repositories, git tokens, MCP servers and secret grants can be changed as well; the dialog says
   when a change needs a restart.
 
+### Pause and Resume
+
 **Pause** stops the session. **Resume** starts it again from the saved conversation.
 From **1.39.6**, the hub requests a conversation save and checks it before stopping
 where the running runtime supports it. Sessions started before the upgrade keep
@@ -188,7 +264,7 @@ before pausing.
 
 ### Check the conversation before restarting
 
-Before you pause, update or restart a session you have used for a long time, look for the **⚠ Session problems** indicator at the message field. The session owner sees it, in Community and Enterprise, and only when there is something to report.
+Before you pause, update or restart a session you have used for a long time, look for the **⚠** indicator in the bottom bar. The session owner sees it, in Community and Enterprise, and only when there is something to report.
 
 - **State not saved**: the runtime is holding back the conversation save. A restart now would continue from the last successful save, and later messages would be missing. If a sign-in is open, finish or cancel it and wait for the warning to clear.
   **Up to 1.39.4** ordinary text about a sign-in could cause this, and the warning could then stay for good. In that case first bring everything that matters to a safe place (see below), then update. Sessions started or restarted on **1.39.5 or later** no longer have this problem in the tested cases.
@@ -218,7 +294,7 @@ a new conversation in the same workspace: the files stay, the chat history does 
 After an upgrade, sessions started from an older runtime image are marked **outdated image**.
 From **1.39.6**, the session owner in Community or Enterprise can open the session
 and choose **⋯ → Update now**. Before the first restart after an upgrade, check
-**⚠ Session problems**. If it says **State not saved**, first
+**⚠**. If it says **State not saved**, first
 save important work in [Files](/files), push commits to your remote repository or
 save skills in the [skill library](/skills). Open them there to check they arrived.
 
@@ -231,9 +307,12 @@ Once confirmed, a running session restarts on its own with the new image.
 You can reload while **Updating…** is shown. A paused session stays paused and
 uses the new image when you select **Resume**.
 
-If startup fails, read the reason beside **Resume**. Open **View startup failure details**
+If the cluster does not create the session, it says **Failed** with the reason instead of staying at
+"starting"; if the hub was interrupted, this can take a little over five minutes.
+
+If startup fails, read the reason beside **Resume**. Open **View failure details**
 for the full message, correct the problem and select **Resume**. After any resume,
-open **⚠ Session problems** if it appears. It warns you when the restored save is
+open **⚠** if it appears. It warns you when the restored save is
 more than five minutes older than the last recorded activity. Check the conversation
 before asking the agent to repeat work.
 
@@ -245,14 +324,30 @@ Otherwise the session keeps running. Sessions with a custom image keep that imag
 
 ## Sessions that delete themselves
 
-**Auto-delete** removes a session after the time you set, counted **after start** or **after last
-activity** (opening it, typing or sending it a message restarts the countdown). The remaining time
-is shown wherever the session is listed. The minimum is five minutes and the maximum 365 days.
-Deleting a session also deletes its stored state and files.
+Sessions can clean up after themselves: set a time under **Auto-delete**, and a session is deleted once
+it has not been used for that long. As long as its agent is working, it stays, even if the work takes
+longer than the time you set. If you need a fixed end instead, choose **after start**, and the session is
+deleted at that time in any case.
+
+- Opening the session, typing or sending it a message restarts the countdown.
+- A paused session has no running agent, so its time runs on.
+- When the agent asks you something, the time starts again with the question. Your answer restarts it too.
+- An agent that has made no progress for 24 hours no longer counts as working.
+- OpenClaw and Cursor do not report when they work. For them, output of the agent counts instead.
+- Sessions that were already running before the update to 1.40.0 get this protection after their next
+  restart.
+
+**All sessions**, the **⋯** menu of an open session and the **Auto-delete** card in **Edit session** show
+the time that is left, for example *Deletes in 2 d 23 h (3 days after the last activity)*. The sidebar shows
+*Deletes in …* only when less than a day and less than a quarter of the set time is left.
+
+The minimum is five minutes and the maximum 365 days. Deleting a session also deletes its stored state
+and files.
 
 ## When a session cannot start
 
-The session list marks a session that cannot start. In the Workspace, the **⚠** indicator in the
+The session list marks it with **Cannot start** while Open AgentHub still tries, and with **Failed ·
+open for details** once it has failed. In the Workspace, the **⚠** indicator in the
 bottom bar shows why, in plain words: a failed clone
 (naming the repository), an image that cannot be pulled, a pod that cannot be scheduled, a refused
 resource request, or the agent's own last output when it exits with an error (for example an
@@ -278,7 +373,9 @@ list shows **Restarting**, and the Workspace shows *Restarting after an interrup
   - Sessions you paused.
   - Sessions that finished or failed by themselves, for example an agent that crashed, was killed
     or exited with an error.
-  - Sessions that ran out of memory: raise the memory limit and resume them.
+  - Sessions that ran out of memory: select **Change memory limit** beside **Resume**, save a higher
+    limit, then select **Resume**. Only the owner can do this. If the session already has the most
+    the hub allows, the page says so instead; then an administrator has to raise that maximum.
   - Sessions in the middle of an agent switch: that switch finishes or rolls back on its own.
 - **Retries:** if a restart does not succeed, the hub tries again with growing waits, five times
   in total. After that, or right away when the hub refuses the start (a usage limit is reached, the
