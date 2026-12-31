@@ -19,6 +19,26 @@ session's list; viewers of a [shared](/sharing) session (Enterprise) only read i
 Changing the model in **Edit session** takes effect at the session's next start. To change it in
 the middle of a conversation, use the **Model** button of the running session (below).
 
+## Which model is answering?
+
+The model beside the message field follows the latest model reported by the main conversation.
+Open the picker or hover over the model to see **CLI default** when you left the choice empty.
+If the agent reports a different model from your choice, the button shows the reported model
+and the picker also shows what you selected. A model can appear by its name in your account’s
+list or by its exact id.
+
+After a start, resume or account change, the button shows your chosen model or **CLI default**
+until the agent reports a model. A confirmed live switch appears immediately. After a change
+in the terminal, such as `/model`, check again after the next answer. Subagent models do not
+change this display.
+
+Claude Code, Codex, OpenCode and OpenClaw can report a model. Cursor and older runtimes may
+only show your choice or **CLI default**. The report tells you what the agent recorded.
+It cannot verify how an endpoint routed the request.
+
+This works in Community and Enterprise. Owners and collaborators can switch models where
+the session supports it. Viewers can read the model.
+
 ## Switching the model of a running session
 
 The Workspace composer shows the model the session runs on (**CLI default** until one was chosen),
