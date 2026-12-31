@@ -147,10 +147,13 @@ does not match the reviewed handover”, the hub may have mistaken startup
 instructions for your message. This can happen on 1.41.0 even when you have
 no project instructions. The original agent has already stopped.
 
-In either edition, ask the administrator to update the hub and keep the target
-pod running. The session owner can then select **Retry** on the held switch.
-The hub checks the original handover on the same target. Keep your queued
-messages in place and avoid submitting the handover again. If the first user
+Do not delete or pause the session. In either edition, ask your administrator
+to update AgentHub and keep the target pod running. As the session owner,
+press **Retry** on the held switch. AgentHub checks the same handover on the
+existing target and delivers your queued message once. You do not need to
+send it again.
+
+If the first user
 turn really differs or the target is gone, leave the switch held and ask the
 administrator to investigate.
 
