@@ -45,10 +45,15 @@ JPEG, PNG or PDF. Use the Files pane for other formats such as ZIP archives.
 Chat uploads count towards the same session quota. If the bot reports a failed
 delivery, check Files before resending. A file may already have arrived.
 
-Composer attachments are sent with your next message, so the agent sees them as part of the turn.
-In the terminal, Claude Code, Codex, OpenCode and OpenClaw turn the pasted path into an image of
-their own. Not tested: image paste and video upload with Cursor. In a plain shell tab, Ctrl+V
-pastes text only.
+In Community and Enterprise, if you can attach files in the Workspace composer, you can
+press **Send** without typing a message. Wait for the files to appear in the conversation.
+If the Workspace cannot confirm the handover, it keeps your draft and files. Check the
+conversation and the agent terminal before retrying. A file may still be in the input box.
+Cursor gives AgentHub no such confirmation, so check the terminal there.
+
+A terminal agent may receive an image or its path, depending on the CLI and model.
+Image paste and video upload with Cursor have not been verified. In a plain shell tab,
+Ctrl+V pastes text only.
 
 Any file with a safe name can be uploaded — archives, source files, extensionless files. Files
 without a known preview type are stored as opaque downloads; their content is never guessed into
