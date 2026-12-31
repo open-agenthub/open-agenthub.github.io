@@ -53,7 +53,8 @@ and save. This leaves [Telegram](/chat) unchanged.
 
 - **Reply in the thread**: the text is typed into the session's terminal. A "working…"
   message stays up until the session's next update. To answer a
-  [decision](/needs-you#in-telegram-and-slack), use its buttons.
+  [decision](/needs-you#in-telegram-and-slack), use its buttons. For a terminal question,
+  see [Answer a question from chat](/chat#answer-a-question-from-chat).
 - **`!status`** in the thread: the hub answers with the phase, any pending question or
   permission, and the session link. Nothing is typed into the session.
 - **Permission prompts**: three buttons, **Allow**, **Allow (don't ask again)** and **Deny**.
