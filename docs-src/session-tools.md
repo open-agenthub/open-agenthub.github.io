@@ -24,6 +24,10 @@ All five packaged runtimes include `agenthub_files`, `agenthub_network`, `agenth
 If the built-in tools in Cursor report a connection failure, update the session runtime
 and try again. AgentHub's own servers need no approval. Approve a server only if you
 know where it comes from.
+
+Cursor also reads `.cursor/mcp.json` in your repository. An entry there with one of the names above takes the place
+of AgentHub's server, and Cursor asks before it loads it. Rename the entry in your file, then restart the session.
+
 OpenClaw got `agenthub_sessions` and `agenthub_browser` with
 [#439](https://github.com/open-agenthub/open-agenthub/issues/439); an OpenClaw session started
 from an older runtime image has neither of the two. OpenClaw lists them under `openclaw mcp list`
