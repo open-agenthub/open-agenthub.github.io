@@ -140,6 +140,23 @@ The session keeps one visible conversation with provider boundaries. Combined hi
 retention limits and explicit omission notes; see [Handover preview](/handover-preview#conversation-history).
 Completed execution usage is shown separately by provider/account where available.
 
+### Codex reports a different first turn
+
+If a switch from Claude to Codex stops with “The target's first native user turn
+does not match the reviewed handover”, the hub may have mistaken startup
+instructions for your message. This can happen from 1.29.0 up to 1.41.0, even when you have
+no project instructions. The original agent has already stopped.
+
+Do not delete or pause the session. In either edition, ask your administrator
+to update AgentHub and keep the target pod running. As the session owner,
+press **Retry** on the held switch. AgentHub checks the same handover on the
+existing target and then delivers your queued message. You do not need to
+send it again.
+
+If the first user
+turn really differs or the target is gone, leave the switch held and ask the
+administrator to investigate.
+
 ## Resume after a completed switch
 
 From **1.21.1**, resuming a completed switch requires the saved native conversation for

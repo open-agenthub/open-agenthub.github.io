@@ -19,9 +19,16 @@ agent in a session, acting for the session owner
 | `agenthub_browser` | The integrated browser | [Browser](/browser) |
 | `skill-library` | The shared, versioned skill library | [Skills](/skills) |
 
-Not every runtime image ships every server: `agenthub_files`, `agenthub_network`,
-`agenthub_sessions` and `skill-library` are in all five; `agenthub_browser` is in all of them
-except Cursor's. OpenClaw got `agenthub_sessions` and `agenthub_browser` with
+All five packaged runtimes include `agenthub_files`, `agenthub_network`, `agenthub_sessions`,
+`skill-library` and `agenthub_browser`. Older Cursor images lack the [integrated browser](/browser).
+If the built-in tools in Cursor report a connection failure, update the session runtime
+and try again. AgentHub's own servers need no approval. Approve a server only if you
+know where it comes from.
+
+Cursor also reads `.cursor/mcp.json` in your repository. An entry there with one of the names above takes the place
+of AgentHub's server, and Cursor asks before it loads it. Rename the entry in your file, then restart the session.
+
+OpenClaw got `agenthub_sessions` and `agenthub_browser` with
 [#439](https://github.com/open-agenthub/open-agenthub/issues/439); an OpenClaw session started
 from an older runtime image has neither of the two. OpenClaw lists them under `openclaw mcp list`
 in its terminal.
