@@ -237,7 +237,12 @@ direct share. To stop them for one session, tap **Turn off messages** in Telegra
 or change **Send me messages on Telegram** under **Inbox → Shared with you**. Use the same
 switch to turn them back on. This changes only your own notifications.
 
-For a question, use Telegram’s **Reply** on the exact message that asks it.
+For a single Claude Code question that takes one choice or a written answer,
+use Telegram’s **Reply** on the exact message that asks it. If you see
+**Please answer this one in AgentHub**, open the session link and answer
+there. This applies to multiple questions, multiple selections, other agents
+and older session runtimes that cannot identify the type of question.
+
 Your answer reaches the terminal with your account name, for example
 `[Reply from Alex] Use the blue version`. The name goes first, so a reply such
 as `/clear` arrives as text and does not run as a command. Starting a new turn
@@ -245,7 +250,8 @@ or closing the dialog in AgentHub closes the copies. An old reply cannot
 answer the next question.
 
 Only one chat reply can win. If delivery fails before typing starts, you can
-try again while the question is open. If AgentHub cannot tell whether the
+try again while the question is open. After an interruption, allow up to a
+minute for the session to accept another reply. If AgentHub cannot tell whether the
 session received the answer, it closes the question. Check the session before
 sending anything else.
 
