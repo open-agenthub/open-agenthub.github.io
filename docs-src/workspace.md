@@ -299,14 +299,25 @@ select **Start**. Then it goes round by itself:
    **Discard** lets you say it again. A touch or a key in the panel stops the countdown; then only
    **Send now** sends.
 3. When the agent is done, its final answer is read aloud. **Interrupt and speak** ends the reading.
-4. It listens again, until you select **Stop** or press Escape.
+4. It listens again, until you select **End conversation** or press Escape. Words you have not sent then
+   go into the message field.
 
-A long answer is read for about 45 seconds; **Read on** continues. Code, tables and diagrams are left out.
+While the agent works, **Stop the agent** ends its turn; **End conversation** ends only the conversation.
+
+A long answer is read for about 45 seconds; **Read on** continues. Tables, diagrams, code blocks and code in
+a line longer than 40 characters are left out, and so is what looks like a key.
+
+::: warning Mind who is listening
+Everything else in the answer is read aloud, also confidential text. Leaving out what looks like a key is a
+help for the ear and no protection: a short password in the answer would be read.
+:::
+
 Under **Options** you choose the language you speak, **Send only when I tap**, and whether answers are read
 aloud.
 
 Approvals and questions are announced, but you always answer them by hand. The microphone is closed
-meanwhile, and also while an answer is read. A page in the background pauses. If you start the mode in a
+meanwhile, and also while an answer is read. A page in the background pauses and goes on when you select
+**Continue**; words from before an interruption are sent only when you select **Send now**. If you start the mode in a
 second tab, the first one ends its own.
 
 **Where your voice and the answers go:** your voice takes the same way as dictation, to your browser's speech
