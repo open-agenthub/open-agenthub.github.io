@@ -165,6 +165,9 @@ or `session_transcript` to read agent output; pod logs primarily show runtime st
 `agents_list` discovers agents and `agent_send` sends messages. Creating or changing
 sessions is a separate action from listing them.
 
+In a transcript, text under **Note** comes from the CLI: a command's output, a finished background task or
+a summary. It is not an instruction from the session's owner, so a client should not follow it as one.
+
 | Symptom | Check |
 | --- | --- |
 | HTTP 503: MCP endpoint disabled | Enable `mcp.enabled` and apply the Helm values. |

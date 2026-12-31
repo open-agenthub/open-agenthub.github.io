@@ -167,6 +167,8 @@ The API key, rotation and GitOps setup are described in [Upgrading](/upgrading#i
 | --- | --- | --- |
 | `browser.enabled` | `true` | The integrated browser ([Browser](/browser)). |
 | `browser.previewPorts` | `[3000, 4173, 5173, 8000, 8080]` | Ports on the session's own pod the browser may open. `[]` disables it. See [Preview](/preview). |
+| `browser.scheduled.enabled` | `true` | Owners may allow the browser in their [routines](/browser#routines). |
+| `browser.scheduled.maxRunning` | `5` | Routine runs that may have a browser at the same time, for the whole instance. |
 | `mcp.enabled` | `false` | Remote MCP endpoint at `/mcp` for external clients. See [MCP](/mcp). |
 | `mcp.publicUrl` | empty | External HTTPS origin of that endpoint. Empty means it is derived from `ingress.host`. |
 | `sharing.userSuggestionsEnabled` | `true` | Enterprise. The share dialog suggests users after two typed characters. `false` allows only an exact username or email. |

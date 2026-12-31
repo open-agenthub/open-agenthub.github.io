@@ -147,8 +147,19 @@ The agent can use `secrets_list` to check a secret's name, delivery, location an
 The tool never returns the value. For a variable, `present: true` means the session started
 with that name. If you grant a new variable while the session is running, the agent can see
 the name but must wait for a restart to use it. Changing a value under the same name also
-requires a restart, even if the name is already present. A file can become available without
-a restart.
+requires a restart, even if the name is already present.
+
+In both editions, `secret_request` can say `provided` while the running session
+still has the previous value. When the session's variables have changed,
+`secret_request` and `secrets_list` include `restartRequired: true` and a note
+for variables. The hub checks all variables together, so the warning can also
+appear beside an unchanged variable. Ask the session owner to restart before
+relying on a new value. For a running interactive session, the owner can select
+**Restart now** under **Restart to apply secret changes**. Other sessions receive
+the update at their next start. Files update separately without a restart.
+
+Both the hub and the session runtime need the update. Older runtimes can miss
+a change under the same name.
 
 ## When an agent asks for a secret
 
