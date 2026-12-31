@@ -19,7 +19,8 @@ It appears here automatically.* Once it runs, the pane opens beside the conversa
 session bar offers **Browser**. On a phone it stands above the conversation.
 
 Each session has at most one browser. It keeps running until the agent calls `browser_stop`, or
-the session is paused, finishes or is deleted.
+the session is paused, finishes or is deleted. A routine gets a new one in every run, if you allow it:
+see [Routines](#routines).
 
 ### The agent's browser tools
 
@@ -134,6 +135,32 @@ The agent can read and act on every page and cookie in its browser. Sign in to a
 in sessions whose prompts, repositories, MCP servers and collaborators you trust.
 :::
 
+## Routines
+
+A [routine](/sessions#scheduled-sessions) has no browser until its owner allows it. Turn on **Let this routine use the
+browser** when you create the routine or later in **Edit session**. It applies from the next run.
+
+- **Every run starts signed out.** Nothing is kept from one run to the next, so there are no saved sign-ins.
+  The agent can sign in with a [session secret](/secrets) where a user name and password are enough.
+- **Nobody helps.** If a site asks for a code or a captcha, the run cannot go on there. The agent is told not to
+  guess, and to begin its result with *Stopped at a sign-in:* and what the site asked for. The run still counts as
+  finished, so read the result and not only the status.
+- **You can watch.** During a run the browser appears beside the conversation as in any other session. People who
+  can open the routine see the pages too.
+- **Auto approve** is a separate choice. If it is off, `mcp__agenthub_browser__*` has to be on the list of allowed
+  tools, or the browser tools are denied.
+
+Allow it for sites you trust: a page can try to give the agent instructions, and nobody is there to notice.
+
+**Routines that exist already:** saving the switch also updates the routine's runtime, from its next run. A run in
+progress is not touched. A routine with a container image of its own keeps that image. If it is built on an older
+runtime, the browser works, but the agent assumes that you are watching and may wait for you at a sign-in.
+
+If the agent reports *Too many browsers are running*, as many runs as the administrator allows have one right
+now. Give your routines different times.
+
+A run you start by hand with `kubectl create job --from=cronjob/…` gets no browser. Cursor routines have none either.
+
 ## Previewing what the agent builds
 
 The browser can open a dev server running in the session itself — see
@@ -160,5 +187,10 @@ The browser is on by default (`browser.enabled: true`) and costs nothing until u
 | `browser.cookieCheckpointSeconds` | `60` | Cookie save interval |
 | `browser.extraEgressPorts` | `[]` | Destination ports beyond 80/443 |
 | `browser.previewPorts` | `[3000, 4173, 5173, 8000, 8080]` | Session ports the browser may open |
+| `browser.scheduled.enabled` | `true` | Owners may allow the browser in their routines. `false`: no run gets one, and running ones are stopped within minutes |
+| `browser.scheduled.maxRunning` | `5` | How many runs may have a browser at the same time, for the whole instance |
+
+Browsers of routines come on top of the runs' own pods, and routines often start at the same minute. Five of them
+reserve 2.5 GiB of memory and may use up to 10 GiB with the default resources.
 
 More in [Chart values](/chart-values).

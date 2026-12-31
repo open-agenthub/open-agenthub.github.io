@@ -34,6 +34,11 @@ older 07:00 UTC task to 08:00 Berlin time, change **both** the hour and the zone
 apply to future runs. To change the agent, billing, policy, system prompt or runtime settings,
 [duplicate the session](#duplicate-a-session) with the new values and delete the old one.
 
+### Browser
+
+A routine can use the [integrated browser](/browser) if you turn on **Let this routine use the browser**. Every run
+then starts with a new browser that is signed out everywhere. See [Routines in the browser](/browser#routines).
+
 ### The task of a scheduled session
 
 Before its first run a scheduled session has no conversation yet, so the task it will run is shown
