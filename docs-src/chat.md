@@ -13,6 +13,20 @@ hook. Signal still needs a conversation before it can announce the end of a sess
 Long answers are split across several messages. Permission prompts expire after about
 30 minutes; after that, answer in the web terminal.
 
+## Answer a question from chat
+
+In a linked Telegram or Signal chat, or in a Slack session thread on Enterprise,
+reply to a single-choice Codex or OpenCode question with the option number or
+its exact label, including capitalization. For example, send `2` to choose the
+second option. If two labels are identical, use the number. For a single
+Claude Code question you can still type your own answer.
+
+If the chat cannot answer a dialog, your reply stays unsent. Open the session
+from the link in the notice, or find it in AgentHub, and answer there. You need
+permission to interact with the session. A Viewer cannot answer in AgentHub.
+Update the session runtime as well as the hub so it can check the dialog just
+before each write.
+
 ## One replica only {#one-replica-only}
 
 Both integrations require `backend.replicas=1`. Telegram's `getUpdates` and the Signal
