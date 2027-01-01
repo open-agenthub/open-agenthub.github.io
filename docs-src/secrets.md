@@ -3,7 +3,7 @@
 The secret store hands an agent API keys, tokens and key files without pasting them into the
 conversation, where they would stay in the transcript, the scrollback and every chat message. You
 store a secret once, choose which projects and sessions receive it, and the session gets it as an
-environment variable or as a file in `~/.secrets`. An agent that is missing one can ask you for it.
+environment variable, as a file in `~/.secrets`, or by name for browser sign-in. An agent that is missing one can ask you for it.
 
 **Edition:** Community · **Who:** each user manages their own secrets; the session owner grants
 them and answers requests
@@ -15,9 +15,48 @@ Open **Settings → Secrets** and click **+ Add secret**.
 | Field | Meaning |
 | --- | --- |
 | **Name** | The variable or file name the agent sees, e.g. `DEPLOY_TOKEN` or `service-account.json` |
-| **Delivered as** | **Environment variable** or **File in ~/.secrets** |
+| **Delivered as** | **Environment variable**, **File in ~/.secrets** or **Typed into the browser** |
 | **Value** | Write-only: it is never shown again. When changing a secret, leave it empty to keep the stored value |
 | **What it is for** | Optional, shown to you and in the session dialogs |
+
+### Signing in with a browser secret
+
+Choose **Typed into the browser** for a password you want the agent to use
+on specific sites. The agent asks for it by name. AgentHub types it into
+the selected field without putting the value in the session’s files or
+environment. This works in Community and Enterprise when the integrated
+browser is enabled.
+
+1. Give the secret a name such as `shop-login` and enter its value.
+   Use a strong password. Typing by name requires at least eight characters.
+2. Enter each allowed HTTPS address on its own line. Check the address of
+   the sign-in form itself. Allowing `https://example.com` covers every path
+   on that site. It does not cover `https://login.example.com` or a different
+   port. A form embedded from another site needs its own address.
+3. Leave ordinary text fields disabled for passwords. Enable them only if
+   the site needs the value in a visible field, such as a username.
+4. Save the secret, grant it to the session and ask the agent to sign in
+   using `shop-login`. The conversation shows where AgentHub typed it.
+   Complete any second factor yourself in the browser pane.
+
+The owner chooses sites and can change them later. When the agent asks
+for a new value, a Collaborator may approve the requested site for a value
+they enter themselves. Viewers cannot approve requests. For a routine,
+grant the secret and allow its sites before the run starts.
+
+**Allow only sites you trust.** The site receives the value. AgentHub covers
+the field in tool screenshots and masks the value in page text on allowed
+sites, including in other tabs. Text on other sites is outside that protection.
+A site that repeats what you enter can reveal clues about the value. A
+screenshot can still show a value displayed elsewhere on the page.
+
+If you grant access after the browser starts, [the first use can restart it](./browser).
+Save unfinished work before you continue.
+
+Pausing keeps sign-in cookies. If you change or delete a secret while the
+browser is stopped, a page still showing the old value can display it
+without masking after restart. If AgentHub cannot prepare page text,
+you can still use the browser pane. Retry the tool once the hub is available.
 
 ### The value of a file secret
 

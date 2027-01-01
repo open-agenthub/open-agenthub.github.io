@@ -34,6 +34,26 @@ older 07:00 UTC task to 08:00 Berlin time, change **both** the hour and the zone
 apply to future runs. To change the agent, billing, policy, system prompt or runtime settings,
 [duplicate the session](#duplicate-a-session) with the new values and delete the old one.
 
+### When a routine has no schedule {#missing-schedule}
+
+A routine only runs while the cluster has a schedule for it. If that is missing, because the hub stopped while it
+saved the routine or because somebody removed the schedule in the cluster, the lists say **No schedule** and the routine shows
+**This routine has no schedule and does not run.**
+
+**Create schedule again** puts it back. The button is there for the owner. Collaborators see whom to ask, and viewers see the
+text only.
+
+- It then runs at its usual times; a message names the next one. If somebody had suspended the schedule in the cluster before, it
+  is active again.
+- It uses the access you have now. If a secret, a sign-in, the project or an MCP server it needs is gone, you get
+  the reason and no schedule is created. Put it back, or create the routine again without it.
+- If the routine was being moved to another project, it belongs to the project shown in the list.
+- If the routine was created with its own API sources and the hub stopped before saving all of them, create it as a new routine. For
+  routines from before this feature the hub cannot tell, and asks you to check the sources.
+
+If the cluster does not answer, the list shows no such notice: it is then not known whether the schedule is there.
+This works the same in every edition.
+
 ### Browser
 
 A routine can use the [integrated browser](/browser) if you turn on **Let this routine use the browser**. Every run
@@ -145,6 +165,30 @@ a session.
 
 What you have written stays when you look at another page, until you start the task or cancel it. Reloading
 the browser clears it.
+
+### Cancel a start, or lose the connection {#cancel-a-start}
+
+**Cancel** works until the task has been sent to the hub, for example while a new project is being created.
+Nothing is started then; a project that was already created stays. After that the page says that it is too
+late and offers **Open session** or **Open routine**, where you can stop or delete it.
+
+If the connection breaks while a task starts, the page asks the hub for about 15 seconds what became of it.
+If it still does not know, press **Start task** or **Save routine** again: the same start never counts twice. If
+you changed the task meanwhile and the first one had arrived, the page tells you and waits for another press.
+
+After reloading the page during a start, the page opens the session if there is one. Otherwise it tells you that it is
+not known yet, and asks again when you reload or come back to the tab. You can start the task again in the same tab: it
+does not count twice. The text of the task is not kept.
+
+- This works in the same browser tab and for up to 7 days. Closing the tab ends it: look in the session list
+  before you start the task again.
+- A routine can show that the cluster did not confirm its schedule. It may not run then. Press **Save routine** again on
+  the same page. After that, the list tells you if it has [no schedule](#missing-schedule), and you can create it there.
+- While a hub is being updated from a version without this feature, pressing again can still start a second session.
+- It works the same in every edition, for everyone who can start sessions. Scripts can use it too: send a new UUID as the
+  `Idempotency-Key` header with `POST /api/sessions`, and repeat the request with the same UUID and the same content.
+
+### Examples, rules and more options
 
 **Or start from an example** fills in a text with parts in [brackets]. Replace them: a routine is not
 saved while one is left, and a task that starts now asks you once.
