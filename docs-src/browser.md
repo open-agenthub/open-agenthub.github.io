@@ -52,7 +52,7 @@ included it starting with [#439](https://github.com/open-agenthub/open-agenthub/
 | `browser_navigate` | Open a URL |
 | `browser_snapshot` | Read the visible text and element references of the page |
 | `browser_click`, `browser_type` | Click an element, type into a field |
-| `browser_upload` | Ask the owner to send one selection of files to a website |
+| `browser_upload` | Send a selection to a website with the owner’s permission |
 | `browser_upload_status` | Wait for approval and send the approved selection |
 | `browser_upload_cancel` | Withdraw a request before delivery starts |
 | `browser_download_status` | List recent downloads or get a saved file’s local path by transfer ID |
@@ -165,7 +165,7 @@ Changing the mode or owner clears it too. Copies start with no permissions.
   integrated browser.
   A Collaborator can ask the agent to upload a file. Only the owner can
   approve or remove permission. Viewers and share links cannot approve.
-  Routines cannot upload.
+  [Routine uploads](#routine-uploads) have separate permissions.
 - Choose up to ten files with a combined size of at most 50 MiB. The
   [Files limits](/files#size-limits) also apply. The field must accept
   multiple files if you send more than one.
@@ -181,7 +181,7 @@ Changing the mode or owner clears it too. Copies start with no permissions.
   the page and request the selection again. If delivery is uncertain,
   check the website first to avoid sending a duplicate.
 
-For tool calls, give `browser_upload` the latest snapshot reference for
+In an interactive session, give `browser_upload` the latest snapshot reference for
 the file input, button or label as `ref`. Each entry in `files` takes
 either a `fileId` from the session’s Files or an absolute workspace `path`.
 
@@ -293,6 +293,34 @@ browser** when you create the routine or later in **Edit session**. It applies f
   tools, or the browser tools are denied.
 
 Allow it for sites you trust: a page can try to give the agent instructions, and nobody is there to notice.
+
+### Routine uploads
+
+For example, to send a weekly report to a supplier, open **Edit session**
+and turn on the browser. Under **Allow uploads without asking**, enter
+the supplier's HTTPS website, one per line, then save. You can also set
+this when creating a routine. Only the owner can change the list.
+It starts empty, including for copies.
+
+Choose up to ten websites you trust. Each entry covers every page on
+that exact host and port. Subdomains and other ports need separate entries.
+The agent can copy anything it can read into its output folder. A website
+can read selected files immediately and pass them on.
+
+- Additions apply from the next run. Remove a line and save to stop new
+  uploads immediately. An upload already underway can finish. Saving with
+  the browser off clears the list. If the list changed while you were
+  editing, compare the saved websites with your draft before saving again.
+- Ask the agent to write the report in the fresh output folder named in
+  the `browser_upload` tool description and supply its absolute path.
+  The tool refuses Files IDs, other folders, hidden files and links.
+  The usual limits of ten files and 50 MiB per selection apply.
+- The run gets an immediate refusal for an unlisted website. No approval
+  card appears. Check the conversation for file names, sizes and results.
+  The run summary and any completion message count files by website
+  and flag refusals or uncertain deliveries. These counts reflect the end
+  of the run, even if a file is confirmed later. A run can still succeed
+  after a refusal. Check the website before retrying an uncertain upload.
 
 **Routines that exist already:** saving the switch also updates the routine's runtime, from its next run. A run in
 progress is not touched. A routine with a container image of its own keeps that image. If it is built on an older
