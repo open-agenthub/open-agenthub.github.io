@@ -99,7 +99,9 @@ An unchanged older copy cannot roll the library back. The check includes helper 
 their names. Local edits to a library copy stay in the session until you upload them.
 
 If the library has moved on, the agent gets the current version number. Your local edit
-and the library version are both kept.
+and the library version are both kept. To discard your edit to a managed skill, delete
+that skill’s folder from the session’s skills directory and the next sync will restore
+the current library version.
 
 1. Ask the agent to read the latest version with `get_skill` into a **different directory**.
 2. Compare the instructions and helper files. Apply the changes you want to that fresh copy.
