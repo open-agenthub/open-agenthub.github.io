@@ -14,6 +14,8 @@ works out is there for the next.
 From version 1.48, **Skills** in the sidebar shows everything your agents have learned so far. A skill is a short guide for
 one kind of task. Agents write one when they have solved something, and read it by themselves the next time.
 
+![The page "What your agents know" of a made-up web shop. On the left the libraries with their number of skills: All, three projects, Personal and Organisation. On the right the search field, then "Recently learned" with five skills, for example "Checkout double invoice after payment retry", improved 2 hours ago by the session "Two invoices for order 10482".](/img/skills/overview.png)
+
 - **Recently learned** comes first: skills that are new or were improved in the last seven days, with who did it.
 - Below it are all skills from A to Z. Each one says what it is good for and where it was learned. Names are shown as words;
   the real name, which the agent uses, stands beside them.
@@ -35,6 +37,8 @@ Click a skill to read its guide. Its files are next to it. The page has its own 
 one before, or pick another one to compare with. Added lines are green, removed lines are red. Very long comparisons are shown
 in parts.
 
+![The tab "What changed" of one skill. On the left seven versions with time and author, version 7 is in use. On the right version 7 compared with version 6, the reason for the change, and the guide with two removed and five added lines.](/img/skills/compare-versions.png)
+
 **Restore this version** brings an older version of your own skill back. It becomes the newest version, with its text and
 files, and nothing is lost.
 
@@ -45,7 +49,8 @@ A version saved by a session names that session if you may open it. Otherwise it
 Open **Files** in a session. The line below the files, for example *177 skills, 1 saved here*, leads to the skills this
 session can use and those it saved itself.
 
-To add, edit, share or delete a skill, use Settings, as described next. **Add a skill** and **Edit in Settings** lead there.
+To add, edit, share or delete a skill, use Settings, as described next. **Add a skill** leads there, and
+**Edit in Settings** opens the form of the skill you are reading.
 
 ## Managing skills in Settings
 
