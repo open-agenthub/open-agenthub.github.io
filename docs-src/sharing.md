@@ -64,6 +64,16 @@ sidebar. In the **Share session** dialog:
 
 Without a selection, **Add** uses the text as typed, so an exact username or email still works.
 
+**From version 1.49**, when you typed an email address, a line below the person can say how the dialog found them:
+
+- "Found by email address. Check the name." Your sign-in provider does not say whether this address is
+  confirmed. Make sure that the name is the person you mean.
+- "Found by name, not by this email address. Check the username." Somebody has this address as their name.
+
+There is no such line when the address is confirmed. A person whose address your provider reports as not
+confirmed is found by name or username only. See
+[Confirmed email addresses](/getting-started#confirmed-email-addresses).
+
 The person must have signed in at least once. Otherwise the dialog shows "No matching user…" and
 the API answers `unknown_recipient`.
 

@@ -102,8 +102,11 @@ as in the web app. This includes **Allow (don't ask again)**. If you press a
 permission button as a Collaborator, Slack shows you a private note. The request
 stays open for the owner. Ask the owner to answer in the thread or in AgentHub.
 
-The bot recognises you by your Slack profile email, which must belong to exactly one
-AgentHub user; if two accounts share the email, nobody is recognised, the owner included. This
+The bot recognises you by your Slack profile email, which must lead to exactly one
+AgentHub user. From version 1.49, an address that your sign-in provider has confirmed for one account
+belongs to that account, also if others have the same one. If it is still open whose address it is,
+nobody is recognised, the owner included. An address that the provider reports as not confirmed is not
+used. **Settings → Notifications** tells you when your address is the reason. Recognising you
 works even when you have turned off **Send me Slack notifications**, so you can still answer your
 existing threads. Anyone without write access who replies or clicks gets a private note,
 once per session, and nothing they sent reaches the session. A Slack user whose email
@@ -119,8 +122,8 @@ to the bot or in a channel the bot is in:
 | `!new [+repo …] <prompt>` | Starts an autonomous Claude session that works on the prompt, and opens its thread right below. Leading `+name`, `+group/name`, `+name#branch` or `+https://…` tokens attach repositories. |
 | `!repos [query]` | Lists the projects of your connected GitHub/GitLab accounts |
 
-The bot finds your AgentHub account by your Slack profile email. That email must belong to
-exactly one AgentHub user, and that user must not have turned off Slack notifications.
+The bot finds your AgentHub account by your Slack profile email, as described under
+[Who can answer](#who-can-answer). That user must not have turned off Slack notifications.
 Otherwise the bot answers "I can't map your Slack account to an AgentHub user". Session
 limits and usage budgets apply as they do in the web app.
 
@@ -130,7 +133,9 @@ Each user decides under **Settings → Notifications → Slack notifications**:
 
 - **Send me Slack notifications**: turn Slack on or off for yourself.
 - By default, the bot messages you directly. It finds you by your account email. The
-  section shows **✓ connected** when a Slack user with that email exists.
+  section shows **✓ connected** when a Slack user with that email exists. From version 1.49 there are
+  no direct messages if your sign-in provider reports the address as not confirmed. Confirm it there and
+  sign in to AgentHub again, or set a channel.
 - **Channel override**: a channel or DM id such as `C0123ABCD`, to use instead of your
   direct messages.
 
@@ -141,7 +146,8 @@ override. Turning notifications off stops updates, including edits to earlier pr
 Use the [Inbox](/needs-you) to check which requests still need an answer.
 
 The operator can also set a fallback channel (`ee.slack.channel`). It is used only for users
-whose account has no email and who set no override.
+whose account has no email and who set no override. An address that is not confirmed does not send
+messages there.
 
 ## Deleted sessions
 
