@@ -132,7 +132,8 @@ from the page. A site can send the files on as soon as the agent selects
 them, even before anyone presses Submit. AgentHub does not check the
 contents for secrets.
 
-In an interactive session, choose how long to allow uploads.
+In an interactive session, choose how long to allow uploads. **Allow until restart** is available
+from version 1.46.
 
 - **Only this time** sends the listed files once. The next upload asks
   again. This is the first choice, even with auto-approve on.
@@ -295,6 +296,8 @@ browser** when you create the routine or later in **Edit session**. It applies f
 Allow it for sites you trust: a page can try to give the agent instructions, and nobody is there to notice.
 
 ### Routine uploads
+
+Available from version 1.46 in Community and Enterprise.
 
 For example, to send a weekly report to a supplier, open **Edit session**
 and turn on the browser. Under **Allow uploads without asking**, enter
