@@ -29,7 +29,7 @@ arrive with each upgrade. See [Upgrading](/upgrading).
 | --- | --- | --- |
 | `backend.replicas` | `2` | Backend pods. Telegram or Signal ([Chat](/chat)) need exactly `1`; the chart refuses to render otherwise. |
 | `backend.database.maxPoolSize` | `20` | Shared Postgres pool per replica. Overrides a `Maximum Pool Size` in `externalDatabase.connectionString`. |
-| `backend.database.lockPoolSize` | `9` | Separate pool for connections that hold a database lock (token refreshes, callbacks, role changes). |
+| `backend.database.lockPoolSize` | `8` | Separate pool for connections that hold a database lock (token refreshes, callbacks, role changes). |
 | `externalDatabase.connectionString` | empty | Your own Postgres, used when `postgres.enabled=false`, e.g. `Host=db.your-org.example;Database=agenthub;Username=agenthub;Password=...`. |
 | `postgres.enabled` | `true` | Runs the bundled Postgres. Requires `postgres.password`. |
 | `postgres.persistence` / `postgres.storage` | `true` / `5Gi` | PVC for the bundled database. `persistence: false` uses an emptyDir and loses data on restart: testing only. |
@@ -83,12 +83,12 @@ cover session locks, browser locks, change notifications and the migration lock 
 Browser starts and stops share one dedicated connection per replica. Increasing `lockPoolSize`
 will not speed them up.
 
-With the defaults, budget for **33 per replica, 66 for two replicas and 99 during a rolling
+With the defaults, budget for **32 per replica, 64 for two replicas and 96 during a rolling
 update** that adds one temporary replica. Include any connections reserved by the database
 provider and leave room for backups and other clients.
 
 If your plan allows 100 connections, check that budget **before upgrading or adding replicas**.
-For example, lowering `maxPoolSize` to 15 reduces the three-replica ceiling to 84. You can also
+For example, lowering `maxPoolSize` to 15 reduces the three-replica ceiling to 81. You can also
 raise `max_connections`. A request that needs a pooled lock waits up to 15 seconds by default
 when that pool is full.
 
