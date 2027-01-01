@@ -53,6 +53,8 @@ included it starting with [#439](https://github.com/open-agenthub/open-agenthub/
 | `browser_snapshot` | Read the visible text and element references of the page |
 | `browser_click`, `browser_type` | Click an element, type into a field |
 | `browser_upload` | Ask the owner to send one selection of files to a website |
+| `browser_upload_status` | Wait for approval and send the approved selection |
+| `browser_upload_cancel` | Withdraw a request before delivery starts |
 | `browser_download_status` | List recent downloads or get a saved file’s local path by transfer ID |
 | `browser_screenshot` | Capture the page |
 | `browser_dialog` | Read a pending page dialog or answer it by ID |
@@ -130,7 +132,7 @@ from the page. A site can send the files on as soon as the agent selects
 them, even before anyone presses Submit. AgentHub does not check the
 contents for secrets.
 
-Choose **Only this file** or **Only these files** to allow that selection
+Choose **Send file** or **Send files** to allow that selection
 once. Choose **Decline** to send nothing. The next upload asks again, even
 with auto-approve on. A chat notification can take you to AgentHub.
 You cannot approve from a chat app.
@@ -138,7 +140,7 @@ You cannot approve from a chat app.
 - Available in Community and Enterprise with the integrated browser.
   A Collaborator can ask the agent to upload a file. Only the owner can
   approve. Viewers and share links cannot approve. Routines cannot upload.
-- Choose up to ten files with a combined size of at most 50 MiB. The
+- Choose up to ten files with a combined size of at most 49 MiB. The
   [Files limits](/files#size-limits) also apply. The field must accept
   multiple files if you send more than one.
 - Use HTTPS. HTTP works only on loopback for local testing. Workspace
@@ -151,6 +153,14 @@ You cannot approve from a chat app.
 For tool calls, give `browser_upload` the latest snapshot reference for
 the file input, button or label as `ref`. Each entry in `files` takes
 either a `fileId` from the session’s Files or an absolute workspace `path`.
+
+The request returns an ID. Approval lasts until 30 minutes after the
+request. If you see **Approved, waiting for the agent**, the files
+have not been sent yet. The agent calls `browser_upload_status` with
+the ID to send them. It waits up to 10 minutes by default. Set
+`waitMinutes` to 0 for a single check or up to 30 for a longer wait.
+If the call times out, check the same ID again. This will not send the
+files twice. Use `browser_upload_cancel` to withdraw a waiting request.
 
 ## Watching and controlling the browser
 
