@@ -91,9 +91,8 @@ What is different from a sign-in:
 the new token and go on with their conversation.
 
 **When it ends.** The list shows a warning from 30 days before the date you entered. If a session runs
-on the account in the last seven days, AgentHub also sends one event to the
-notification webhook, not to Slack, Telegram or Signal. When Claude no longer accepts the token, the
-list and the session say so. AgentHub does not move the session to another account for that reason,
+on the account in the last seven days, AgentHub also sends you [one message](#usage-limits-and-account-failover). When Claude no longer
+accepts the token, the list and the session say so, and you get one message. AgentHub does not move the session to another account for that reason,
 because you decide which plan pays.
 
 A setup token is not used for sessions with [your own model server](/sessions#own-endpoint).
@@ -120,6 +119,11 @@ it by hand.
   provider, and you are notified. Turn this off per session with **Edit session → Switch account
   automatically at usage limit**; the account is then still marked, so new sessions avoid it.
 - New sessions avoid an account at its limit, unless you picked that account yourself.
+- From version 1.49, Slack, Telegram or Signal tells you when an account needs you: a limit at which
+  the session stays on its account, a Claude sign-in or setup token that is no longer accepted, or a
+  setup token that ends within seven days. You get one message per event, in the conversation of a
+  running session on that account. If there is no such conversation yet, there is no message. People you
+  share a session with do not get it. The notification webhook gets these events too.
 - Agents can check and switch accounts themselves with the `account_status` and `account_switch`
   tools (see [Built-in tools inside a session](/session-tools)).
 
