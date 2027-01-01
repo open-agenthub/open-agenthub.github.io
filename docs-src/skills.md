@@ -68,6 +68,10 @@ A skill the agent creates as a new directory under `~/.claude/skills` is importe
 automatically — within about a minute and when the session ends. It lands in the session's project,
 or in your personal library when the session has none. Unchanged skills do not create new versions.
 
+If a folder matches an earlier version, automatic sync leaves the library unchanged.
+To publish that undo, ask the agent to use `upload_skill`. A further edit still uses
+the version you started from.
+
 ### The end-of-turn reminder
 
 Claude Code, Codex and Cursor sessions get a reminder at the end of a turn that edited files or ran
@@ -123,6 +127,13 @@ everyone**. Users then see **Publish to everyone** on their own skills. Without 
 licence these controls show a licence notice instead.
 
 ## For operators
+
+During a rolling upgrade, update the hub before relying on conflict checks.
+Until the session has the new runtime, an older agent can send changed text
+without its starting version. With object storage, the hub also writes a copy
+for older hub versions. If that copy fails or is still being written, an older
+hub can show stale instructions or missing helpers. Read the skill on the
+updated hub before editing it.
 
 | Value | Default | Meaning |
 | --- | --- | --- |
