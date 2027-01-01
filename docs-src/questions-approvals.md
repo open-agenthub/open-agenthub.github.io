@@ -58,7 +58,8 @@ Only the session owner gets the buttons; a Viewer or Collaborator sees no approv
 
 The same request is sent to your linked [Telegram, Signal](/chat) or [Slack](/slack) chat, where
 you can answer it as well. Whichever answer arrives first counts. A request nobody answers expires
-after its waiting period. Codex refuses an unanswered request and reports that the tool was
+after its waiting period. If you interrupt the agent while a request waits, the request disappears with
+the call within a few seconds; requests of agents in the background stay. Codex refuses an unanswered request and reports that the tool was
 blocked; it does not open a second terminal approval menu. Other agents may fall back to a
 terminal prompt in an Interactive session. In an unattended session the tool is not run.
 
@@ -86,7 +87,7 @@ choices as the terminal, so you can answer without opening it. The usual reasons
 | Reason shown | What it means |
 | --- | --- |
 | *A hook in this session's agent settings asks for confirmation* | A hook in your own or the project's Claude Code settings wants a person to look at this command. Auto approve does not answer for it. Change that hook if you do not want the question. |
-| *Open AgentHub could not be reached …* | The server did not answer for five minutes, so nothing could be approved automatically. Decide this one here; later requests are answered as usual once the server is back. |
+| *Open AgentHub could not be reached …* | The server did not answer for five minutes, so nothing could be approved automatically. You can decide here. The session keeps asking the server; see [below](#when-open-agenthub-was-not-reachable). |
 | *Open AgentHub got no answer to this request in time* | Nobody decided while the request was waiting. |
 
 Another text there is Claude Code's own reason. When AgentHub cannot
@@ -104,10 +105,6 @@ all of it, usually because the session still runs an older image: restart the se
 in the terminal before you allow it. Characters that you could not see, or that
 change the reading order, are written out, for example `<U+200B>`.
 
-During an outage of Open AgentHub, Claude Code retries the same approval request for up to five minutes.
-It uses the current decision when the connection returns. If Open AgentHub stays unavailable, check the
-terminal. Press **Esc** to cancel the wait.
-
 When Claude Code asks for approval in the terminal, the [Inbox](/needs-you) shows *Approval waiting in the
 terminal*. Open the session to review the request there. The notice goes away when the dialog is answered.
 After a lost connection it can take a refresh to reappear, and after a runtime stops it can stay for up to
@@ -117,6 +114,23 @@ People who can only view the session always see the terminal's lines. Someone wi
 answer this prompt, as in the terminal.
 
 Sessions started before the update show the terminal's lines until they are restarted.
+
+#### When Open AgentHub was not reachable
+
+During an outage, for example an update of the server, Claude Code, Codex and OpenCode repeat an approval
+request for up to five minutes and use the decision when the connection returns. Press **Esc** in the terminal to
+cancel the wait.
+
+After five minutes:
+
+- **Claude Code** shows its own question. You can answer it. Meanwhile the session goes on asking, and the Workspace says
+  *AgentHub could not be reached. Still trying.* Once the server answers, its decision counts:
+  auto approve, an **Always allow** or your answer in the web app or chat closes the question, and the agent makes the
+  call again. A refusal closes it as well. Whoever answers first counts.
+- **Codex and OpenCode** refuse the call and tell the agent why. Ask the agent to try again.
+
+A missing answer never counts as permission. If a hook or rule of the project asks for confirmation, that
+question is still yours. If the agent changes the call when it repeats it, you are asked again.
 
 ### Codex permissions
 
@@ -132,8 +146,8 @@ a four-minute wait. If nobody answers in time, the tool result says so and you c
 to try again.
 
 An unanswered request or an unavailable approval
-service blocks the tool instead of handing the decision to another terminal menu. Brief service
-interruptions are retried when checking policy or polling an existing request. If approval still
+service blocks the tool instead of handing the decision to another terminal menu. An interruption of the
+service is bridged for up to five minutes; a long one shortens the time you have to answer. If approval still
 cannot be reached, the tool result explains that it was denied and can be retried. Ask the agent
 to try again once the service is available. Agent questions with choices still appear
 as questions; disabling native tool approvals does not answer those for you.

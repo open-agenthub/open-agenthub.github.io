@@ -33,6 +33,7 @@ Roles used on these pages:
 | Runtime image updates | Community | Owner, operator | [Sessions](/sessions#runtime-updates) |
 | Auto-delete after a lifetime or idle period | Community | Owner | [Sessions](/sessions#sessions-that-delete-themselves) |
 | Startup failures in plain words, clone retries | Community | Owner | [Sessions](/sessions#when-a-session-cannot-start) |
+| Reason and advice for the parent session when a session it started does not start (from 1.48.0) | Community | Owner | [Session tools](/session-tools) |
 | Projects, inline project creation | Community | Owner | [Projects](/projects) |
 | Reorder sessions by drag and drop or keyboard | Community | Owner | [Projects](/projects#reorder-sessions) |
 | Move sessions, including scheduled ones, between projects | Community | Owner | [Projects](/projects#move-a-session-to-another-project) |
@@ -77,6 +78,7 @@ Roles used on these pages:
 | Feature | Edition | Who | Page |
 | --- | --- | --- | --- |
 | Attach files when starting a task (from 1.47.0) | Community | Owner | [Session files](/files#start-a-task-with-files) |
+| Date and time of each file, newest first (from 1.48.0) | Community | Owner, Collaborator, Viewer | [Session files](/files) |
 | Files pane: upload, previews, download | Community | Owner, Collaborator; Viewer reads | [Session files](/files) |
 | Delete session files | Community; Collaborators need Enterprise sharing | Owner, Collaborator | [Session files](/files#deleting-a-file) |
 | Files from the agent, presenting a file | Community | Agent | [Session files](/files#files-from-the-agent) |
@@ -91,6 +93,7 @@ Roles used on these pages:
 | Secret store, project selection, session grants | Community | Owner | [Secrets](/secrets) |
 | Secret requests from the agent | Community | Agent asks, owner answers | [Secrets](/secrets#when-an-agent-asks-for-a-secret) |
 | Skill library, versions, live sync | Community | Everyone | [Skill library](/skills) |
+| Skills page: recently saved, search over all libraries, compare versions (from 1.48.0) | Community | Everyone | [Skill library](/skills#see-what-your-agents-know) |
 | Skill form notices a version saved meanwhile (from 1.46.0) | Community | Everyone for their own skills | [Skill library](/skills#when-somebody-saves-the-skill-while-you-edit-it) |
 | Share and publish skills | Enterprise | Admin; users if allowed | [Skill library](/skills#sharing-skills-enterprise) |
 
