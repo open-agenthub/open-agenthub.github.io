@@ -315,6 +315,33 @@ session could be read as command-line options of the agent program when it had t
 - An `enabled_providers` list from an organisation's remote OpenCode configuration is not kept. Put it into
   `opencode.json`.
 
+### 1.48.0
+
+**Security fixes: move every session to the new runtime.** They concern sessions that work on repositories
+which people you do not trust can change. Read the
+[release notes](https://github.com/open-agenthub/open-agenthub/releases/tag/v1.48.0) for the details.
+
+- Update the hub first. Then move every existing session to the new runtime: choose
+  **⋯ → Update now** in a running session, or pause and resume it. A paused session gets the new
+  runtime when you resume it. A session that still uses an older runtime keeps the old behaviour.
+- If the menu of a session says **State not saved**, wait for the next successful save first.
+- If you pinned runtime images or digests, update them. If you build your own images, rebuild them.
+- If a session worked on a repository that someone you do not trust could change, revoke and replace the
+  provider keys and custom endpoint keys it used, and revoke or renew its provider sign-in as far as the
+  provider supports that. This is a precaution; it does not mean that a key was read.
+- Replace such a Claude Code or OpenCode session with a new one and delete the old one, which ends its access token for AgentHub.
+  Keep files you need before you delete it.
+- Until everything is updated, work only on repositories you trust. Afterwards, too, you can
+  [start a session without the repository's own agent settings](/repository-settings). This is not a sandbox: the
+  agent still reads the repository and can run its code.
+- OpenCode no longer uses a `provider` block from a repository's `opencode.json` or from an organisation's remote OpenCode
+  configuration. To use a provider of your own, choose **Own endpoint** for the session.
+- OpenCode: tools of a repository's MCP server have a new name in rules, for example `mcp__team__read` instead of
+  `team_read`. Change lists that contain the old name; an **Always allow** under it is asked once more. If two of your
+  servers have similar names, such as `docs` and `docs_x`, a tool can need an entry for both. The refusal says which one is missing.
+- People you share a skill with see its versions from the start of the sharing. For existing shares, the version that
+  is current at the update counts as the first.
+
 ### Archive cleanups after 1.3.0 and 1.4.0
 
 Releases up to 1.3.0 could store provider login data in session state archives in object storage:

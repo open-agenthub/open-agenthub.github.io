@@ -38,12 +38,12 @@ sessions keep it until they restart, and go without it from then on. Routines go
 
 ## Names in a session
 
-Agents do not take every character in a tool's name. In a session, each character other than a letter, a
-digit, `-` or `_` becomes `_`, for all agents alike. The tools of `docs.example` are then called
+Agents do not take every character in a tool's name. In a session, everything other than letters (a to z), digits
+and `-` becomes a single `_`, for all agents alike. The tools of `docs.example` are then called
 `mcp__docs_example__…` or, in OpenCode, `docs_example_…`.
 
 If a session has two servers that end up with one name, such as `docs.example` and `docs_example`, the second
-gets a number: `docs_example_2`. **⚠ Session problems** shows both names, and the agent is told too. The form
+gets a number: `docs_example-2`. Codex cannot tell `-` from `_` either, so `x-y` beside `x_y` gets a number there. **⚠ Session problems** shows both names, and the agent is told too. The form
 in Settings already warns you when a new name is the same as that of another server. You can still save it.
 
 - **Allow rules** use the configured name of a server that got a new one: `mcp__docs.example__*`. In Claude Code, a
