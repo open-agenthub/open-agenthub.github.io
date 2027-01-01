@@ -80,6 +80,7 @@ it available to the agent and everyone who can read the session’s [Files](/fil
 - Stopping the browser interrupts an unfinished download. Check Files
   before clicking again, especially if submitting a form would place another
   order or start a new report. Completed files follow the usual Files retention rules.
+- Downloads from an embedded page at a different address are not saved yet.
 - Exports built entirely in the page using `blob:` or `data:` are not yet
   available. The agent cannot yet upload a file to a website.
 
