@@ -79,9 +79,13 @@ saving, it is gone.
 
 Limits: 32 secrets per user, 16 KiB per value, names up to 64 characters. Variable names use letters,
 digits and `_`; file names may not start with a dot. Names the runtime sets itself are refused —
-`AGENTHUB_*`, `HOME`, `PATH`, the agent CLIs' own variables such as `CLAUDE_*` or `CODEX_*`, and
+`AGENTHUB_*`, `HOME`, `PATH`, the agent CLIs' own variables such as `CLAUDE_*` or `CODEX_*`, `BUN_*` (from 1.47.0), and
 others that change how processes load. If a tool insists on such a name, deliver the secret as a file or under
 another name.
+
+An update can reserve a name that one of your secrets already has. From 1.47.0 such a secret stays in
+the list with the notice **This name is reserved now**, and no session receives it. Rename it or
+deliver it as a file.
 
 **Change** edits a secret, rename included. A renamed secret stays selected wherever it was.
 **Remove** asks again and says how many sessions lose it.
