@@ -84,6 +84,10 @@ it available to the agent and everyone who can read the session’s [Files](/fil
   before opening its menu and choosing the file. Stay in the same browser tab.
 - You can also save files the page creates itself, such as a CSV export or
   a PDF invoice. Use the same control and click the page’s download link.
+  If the page opens a PDF it created in a new tab, AgentHub can save it as
+  `document.pdf` when the PDF comes from that same website. The preview
+  stays open. Some sites remove the file as soon as the preview opens.
+  In that case, try the original page’s download link if available.
   The same size and time limits apply. The agent cannot yet upload files.
 
 For tool calls, use `browser_click` with `download: true`, then pass its
