@@ -55,6 +55,9 @@ to resize it, and close it with **Files** again, with **Chat** in the bar or wit
 covers the conversation: tap a file to open it, **‹** to go back to the list, and **Files** again to
 return to the conversation.
 
+The newest file comes first. Each file shows when it was last changed, which is when it was saved in Files, in your own
+time zone; open it to see the exact date and time.
+
 Your browser remembers whether you opened or closed Files for each session, even after
 you switch sessions or reload. If you close it, new files and presentations leave it closed.
 Click **Files** in the session bar to see them. Clearing site data resets the choice.
