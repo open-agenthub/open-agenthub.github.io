@@ -90,10 +90,11 @@ What is different from a sign-in:
 **Replace a token.** Choose **replace token** next to the account. Running sessions on it restart with
 the new token and go on with their conversation.
 
-**When it ends.** The list shows a warning from 30 days before the date you entered. If a session runs
-on the account in the last seven days, AgentHub also sends you [one message](#usage-limits-and-account-failover). When Claude no longer
-accepts the token, the list and the session say so, and you get one message. AgentHub does not move the session to another account for that reason,
-because you decide which plan pays.
+**When it ends.** The list shows a warning from 30 days before the date you entered. When Claude no
+longer accepts the token, the list and the session say so. AgentHub does not move the session to
+another account for that reason, because you decide which plan pays. If you use a chat app or a
+webhook, you also get [one message](#usage-limits-and-account-failover) in the last seven days and one
+when the token is refused, as long as a session runs on the account.
 
 **Remove a token.** Running sessions on it go on until they are restarted or switched. After that, a
 session for which you chose this account needs a new choice. The others use your default account or
