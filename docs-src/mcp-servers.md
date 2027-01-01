@@ -23,6 +23,9 @@ if you like, a **Description**, then pick one of two tabs:
 | **From API URL** | **Spec URL** of an OpenAPI or GraphQL API, **Spec type** (`auto`, `openapi`, `graphql`), an optional **Base URL** and an optional **Secret** (a token, or a JSON object) | An MCP server run by the hub, with one tool for each API operation, or each GraphQL query and mutation |
 | **Raw MCP config** | One server entry as a JSON object, for example `{ "type": "http", "url": "https://mcp.example.com/mcp" }`. Not a whole `.mcp.json`. | That entry, copied unchanged into the session's MCP config |
 
+A new name can have letters (a to z), digits, `.`, `-` and `_`, but not two underscores in a row. An
+entry you saved earlier keeps its name. See [Names in a session](#names-in-a-session).
+
 A raw entry can describe any server the agent's CLI understands: a remote HTTP server with a
 `url` and `headers`, or a local stdio server with `command`, `args` and `env`. A stdio server
 runs inside the session pod, so the program has to exist in the session image.
@@ -33,9 +36,24 @@ delete only your own entries. Shared entries are read-only, and you cannot see t
 configuration. When you delete an entry, running
 sessions keep it until they restart, and go without it from then on. Routines go without it from their next run.
 
+## Names in a session
+
+Agents do not take every character in a tool's name. In a session, each character other than a letter, a
+digit, `-` or `_` becomes `_`, for all agents alike. The tools of `docs.example` are then called
+`mcp__docs_example__…` or, in OpenCode, `docs_example_…`.
+
+If a session has two servers that end up with one name, such as `docs.example` and `docs_example`, the second
+gets a number: `docs_example_2`. **⚠ Session problems** shows both names, and the agent is told too. The form
+in Settings already warns you when a new name is the same as that of another server. You can still save it.
+
+- **Allow rules** use the configured name of a server that got a new one: `mcp__docs.example__*`. In Claude Code, a
+  server without a number keeps the translated spelling: `mcp__docs_example__*`. An approval question shows
+  the right one.
+- **Blocks in a shared session** ignore the spelling: blocking `docs.example` or `docs_example` blocks both.
+
 ## When a server is missing at startup
 
-With updated Codex, Cursor and OpenClaw runtimes, the session starts with the
+With updated Codex, Cursor, OpenClaw and OpenCode runtimes, the session starts with the
 entries it can use. Open **⚠ Session problems** in the session bar. Under
 **MCP servers at startup**, the session owner can see which server was
 skipped and why. The agent gets the same information. The notice omits
@@ -59,7 +77,7 @@ The notice covers up to 50 entries. It describes startup configuration only.
 A server can still be offline or require sign-in. The whole configuration
 must be valid JSON with an `mcpServers` object when supplying a server map.
 Older runtime images may still stop on the first unsupported entry.
-Claude Code skips an unsupported entry silently, while OpenCode reports it only in the log.
+Claude Code skips an unsupported entry silently.
 
 ## Attaching servers to a session
 
