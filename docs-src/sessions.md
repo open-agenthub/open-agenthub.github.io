@@ -146,6 +146,28 @@ a session.
 What you have written stays when you look at another page, until you start the task or cancel it. Reloading
 the browser clears it.
 
+### Cancel a start, or lose the connection {#cancel-a-start}
+
+**Cancel** works until the task has been sent to the hub, for example while a new project is being created.
+Nothing is started then; a project that was already created stays. After that the page says that it is too
+late and offers **Open session** or **Open routine**, where you can stop or delete it.
+
+If the connection breaks while a task starts, the page asks the hub for about 15 seconds what became of it.
+If it still does not know, press **Start task** or **Save routine** again: the same start never counts twice. If
+you changed the task meanwhile and the first one had arrived, the page tells you and waits for another press.
+
+After reloading the page during a start, the hub opens the session if there is one. Otherwise it tells you that
+nothing was started, or that it does not know yet. The text of the task is not kept.
+
+- This works in the same browser tab and for up to 7 days. Closing the tab ends it: look in the session list
+  before you start the task again.
+- A routine can show that the cluster did not confirm its schedule. It may not run then. Press **Save routine** again on
+  the same page, or delete it and create it again.
+- It works the same in every edition, for everyone who can start sessions. Scripts can use it too: send a new UUID as the
+  `Idempotency-Key` header with `POST /api/sessions`, and repeat the request with the same UUID and the same content.
+
+### Examples, rules and more options
+
 **Or start from an example** fills in a text with parts in [brackets]. Replace them: a routine is not
 saved while one is left, and a task that starts now asks you once.
 
