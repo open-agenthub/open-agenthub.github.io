@@ -13,6 +13,24 @@ hook. Signal still needs a conversation before it can announce the end of a sess
 Long answers are split across several messages. Permission prompts expire after about
 30 minutes; after that, answer in the web terminal.
 
+## Which answers reach the chat
+
+You get the agent's answer when its turn ends. Codex and OpenCode send it at once, Claude
+when it has waited at its prompt for a minute. Cursor sends a short notice without the text.
+
+After a turn that changed something, AgentHub asks Claude, Codex and Cursor whether a part of
+it belongs in the [skill library](/skills). From version 1.48, the agent's reply to that does
+not reach Telegram, Signal or Slack, also when the agent saved a skill. You still see it in
+the session. This holds for autonomous and scheduled sessions too: their "done" message shows
+what the run answered.
+
+You still get a message when the agent asks something at that point, or when you or another
+agent wrote in the meantime. Claude then sends its first answer and the new one together. If
+both are too long for one message, the first is shortened and says "full answer in the session".
+
+Update the runtime images together with the hub. A session that still runs an older image
+behaves as before until it is restarted.
+
 ## Answer a question from chat
 
 In a linked Telegram or Signal chat, or in a Slack session thread on Enterprise,
