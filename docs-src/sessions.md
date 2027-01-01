@@ -34,6 +34,25 @@ older 07:00 UTC task to 08:00 Berlin time, change **both** the hour and the zone
 apply to future runs. To change the agent, billing, policy, system prompt or runtime settings,
 [duplicate the session](#duplicate-a-session) with the new values and delete the old one.
 
+### When a routine has no schedule {#missing-schedule}
+
+A routine only runs while the cluster has a schedule for it. If that is missing, because the hub stopped while it
+saved the routine or because somebody removed the schedule in the cluster, the lists say **No schedule** and the routine shows
+**No schedule in the cluster. This routine does not run.**
+
+**Create schedule again** puts it back. The button is there for the owner. Collaborators see whom to ask, and viewers see the
+text only.
+
+- The routine starts on its schedule right away, also if it was paused before.
+- It uses the access you have now. If a secret, a sign-in, the project or an MCP server it needs is gone, you get
+  the reason and no schedule is created. Put it back, or create the routine again without it.
+- If the routine was being moved to another project, it belongs to the project shown in the list.
+- If the routine was created with its own API sources and the hub stopped before saving them, create it as a new routine. For
+  routines from before this feature the hub cannot tell, and asks you to check the sources.
+
+If the cluster does not answer, the list shows no such notice: it is then not known whether the schedule is there.
+This works the same in every edition.
+
 ### Browser
 
 A routine can use the [integrated browser](/browser) if you turn on **Let this routine use the browser**. Every run
