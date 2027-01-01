@@ -143,3 +143,8 @@ followed by the title at deletion. Older entries and sessions without a saved ti
 show only **Deleted session**. Each entry still counts toward the original owner's
 usage and spend. Deleting a session does not reset a limit or make its history available
 to other users.
+
+If a cost report arrives after deletion, the hub uses the saved billing details.
+API charges count toward the budget for the month the report arrives. Subscription
+estimates stay out of the budget. Without saved billing details, the hub cannot
+tell whether a reported cost was an API charge.
