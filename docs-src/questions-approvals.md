@@ -67,10 +67,11 @@ Where requests are raised depends on the agent:
 - **Claude Code, Codex and OpenCode** ask AgentHub on every tool call, so switching auto approve on
   or off takes effect in the running session.
 - **OpenCode** also follows a `deny` at the top level of `permission` in your own or the repository's
-  `opencode.json` (from 1.47.0): the tool does not run, even with auto approve. An `ask` there
+  `opencode.json` (from 1.47.0), even with auto approve. A rule in an agent definition comes
+  after it and can allow the tool again; AgentHub's rules decide in every case. An `ask` there
   changes nothing, because AgentHub asks already. Until AgentHub's permission plugin has loaded,
-  OpenCode has no model and does nothing. That is also the case if `permission` contains a value other
-  than `allow`, `ask` or `deny`.
+  OpenCode has no model and does nothing. With a value other than `allow`, `ask` or `deny` in
+  `permission`, OpenCode does not start to work.
 - **Cursor** and **OpenClaw** read the auto-approve setting once at start; changing it needs a
   restart.
 - **OpenClaw** has no per-call hook: an interactive OpenClaw session asks in its own terminal only,
