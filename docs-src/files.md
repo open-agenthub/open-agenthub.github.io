@@ -30,6 +30,9 @@ finish the upload, including after a change of owner.
 Look for **Waiting for files** in the session list. If the task needs a file from
 you, it also appears in your Inbox. Select **Choose file** to supply it again
 or **Retry** to use the local copy. Both actions keep the same session.
+If the browser cannot save a replacement, keep the tab open and choose that
+file again. If it cannot record the change at all, reopening the page could
+send the original file.
 **Start without the file** (or **Start without the missing files**) tells the
 agent which files are absent.
 **Delete** removes the session. After 30 minutes the task ends without starting if
