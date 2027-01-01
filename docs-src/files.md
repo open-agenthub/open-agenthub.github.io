@@ -10,6 +10,8 @@ Collaborators of a shared session; Viewers read only
 
 ## Start a task with files
 
+Available from 1.47.0 in both editions.
+
 In **New task**, select **+** below the description, paste an image into the description
 or drop files onto it. Check the names and sizes, then select **Start task**. The browser
 sends the files to the new session. The agent gets their names and locations with your
@@ -17,7 +19,7 @@ first message. You can find them again in **Files**.
 
 ![Choose plus to attach files. Select the cross beside a name to remove the file.](/img/start/task-files.svg)
 
-This works for one-time tasks with any agent in both editions. You can attach up to five
+This works for one-time tasks with any agent. You can attach up to five
 files totalling 50 MiB, with up to 20 MiB per image. The usual file type and storage limits
 apply. Routines and webhooks need their own inputs for each run.
 
