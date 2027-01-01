@@ -137,7 +137,8 @@ once. Choose **Decline** to send nothing. The next upload asks again, even
 with auto-approve on. A chat notification can take you to AgentHub.
 You cannot approve from a chat app.
 
-- Available in Community and Enterprise with the integrated browser.
+- Available from version 1.45.0 in Community and Enterprise with the
+  integrated browser.
   A Collaborator can ask the agent to upload a file. Only the owner can
   approve. Viewers and share links cannot approve. Routines cannot upload.
 - Choose up to ten files with a combined size of at most 50 MiB. The

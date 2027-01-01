@@ -82,6 +82,7 @@ Roles used on these pages:
 | Project files shared between sessions | Community | Agent | [Session files](/files#sharing-files-between-sessions-of-a-project) |
 | Integrated browser, clipboard | Community | Owner, Collaborator; Viewer watches | [Integrated browser](/browser) |
 | Preview a page served from the session | Community | Owner | [Previewing a page](/preview) |
+| Send files to a website after the owner approves the selection (from 1.45.0) | Community | Owner approves; Owner, Collaborator ask | [Integrated browser](/browser#sending-files-to-a-website) |
 | Pop the browser out, drag tear-off | Community | Owner, Collaborator, Viewer | [Integrated browser](/browser#pop-out-into-its-own-window) |
 | Network port requests | Community | Agent asks, owner approves | [Network ports](/network-ports) |
 | Secret store, project selection, session grants | Community | Owner | [Secrets](/secrets) |
@@ -124,6 +125,7 @@ Roles used on these pages:
 | Saved MCP servers, API URL servers, inline MCP config | Community | Owner | [MCP servers for sessions](/mcp-servers) |
 | Org MCP catalog | Community; per-entry sharing Enterprise | Admin | [MCP servers for sessions](/mcp-servers#org-mcp-catalog-admins) |
 | Share MCP entries with users and groups | Enterprise | Owner | [MCP servers for sessions](/mcp-servers#sharing-your-entries-enterprise) |
+| Choose per session whether a repository's own agent settings are used (from 1.45.0) | Community | Owner | [Repository agent settings](/repository-settings) |
 | GitHub and GitLab tokens and OAuth connections | Community | Owner, operator | [Git](/git) |
 | External MCP clients (remote HTTP, stdio) | Community | Everyone | [MCP clients](/mcp) |
 | Continue a session on your workstation | Community | Owner | [Continue locally](/local-sessions) |
