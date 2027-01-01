@@ -152,7 +152,9 @@ chat app.
 Open **Uploads without asking** in the session and choose **Remove**
 next to a website to stop future uploads. A transfer already underway
 can finish. Check the conversation for the website, names, sizes and
-result of each selection. A website may still require you to submit
+result of each selection. **Sent without asking** means the browser received
+the files. **Allowed without asking** means permission applied but delivery
+is not confirmed. A website may still require you to submit
 its form.
 
 Closing and reopening the browser keeps the permission. Restarting the
