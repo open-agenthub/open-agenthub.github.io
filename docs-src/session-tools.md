@@ -107,7 +107,7 @@ some of them. It cannot be given a library server the parent does not have, see
 Whether a child uses a repository's own MCP servers, hooks and plugins depends on its parent and on
 [what you allowed](/repository-settings#sessions-that-an-agent-starts).
 
-`session_convert` keeps the conversation for Claude, Codex and OpenCode. Cursor and OpenClaw start a new
+From version 1.48, `session_convert` keeps the conversation for Claude, Codex, OpenCode and OpenClaw. Cursor starts a new
 conversation in the same workspace. It fails while the session is running or when the session
 is not autonomous.
 
@@ -169,6 +169,23 @@ client, resume the session yourself in AgentHub.
 | `agents_list` | The agents this session can reach: id, title (the agent's name), description, phase. Marks the session itself. |
 | `agent_send` | Sends a message or task of up to 4,000 characters. `to` is a session id or a unique title. |
 | `agent_inbox` | Fetches new messages, up to four per call. `waitSeconds` (up to 60) waits for new ones. |
+
+If a session fails or takes a long time to start, ask the coordinator to check
+`agents_list` or `session_get`. For sessions under the same owner, `startProblem`
+explains the problem and suggests an action. For example, check the repository
+address and access after a clone failure. The time in `since` is when the hub
+first noticed the problem. It can be unknown for older sessions. A true `retry`
+means a later start may help. False means to wait or fix the cause first.
+An unknown value means the hub cannot recommend a retry.
+
+The parent receives one inbox message when a child fails or has been waiting
+for a suitable machine for two minutes. If the wait turns into a failure,
+the failure replaces an unread wait. If the parent already received the wait,
+the failure arrives separately. Check `session_get` for the latest status.
+If automatic recovery gives up after a cluster problem, the parent gets a message
+and can see why the session is paused and when to resume it.
+The tools keep the existing access rules in both editions. A shared session
+in Enterprise keeps its limited view.
 
 For a normal message, call `agent_send` with the destination and message text. The
 receiver’s runtime determines when it picks up the message. Two flags change the timing.
