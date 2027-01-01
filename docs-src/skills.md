@@ -104,7 +104,12 @@ and the library version are both kept.
 1. Ask the agent to read the latest version with `get_skill` into a **different directory**.
 2. Compare the instructions and helper files. Apply the changes you want to that fresh copy.
 3. Upload the combined copy with `upload_skill`. The session normally supplies the starting
-   version. For an inline edit you can give `base_version` explicitly.
+   version. If it cannot identify the copy, give `base_version` explicitly after comparing.
+
+A comparison folder keeps its starting version across proxy restarts. Downloading into
+it again replaces an untouched copy, including renamed helpers. If you edited or added
+files, choose an empty folder instead. A skill created in the session also receives
+updates while unchanged and continues to upload your next edit automatically.
 
 To deliberately replace the current version with your copy, use `replace: true` after
 comparing. To bring back a saved version of your own skill, use `restore_skill_version`.
