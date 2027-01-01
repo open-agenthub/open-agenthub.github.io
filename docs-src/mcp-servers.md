@@ -61,6 +61,16 @@ must be valid JSON with an `mcpServers` object when supplying a server map.
 Older runtime images may still stop on the first unsupported entry.
 Claude Code skips an unsupported entry silently, while OpenCode reports it only in the log.
 
+## Updating routines
+
+When you or an administrator edit a saved MCP server, AgentHub updates routines that select
+it directly or through a project. A routine waiting for an unrelated repair does not delay the save.
+
+Deleting a server or changing who can use it also checks routines waiting for repair. If AgentHub
+says some routines still need updating, a run can use the previous configuration until repair
+succeeds. The hub retries pending updates every minute and checks all configured routines every
+30 minutes. If access must end immediately, revoke the credential at the provider.
+
 ## Attaching servers to a session
 
 **MCP servers** is a section of its own on **New task** and in **Edit session**:
