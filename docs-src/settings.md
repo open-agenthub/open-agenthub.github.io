@@ -150,6 +150,7 @@ merge request event, for example a review session for every new merge request.
    - **Events**: `opened` and `reopened` by default; also `updated`, `closed`, `merged`.
    - **Repository filter** (optional): part of `group/repo`. Other repositories are ignored.
    - **Prompt template**: the session's prompt. The placeholders below are filled from the event.
+     Begin it with text of your own: the title and description come from whoever opened the request.
    - **Agent**, and whether to **Auto-approve tool permissions**. See [Auto approve](/auto-approve).
 
    ```text

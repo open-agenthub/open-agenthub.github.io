@@ -285,6 +285,23 @@ Deploy the new backend and frontend. Running sessions need no runtime update.
   an older runtime resume correctly, but cannot recover the last turns their saved state missed
   from a trimmed history.
 
+### 1.46.1
+
+**Security fix: move every session to the new runtime.** Before 1.46.1, the first message of a
+session could be read as command-line options of the agent program when it had that form.
+
+- Update the hub first. Then move every existing session to the new runtime: choose
+  **⋯ → Update now** in a running session, or pause and resume it. A paused session gets the new
+  runtime when you resume it. A session that still uses an older runtime keeps the old behaviour.
+- Before you restart a session, look at its menu. If it says **State not saved**, wait for the next
+  successful save first.
+- If you pinned runtime images or digests, update them. If you build your own images, rebuild them.
+- Until everything is updated, check your [webhooks](/settings#webhooks) for prompt templates whose
+  first text comes from a pull request, such as <code v-pre>{{title}}</code> or <code v-pre>{{description}}</code>. Replace such a
+  webhook with one whose template begins with fixed text that you write. It has a new address and
+  secret, which you enter at your git host. This lowers the risk for the time being; it does not
+  replace the update.
+
 ### Archive cleanups after 1.3.0 and 1.4.0
 
 Releases up to 1.3.0 could store provider login data in session state archives in object storage:
