@@ -136,7 +136,7 @@ In an interactive session, choose how long to allow uploads.
 
 - **Only this time** sends the listed files once. The next upload asks
   again. This is the first choice, even with auto-approve on.
-- **This website for this session** also lets the agent send later files
+- **Allow until restart** also lets the agent send later files
   without asking until the session restarts. This includes files a
   Collaborator asks the agent to send. Choose it only if you trust the
   website with those files too.
