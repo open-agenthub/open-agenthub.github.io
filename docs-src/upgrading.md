@@ -302,6 +302,19 @@ session could be read as command-line options of the agent program when it had t
   secret, which you enter at your git host. This lowers the risk for the time being; it does not
   replace the update.
 
+### 1.47.0
+
+- Update the hub first, then the sessions: choose **Update now**, or pause and resume them.
+- Finish updating all hub replicas before starting or resuming tasks with attachments,
+  because an older replica can resume a task without its files.
+- Look for a forgotten `deny` in `opencode.json` files. It now
+  [takes effect](/questions-approvals#permission-requests); before, AgentHub's approval overrode it.
+- Secrets whose name begins with `BUN_` no longer reach a session as a variable.
+  [Rename them or deliver them as a file](/secrets#storing-a-secret). While old and new hub replicas
+  run side by side, an old one can still hand over such a variable; the next change or start settles that.
+- An `enabled_providers` list from an organisation's remote OpenCode configuration is not kept. Put it into
+  `opencode.json`.
+
 ### Archive cleanups after 1.3.0 and 1.4.0
 
 Releases up to 1.3.0 could store provider login data in session state archives in object storage:

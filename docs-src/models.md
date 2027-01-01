@@ -95,6 +95,11 @@ Other waits at start or from npm are not covered. If the cache is empty, the
 CLI may log a background install warning. The built-in approval plugin works without
 the SDK.
 
+For a repository with an `.opencode` folder, OpenCode installs its plugin package there and waits for it. If the
+registry does not answer, it goes on without that package after about half a minute, or about a minute
+if the folder has its own `package.json` (from 1.47.0). AgentHub switches off the security audit of this one
+install, because it took more than 3 GB of memory. `npm` in the workspace still audits.
+
 The model endpoint still needs to be reachable. Workspace installs and npm plugins
 listed in your project configuration use their usual registry settings. An existing
 `.npmrc` in either session directory takes precedence in that directory.
