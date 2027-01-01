@@ -76,6 +76,7 @@ Roles used on these pages:
 
 | Feature | Edition | Who | Page |
 | --- | --- | --- | --- |
+| Attach files when starting a task (from 1.47.0) | Community | Owner | [Session files](/files#start-a-task-with-files) |
 | Files pane: upload, previews, download | Community | Owner, Collaborator; Viewer reads | [Session files](/files) |
 | Delete session files | Community; Collaborators need Enterprise sharing | Owner, Collaborator | [Session files](/files#deleting-a-file) |
 | Files from the agent, presenting a file | Community | Agent | [Session files](/files#files-from-the-agent) |

@@ -146,7 +146,8 @@ repositories and prompts you trust while credentials are present.
 a session.
 
 1. **Describe it** the way you would to a colleague. Leave it empty to start a session and write in
-   the chat. Below it you can open the **System prompt**, for standing rules.
+   the chat. For a one-time task, [attach files or paste an image](/files#start-a-task-with-files)
+   for the agent to read with your first message. Below it you can open the **System prompt**, for standing rules.
 2. **Name** the session if you like, and choose a [project](/projects); the **?** next to it says what a project is. Without a name it takes the
    first words of the task.
 3. **Agent, billing and model**: see [Agent and billing](#agent-and-billing).
