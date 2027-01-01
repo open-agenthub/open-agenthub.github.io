@@ -41,7 +41,10 @@ From version 1.46, a session that another session started gets the settings only
 - Each repository either belongs to that session as well, or you chose **Use the repository's agent settings** for it before.
 
 An agent cannot allow another repository itself, also not with `repositorySettings: true`. If the settings are left out, the
-agent is told why. To allow a repository, start a session with it yourself and tick the box.
+agent is told why.
+
+To allow a repository, open the session that the agent started, then **⋯** and **Use them and restart**. AgentHub remembers
+that for the repository. You can also start a session with the repository yourself and tick the box.
 
 This also applies to your own scripts that send `parentSessionId`.
 
