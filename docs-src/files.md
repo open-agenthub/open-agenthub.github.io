@@ -27,8 +27,11 @@ Otherwise it keeps a copy for recovery until confirmation, sign-out or 24 hours.
 If you close the page during upload, open the same session again. Only its owner can
 finish the upload, including after a change of owner.
 
-If a file is missing, choose it again or select **Retry**. This uses the same session.
-**Start without the missing files** tells the agent which files are absent.
+Look for **Waiting for files** in the session list. If the task needs a file from
+you, it also appears in your Inbox. Select **Choose file** to supply it again
+or **Retry** to use the local copy. Both actions keep the same session.
+**Start without the file** (or **Start without the missing files**) tells the
+agent which files are absent.
 **Delete** removes the session. After 30 minutes the task ends without starting if
 files are still missing. An upload in progress can finish within an hour of creation.
 Pausing the session does not stop the countdown. If you resume without a saved
