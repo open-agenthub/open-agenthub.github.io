@@ -102,6 +102,9 @@ some of them. It cannot be given a library server the parent does not have, see
 - a self-delete timer such as `"12h"` (`autoDeleteAfter`);
 - `accountFailover: "off"`, to keep it on its account when that account hits a usage limit.
 
+Whether a child uses a repository's own MCP servers, hooks and plugins depends on its parent and on
+[what you allowed](/repository-settings#sessions-that-an-agent-starts).
+
 `session_convert` keeps the conversation for Claude, Codex and OpenCode. Cursor and OpenClaw start a new
 conversation in the same workspace. It fails while the session is running or when the session
 is not autonomous.

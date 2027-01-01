@@ -83,11 +83,14 @@ Roles used on these pages:
 | Integrated browser, clipboard | Community | Owner, Collaborator; Viewer watches | [Integrated browser](/browser) |
 | Preview a page served from the session | Community | Owner | [Previewing a page](/preview) |
 | Send files to a website after the owner approves the selection (from 1.45.0) | Community | Owner approves; Owner, Collaborator ask | [Integrated browser](/browser#sending-files-to-a-website) |
+| Allow uploads to a website until the session restarts (from 1.46.0) | Community | Owner | [Integrated browser](/browser) |
+| Websites a routine may send its files to without asking (from 1.46.0) | Community | Owner | [Integrated browser](/browser#routine-uploads) |
 | Pop the browser out, drag tear-off | Community | Owner, Collaborator, Viewer | [Integrated browser](/browser#pop-out-into-its-own-window) |
 | Network port requests | Community | Agent asks, owner approves | [Network ports](/network-ports) |
 | Secret store, project selection, session grants | Community | Owner | [Secrets](/secrets) |
 | Secret requests from the agent | Community | Agent asks, owner answers | [Secrets](/secrets#when-an-agent-asks-for-a-secret) |
 | Skill library, versions, live sync | Community | Everyone | [Skill library](/skills) |
+| Skill form notices a version saved meanwhile (from 1.46.0) | Community | Everyone for their own skills | [Skill library](/skills#when-somebody-saves-the-skill-while-you-edit-it) |
 | Share and publish skills | Enterprise | Admin; users if allowed | [Skill library](/skills#sharing-skills-enterprise) |
 
 ## Account, usage and administration
@@ -126,6 +129,7 @@ Roles used on these pages:
 | Org MCP catalog | Community; per-entry sharing Enterprise | Admin | [MCP servers for sessions](/mcp-servers#org-mcp-catalog-admins) |
 | Share MCP entries with users and groups | Enterprise | Owner | [MCP servers for sessions](/mcp-servers#sharing-your-entries-enterprise) |
 | Choose per session whether a repository's own agent settings are used (from 1.45.0) | Community | Owner | [Repository agent settings](/repository-settings) |
+| Default for a repository's own agent settings (from 1.46.0) | Community | Admin | [Repository agent settings](/repository-settings#for-administrators-the-default) |
 | GitHub and GitLab tokens and OAuth connections | Community | Owner, operator | [Git](/git) |
 | External MCP clients (remote HTTP, stdio) | Community | Everyone | [MCP clients](/mcp) |
 | Continue a session on your workstation | Community | Owner | [Continue locally](/local-sessions) |

@@ -52,7 +52,7 @@ included it starting with [#439](https://github.com/open-agenthub/open-agenthub/
 | `browser_navigate` | Open a URL |
 | `browser_snapshot` | Read the visible text and element references of the page |
 | `browser_click`, `browser_type` | Click an element, type into a field |
-| `browser_upload` | Ask the owner to send one selection of files to a website |
+| `browser_upload` | Send a selection to a website with the owner’s permission |
 | `browser_upload_status` | Wait for approval and send the approved selection |
 | `browser_upload_cancel` | Withdraw a request before delivery starts |
 | `browser_download_status` | List recent downloads or get a saved file’s local path by transfer ID |
@@ -132,21 +132,49 @@ from the page. A site can send the files on as soon as the agent selects
 them, even before anyone presses Submit. AgentHub does not check the
 contents for secrets.
 
-Choose **Send file** or **Send files** to allow that selection
-once. Choose **Decline** to send nothing. The next upload asks again, even
-with auto-approve on. A chat notification can take you to AgentHub.
-You cannot approve from a chat app.
+In an interactive session, choose how long to allow uploads. **Allow until restart** is available
+from version 1.46.
+
+- **Only this time** sends the listed files once. The next upload asks
+  again. This is the first choice, even with auto-approve on.
+- **Allow until restart** also lets the agent send later files
+  without asking until the session restarts. This includes files a
+  Collaborator asks the agent to send. Choose it only if you trust the
+  website with those files too.
+- **Decline** sends nothing.
+
+Permission covers every page on the exact HTTPS website. For example,
+allowing `https://example.com` covers `https://example.com/reports`.
+It excludes `https://portal.example.com`, `https://example.com:8443`
+and HTTP. When only **Send file** or **Send files** is available,
+approval applies to that selection alone. You cannot approve from a
+chat app.
+
+Open **Uploads without asking** in the session and choose **Remove**
+next to a website to stop future uploads. A transfer already underway
+can finish. Check the conversation for the website, names, sizes and
+result of each selection. **Sent without asking** means the browser received
+the files. **Allowed without asking** means permission applied but delivery
+is not confirmed. A website may still require you to submit
+its form.
+
+Closing and reopening the browser keeps the permission. Restarting the
+session clears it, including when you resume it or update its runtime.
+Changing the mode or owner clears it too. Copies start with no permissions.
 
 - Available from version 1.45.0 in Community and Enterprise with the
   integrated browser.
   A Collaborator can ask the agent to upload a file. Only the owner can
-  approve. Viewers and share links cannot approve. Routines cannot upload.
+  approve or remove permission. Viewers and share links cannot approve.
+  [Routine uploads](#routine-uploads) have separate permissions.
 - Choose up to ten files with a combined size of at most 50 MiB. The
   [Files limits](/files#size-limits) also apply. The field must accept
   multiple files if you send more than one.
 - A website can read selected files later. The browser keeps up to
   100 MiB across 32 selections. If upload space is full, finish any
   forms first, then close their tabs or reload those pages to free space.
+  If **Back** restores a cached page, it can no longer read its earlier
+  selection. Ask the agent to select the files again if needed.
 - Use HTTPS. HTTP works only on loopback for local testing. Workspace
   files must be ordinary files. Hidden folders, credential paths and
   links are excluded.
@@ -154,7 +182,7 @@ You cannot approve from a chat app.
   the page and request the selection again. If delivery is uncertain,
   check the website first to avoid sending a duplicate.
 
-For tool calls, give `browser_upload` the latest snapshot reference for
+In an interactive session, give `browser_upload` the latest snapshot reference for
 the file input, button or label as `ref`. Each entry in `files` takes
 either a `fileId` from the session’s Files or an absolute workspace `path`.
 
@@ -266,6 +294,36 @@ browser** when you create the routine or later in **Edit session**. It applies f
   tools, or the browser tools are denied.
 
 Allow it for sites you trust: a page can try to give the agent instructions, and nobody is there to notice.
+
+### Routine uploads
+
+Available from version 1.46 in Community and Enterprise.
+
+For example, to send a weekly report to a supplier, open **Edit session**
+and turn on the browser. Under **Allow uploads without asking**, enter
+the supplier's HTTPS website, one per line, then save. You can also set
+this when creating a routine. Only the owner can change the list.
+It starts empty, including for copies.
+
+Choose up to ten websites you trust. Each entry covers every page on
+that exact host and port. Subdomains and other ports need separate entries.
+The agent can copy anything it can read into its output folder. A website
+can read selected files immediately and pass them on.
+
+- Additions apply from the next run. Remove a line and save to stop new
+  uploads immediately. An upload already underway can finish. Saving with
+  the browser off clears the list. If the list changed while you were
+  editing, compare the saved websites with your draft before saving again.
+- Ask the agent to write the report in the fresh output folder named in
+  the `browser_upload` tool description and supply its absolute path.
+  The tool refuses Files IDs, other folders, hidden files and links.
+  The usual limits of ten files and 50 MiB per selection apply.
+- The run gets an immediate refusal for an unlisted website. No approval
+  card appears. Check the conversation for file names, sizes and results.
+  The run summary and any completion message count files by website
+  and flag refusals or uncertain deliveries. These counts reflect the end
+  of the run, even if a file is confirmed later. A run can still succeed
+  after a refusal. Check the website before retrying an uncertain upload.
 
 **Routines that exist already:** saving the switch also updates the routine's runtime, from its next run. A run in
 progress is not touched. A routine with a container image of its own keeps that image. If it is built on an older
