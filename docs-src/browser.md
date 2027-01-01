@@ -82,8 +82,9 @@ it available to the agent and everyone who can read the session’s [Files](/fil
   order or start a new report. Completed files follow the usual Files retention rules.
 - If the portal is embedded in another page, press **Save next download**
   before opening its menu and choosing the file. Stay in the same browser tab.
-- Exports built entirely in the page using `blob:` or `data:` are not yet
-  available. The agent cannot yet upload a file to a website.
+- You can also save files the page creates itself, such as a CSV export or
+  a PDF invoice. Use the same control and click the page’s download link.
+  The same size and time limits apply. The agent cannot yet upload files.
 
 For tool calls, use `browser_click` with `download: true`, then pass its
 `transferId` to `browser_download_status`. If the file was saved but the
