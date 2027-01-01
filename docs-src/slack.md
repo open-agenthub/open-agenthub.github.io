@@ -22,6 +22,8 @@ web terminal has the full context.
 Later questions, permission prompts and the final "finished" or "failed" line go to the
 same thread. So does a notice when the session expires.
 
+For what counts as an answer, see [Which answers reach the chat](/chat#which-answers-reach-the-chat).
+
 As on Telegram and Signal, only some sessions report that they are waiting:
 
 | Runtime | Opens a thread | Permission prompts in Slack |
