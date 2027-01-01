@@ -286,12 +286,16 @@ browser** when you create the routine or later in **Edit session**. It applies f
 - **Every run starts signed out.** Nothing is kept from one run to the next, so there are no saved sign-ins.
   The agent can sign in with a [session secret](/secrets) where a user name and password are enough.
 - **Nobody helps.** If a site asks for a code or a captcha, the run cannot go on there. The agent is told not to
-  guess, and to begin its result with *Stopped at a sign-in:* and what the site asked for. The run still counts as
-  finished, so read the result and not only the status.
+  guess, and to begin its result with *Stopped at a sign-in:* and what the site asked for.
+- **A run that cannot do its task ends as failed** (from version 1.50). The session, your inbox and the chat message
+  name the site and what to do, for example: *The run stopped: example.com asks for a code. Do the task in a session and
+  enter the code in its browser.* For a sign-in, you can also give the routine a [browser secret](/secrets#signing-in-with-a-browser-secret). What the
+  agent did before is in its result. The next run starts normally. The agent decides this, so read the
+  result of a finished run as well. Before version 1.50, such a run always counted as finished.
 - **You can watch.** During a run the browser appears beside the conversation as in any other session. People who
   can open the routine see the pages too.
 - **Auto approve** is a separate choice. If it is off, `mcp__agenthub_browser__*` has to be on the list of allowed
-  tools, or the browser tools are denied.
+  tools, or the browser tools are denied. That includes the one that ends a run as failed.
 
 Allow it for sites you trust: a page can try to give the agent instructions, and nobody is there to notice.
 
