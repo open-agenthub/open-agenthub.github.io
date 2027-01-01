@@ -128,9 +128,10 @@ licence these controls show a licence notice instead.
 
 ## For operators
 
-During a rolling upgrade, update the hub before relying on conflict checks.
-Until the session has the new runtime, an older agent can send changed text
-without its starting version. With object storage, the hub also writes a copy
+Update the hub first, then the sessions. Until a session runs the new runtime,
+it can send changed text without the starting version needed for conflict checks.
+
+With object storage, the hub also writes a copy
 for older hub versions. If that copy fails or is still being written, an older
 hub can show stale instructions or missing helpers. Read the skill on the
 updated hub before editing it.
