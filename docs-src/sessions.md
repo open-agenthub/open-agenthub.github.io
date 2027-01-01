@@ -183,7 +183,7 @@ does not count twice. The text of the task is not kept.
 - This works in the same browser tab and for up to 7 days. Closing the tab ends it: look in the session list
   before you start the task again.
 - A routine can show that the cluster did not confirm its schedule. It may not run then. Press **Save routine** again on
-  the same page. If the notice stays, delete the routine and create it again.
+  the same page. After that, the list tells you if it has [no schedule](#missing-schedule), and you can create it there.
 - While a hub is being updated from a version without this feature, pressing again can still start a second session.
 - It works the same in every edition, for everyone who can start sessions. Scripts can use it too: send a new UUID as the
   `Idempotency-Key` header with `POST /api/sessions`, and repeat the request with the same UUID and the same content.
@@ -407,6 +407,9 @@ deleted at that time in any case.
 **All sessions**, the **⋯** menu of an open session and the **Auto-delete** card in **Edit session** show
 the time that is left, for example *Deletes in 2 d 23 h (3 days after the last activity)*. The sidebar shows
 *Deletes in …* only when less than a day and less than a quarter of the set time is left.
+
+People you share the session with by name, through a group or through a project see the time that is left too,
+but cannot change it. Someone who opens it through a share link does not see it.
 
 The minimum is five minutes and the maximum 365 days. Deleting a session also deletes its stored state
 and files.

@@ -306,6 +306,45 @@ Both editions support dictation for signed-in users who can write in the
 composer, including named Enterprise Collaborators. Viewers and share links
 have no microphone. The terminal and the shell have no dictation control.
 
+### Talk with the agent: conversation mode
+
+Select the waveform button next to the microphone while the message field is empty. Read the notice and
+select **Start**. Then it goes round by itself:
+
+1. Speak, and pause when you are done.
+2. Your words appear and are sent after four seconds. **Edit** puts them into the message field,
+   **Discard** lets you say it again. A touch or a key in the panel stops the countdown; then only
+   **Send now** sends.
+3. When the agent is done, its final answer is read aloud. **Interrupt and speak** ends the reading.
+4. It listens again, until you select **End conversation** or press Escape. Words you have not sent then
+   go into the message field.
+
+While the agent works, **Stop the agent** ends its turn; **End conversation** ends only the conversation.
+
+A long answer is read for about 45 seconds; **Read on** continues. Tables, diagrams, code blocks and code in
+a line longer than 40 characters are left out, and so is what looks like a key.
+
+::: warning Mind who is listening
+Everything else in the answer is read aloud, also confidential text. Leaving out what looks like a key is a
+help for the ear and no protection: a short password in the answer would be read.
+:::
+
+Under **Options** you choose the language you speak, **Send only when I tap**, and whether answers are read
+aloud.
+
+Approvals and questions are announced, but you always answer them by hand. The microphone is closed
+meanwhile, and also while an answer is read. A page in the background pauses and goes on when you select
+**Continue**; words from before an interruption are sent only when you select **Send now**. If you start the mode in a
+second tab, the first one ends its own.
+
+**Where your voice and the answers go:** your voice takes the same way as dictation, to your browser's speech
+service or to your hub's transcription service; the notice says which. Answers are spoken only by voices
+installed on your device. If there is none for the language, the panel says so and the answer stays text;
+add a voice in your system's speech settings.
+
+Conversation mode works with Claude, Codex and OpenCode. Cursor and OpenClaw sessions show only their terminal,
+so there is no clear answer to read; dictation works there as before.
+
 ### When browser dictation does not work
 
 - **Disabled microphone** — Open Workspace directly over HTTPS. If the page
@@ -349,6 +388,29 @@ To allow browser speech recognition without operating a service, leave
 A configured endpoint takes precedence. Service failures never switch users
 to browser recognition. To hide the microphone, clear the endpoint and set
 the browser option to false. Reload Workspace after configuration changes.
+
+### Use the browser first, then your server
+
+With both available you can put them in an order:
+
+```yaml
+dictation:
+  order: "browser,server"
+  endpoint: https://example.com/v1/audio/transcriptions   # or bundled.enabled: true
+  model: local
+```
+
+Speech then goes to the browser's own recognition. If the browser has none, or its service does not work, the
+page moves on to your server, says so, and stays there until it is loaded again. The notice names both places
+before the first word.
+
+::: warning Audio reaches the browser vendor
+With this order audio may go to the browser vendor although you run a server. Leave `order` empty to keep
+all audio on your server.
+:::
+
+The other way does not exist: the chart refuses `server,browser`, because an outage of your service would then
+send its audio to the browser vendor.
 
 ### Run the bundled speech service
 
