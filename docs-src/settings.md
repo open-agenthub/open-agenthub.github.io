@@ -96,7 +96,8 @@ see it, with a hint when the endpoint is off. See [MCP clients](/mcp).
 - **Secrets**: named values delivered into sessions as files or environment variables. See
   [Secrets](/secrets).
 - **MCP servers**: your personal library of MCP servers for sessions. See [MCP servers](/mcp-servers).
-- **Skills**: your skill library. See [Skills](/skills).
+- **Skills**: add, edit, share and delete skills. To look around in them, use **Skills** in the sidebar (from version 1.48). See
+  [Skills](/skills).
 
 ## Notifications
 

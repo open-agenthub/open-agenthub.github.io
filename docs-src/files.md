@@ -49,6 +49,8 @@ is too old, ask your administrator to update it before trying again.
 
 ## Opening the Files pane
 
+From version 1.48, a line below the files leads to [the skills of this session](/skills#the-skills-of-one-session).
+
 Click **Files** in the session bar at the bottom. The pane opens beside the conversation, with the file
 list on the left and a preview on the right. Drag the seam between the pane and the conversation
 to resize it, and close it with **Files** again, with **Chat** in the bar or with Esc. On a phone the pane

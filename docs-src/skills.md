@@ -9,6 +9,44 @@ works out is there for the next.
 **Edition:** Community · Enterprise for sharing with other users, groups or everyone ·
 **Who:** every user for their own skills; admins for sharing and publishing settings
 
+## See what your agents know
+
+From version 1.48, **Skills** in the sidebar shows everything your agents have learned so far. A skill is a short guide for
+one kind of task. Agents write one when they have solved something, and read it by themselves the next time.
+
+- **Recently learned** comes first: skills that are new or were improved in the last seven days, with who did it.
+- Below it are all skills from A to Z. Each one says what it is good for and where it was learned. Names are shown as words;
+  the real name, which the agent uses, stands beside them.
+- On the left you choose one library: a project, **Personal**, **Organisation** (shared with everyone) or **Shared with you**.
+  On a phone this is a list above the search. Skills of a project that was deleted are under **From a deleted project**. They
+  are kept, but no session uses them.
+- **Search** covers all libraries, or the one you chose. If the operator set up [search by meaning](#for-operators), the field
+  says **Describe what you need** and your own words are enough. Otherwise it finds the words you type. It returns the 50 best
+  hits.
+
+You see only skills you may read: your own and those shared with you. In a project that somebody shares with you, you do not
+see the project's skills unless they are shared with you as well.
+
+### Read a skill
+
+Click a skill to read its guide. Its files are next to it. The page has its own address, so you can bookmark it.
+
+**What changed** lists every version with its time, who saved it and why. Choose a version to see what is different from the
+one before, or pick another one to compare with. Added lines are green, removed lines are red. Very long comparisons are shown
+in parts.
+
+**Restore this version** brings an older version of your own skill back. It becomes the newest version, with its text and
+files, and nothing is lost.
+
+A version saved by a session names that session if you may open it. Otherwise it says *a session*.
+
+### The skills of one session
+
+Open **Files** in a session. The line below the files, for example *177 skills, 1 saved here*, leads to the skills this
+session can use and those it saved itself.
+
+To add, edit, share or delete a skill, use Settings, as described next. **Add a skill** and **Edit in Settings** lead there.
+
 ## Managing skills in Settings
 
 Open **Settings → Skills**. The list shows each skill with its version (`v3`), its project if it
@@ -141,6 +179,11 @@ edits without a conflict check. Restart on an updated runtime to get that check.
 On the Enterprise edition, admins see **Sharing** on their own skills in Settings → Skills: **Share
 with everyone**, with selected **Users**, or with **Groups** from your OIDC provider. Recipients get
 the skill read-only, in Settings and in their sessions.
+
+From version 1.48, people a skill is shared with see the version that was current when the sharing began, and every later one.
+You see all versions of your own skills. Changing the list keeps this for everyone who stays on it. If you remove somebody and
+add them again, it starts anew. For skills that were shared before the update, it starts with the version that is current at
+the update. If you restore an older version, it becomes a new one, and the people you share with see it.
 
 Under **Settings → Skill publishing**, an admin can tick **Allow users to publish skills to
 everyone**. Users then see **Publish to everyone** on their own skills. Without an Enterprise
