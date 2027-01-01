@@ -132,21 +132,48 @@ from the page. A site can send the files on as soon as the agent selects
 them, even before anyone presses Submit. AgentHub does not check the
 contents for secrets.
 
-Choose **Send file** or **Send files** to allow that selection
-once. Choose **Decline** to send nothing. The next upload asks again, even
-with auto-approve on. A chat notification can take you to AgentHub.
-You cannot approve from a chat app.
+In an interactive session, choose how long to allow uploads.
+
+- **Only this time** sends the listed files once. The next upload asks
+  again. This is the first choice, even with auto-approve on.
+- **Allow until restart** also lets the agent send later files
+  without asking until the session restarts. This includes files a
+  Collaborator asks the agent to send. Choose it only if you trust the
+  website with those files too.
+- **Decline** sends nothing.
+
+Permission covers every page on the exact HTTPS website. For example,
+allowing `https://example.com` covers `https://example.com/reports`.
+It excludes `https://portal.example.com`, `https://example.com:8443`
+and HTTP. When only **Send file** or **Send files** is available,
+approval applies to that selection alone. You cannot approve from a
+chat app.
+
+Open **Uploads without asking** in the session and choose **Remove**
+next to a website to stop future uploads. A transfer already underway
+can finish. Check the conversation for the website, names, sizes and
+result of each selection. **Sent without asking** means the browser received
+the files. **Allowed without asking** means permission applied but delivery
+is not confirmed. A website may still require you to submit
+its form.
+
+Closing and reopening the browser keeps the permission. Restarting the
+session clears it, including when you resume it or update its runtime.
+Changing the mode or owner clears it too. Copies start with no permissions.
 
 - Available from version 1.45.0 in Community and Enterprise with the
   integrated browser.
   A Collaborator can ask the agent to upload a file. Only the owner can
-  approve. Viewers and share links cannot approve. Routines cannot upload.
+  approve or remove permission. Viewers and share links cannot approve.
+  Routines cannot upload.
 - Choose up to ten files with a combined size of at most 50 MiB. The
   [Files limits](/files#size-limits) also apply. The field must accept
   multiple files if you send more than one.
 - A website can read selected files later. The browser keeps up to
   100 MiB across 32 selections. If upload space is full, finish any
   forms first, then close their tabs or reload those pages to free space.
+  If **Back** restores a cached page, it can no longer read its earlier
+  selection. Ask the agent to select the files again if needed.
 - Use HTTPS. HTTP works only on loopback for local testing. Workspace
   files must be ordinary files. Hidden folders, credential paths and
   links are excluded.
