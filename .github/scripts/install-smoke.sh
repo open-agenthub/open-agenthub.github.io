@@ -48,32 +48,70 @@ done
 # first request arrives. A smoke test that races is worse than none, because the failure looks
 # like a broken chart.
 #
+# The answer is read from the log of the finished pod. Attached to the pod instead, kubectl can come
+# too late for a container that ends at once, and then an answer that did arrive is lost.
+#
 # With a key secret given, the request carries that Secret's API key. The probe pod reads it from
 # the Secret itself, so the key never appears on a command line, in the pod's arguments or in
 # this job's log.
+REQUEST='
+      set --
+      [ -z "$AGENTHUB_API_KEY" ] || set -- -H "Authorization: Bearer $AGENTHUB_API_KEY"
+      http=$(curl -sS -o /tmp/answer -w "%{http_code}" --max-time 20 "$@" "$URL" 2>/tmp/error)
+      echo "curl exit $?, HTTP $http"
+      cat /tmp/error
+      head -c 20000 /tmp/answer 2>/dev/null || true'
+
+# ask <name> <url> [secret]: one request. Leaves everything it printed in $out and the status in $code.
+out='' code=''
+ask() {
+  local pod="smoke-$1-$$" url="$2" secret="${3:-}" env=''
+  [ -z "$secret" ] || env="
+    - name: AGENTHUB_API_KEY
+      valueFrom: { secretKeyRef: { name: $secret, key: api-key } }"
+  out="$($KCTL create -f - 2>&1 <<EOF
+apiVersion: v1
+kind: Pod
+metadata: { name: $pod }
+spec:
+  restartPolicy: Never
+  containers:
+  - name: curl
+    image: curlimages/curl:8.11.1
+    env:
+    - { name: URL, value: "$url" }$env
+    command:
+    - sh
+    - -c
+    - |$REQUEST
+EOF
+)" || { code=''; return 0; }
+  if $KCTL wait --for=jsonpath='{.status.phase}'=Succeeded "pod/$pod" --timeout=60s >/dev/null 2>&1; then
+    out="$($KCTL logs "$pod" 2>&1 || true)"
+  else
+    out="the probe pod did not finish: $($KCTL get pod "$pod" -o jsonpath='{.status.phase} {.status.containerStatuses[*].state}' 2>&1 || true)"
+  fi
+  code="$(printf '%s\n' "$out" | sed -n '1s/^curl exit [0-9]*, HTTP \([0-9]*\)$/\1/p')"
+  $KCTL delete pod "$pod" --ignore-not-found --wait=false >/dev/null 2>&1 || true
+}
+# One line for each try, so that a run that only needed a moment can be told from one that never got an answer.
+tried() { say "$1, attempt $2: $(printf '%s\n' "$out" | head -n 1)"; }
+# The whole last output: when this fires, the status alone hides why.
+show_last() {
+  printf '  [smoke] last output:\n%s\n' "$(printf '%s' "$out" | head -c 2000)" >&2
+  $KCTL get endpoints -o wide >&2 2>/dev/null || true
+}
+
 probe() {
-  local name="$1" url="$2" expect="$3" secret="${4:-}"
-  local code attempt=0 out='' pod overrides
+  local name="$1" url="$2" expect="$3" secret="${4:-}" attempt=0
   while [ $attempt -lt 20 ]; do
     attempt=$((attempt + 1))
-    pod="smoke-$name-$attempt-$$"
-    if [ -n "$secret" ]; then
-      overrides="$(printf '{"spec":{"containers":[{"name":"%s","image":"curlimages/curl:8.11.1","env":[{"name":"AGENTHUB_API_KEY","valueFrom":{"secretKeyRef":{"name":"%s","key":"api-key"}}}],"command":["sh","-c","curl -s -o /dev/null -w %%{http_code} --max-time 20 -H \\"Authorization: Bearer $AGENTHUB_API_KEY\\" %s"]}]}}' "$pod" "$secret" "$url")"
-      out="$($KCTL run "$pod" --rm -i --restart=Never --quiet \
-        --image=curlimages/curl:8.11.1 --overrides="$overrides" 2>&1 || true)"
-    else
-      out="$($KCTL run "$pod" --rm -i --restart=Never --quiet \
-        --image=curlimages/curl:8.11.1 --command -- \
-        curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" 2>&1 || true)"
-    fi
-    code="$(printf '%s' "$out" | tr -d '\r\n' | tail -c 3)"
+    ask "$name-$attempt" "$url" "$secret"
     [ "$code" = "$expect" ] && { say "$name answered HTTP $code (attempt $attempt)"; return 0; }
+    tried "$name" "$attempt"
     sleep 5
   done
-  # The last response in full, not just the parsed code: when this fires it is usually because
-  # kubectl could not run the probe at all, and the bare code hides that.
-  printf '  [smoke] last probe output: %s\n' "$out" >&2
-  $KCTL get endpoints -o wide >&2 2>/dev/null || true
+  show_last
   fail "$name never answered HTTP $expect ($url)"
 }
 
@@ -88,12 +126,12 @@ probe() {
 config_url="http://$RELEASE-backend.$NS.svc.cluster.local/api/config"
 config=''
 for attempt in 1 2 3 4 5 6; do
-  config="$($KCTL run "smoke-config-$attempt-$$" --rm -i --restart=Never --quiet \
-    --image=curlimages/curl:8.11.1 --command -- curl -s --max-time 20 "$config_url" 2>/dev/null || true)"
-  case "$config" in *'"version"'*) break ;; esac
+  ask "config-$attempt" "$config_url"
+  case "$code $out" in '200 '*'"version"'*) config="$out"; break ;; esac
+  tried config "$attempt"
   sleep 5
 done
-case "$config" in *'"version"'*) ;; *) fail "the backend never answered $config_url" ;; esac
+[ -n "$config" ] || { show_last; fail "the backend never answered $config_url"; }
 api="http://$RELEASE-backend.$NS.svc.cluster.local/api/sessions"
 case "$config" in
   *'"authMode":"apiKey"'*)
