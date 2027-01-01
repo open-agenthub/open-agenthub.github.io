@@ -8,6 +8,19 @@ memory.
 **Edition:** Community · **Who:** session owner and Collaborators control it; Viewers watch;
 operators enable it and size it
 
+For sign-in, you can [allow a browser secret on specific sites](./secrets#signing-in-with-a-browser-secret)
+and tell the agent which name to use. Check the exact address before you approve.
+
+If you grant the first browser secret while the browser is running, the first
+attempt to type it by name can restart the browser. Sign-in cookies stay.
+The agent sees this message when that happens.
+
+> The browser restarted. Open tabs, unsaved input and sign-ins not kept in cookies were lost. Direct browser access (9222) is now off. Open the page again.
+
+Ask the agent to reopen
+the sign-in page and try again. Update the session and browser if either is
+too old to type by name.
+
 ## Starting a browser
 
 New browser sessions hide the startup warning about command-line flags. You do not need to
