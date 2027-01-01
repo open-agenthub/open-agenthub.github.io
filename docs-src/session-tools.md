@@ -141,6 +141,8 @@ The parent receives one inbox message when a child fails or has been waiting
 for a suitable machine for two minutes. If the wait turns into a failure,
 the failure replaces an unread wait. If the parent already received the wait,
 the failure arrives separately. Check `session_get` for the latest status.
+If automatic recovery gives up after a cluster problem, the parent gets a message
+and can see why the session is paused and when to resume it.
 The tools keep the existing access rules in both editions. A shared session
 in Enterprise keeps its limited view.
 
