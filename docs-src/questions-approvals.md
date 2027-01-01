@@ -58,7 +58,8 @@ Only the session owner gets the buttons; a Viewer or Collaborator sees no approv
 
 The same request is sent to your linked [Telegram, Signal](/chat) or [Slack](/slack) chat, where
 you can answer it as well. Whichever answer arrives first counts. A request nobody answers expires
-after its waiting period. Codex refuses an unanswered request and reports that the tool was
+after its waiting period. If you interrupt the agent while a request waits, the request disappears with
+the call within a few seconds; requests of agents in the background stay. Codex refuses an unanswered request and reports that the tool was
 blocked; it does not open a second terminal approval menu. Other agents may fall back to a
 terminal prompt in an Interactive session. In an unattended session the tool is not run.
 
