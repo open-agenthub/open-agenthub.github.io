@@ -40,6 +40,7 @@ export default defineConfig({
           { text: 'Questions and approvals', link: '/questions-approvals' },
           { text: 'Inbox', link: '/needs-you' },
           { text: 'Auto approve', link: '/auto-approve' },
+          { text: 'Repository agent settings', link: '/repository-settings' },
           { text: 'Connections', link: '/connections' },
           { text: 'Provider login', link: '/provider-login' },
           { text: 'Switch provider', link: '/provider-switching' },

@@ -479,6 +479,7 @@ is paused or deleted. The agent manages them with built-in tools; see
 
 ## Related pages
 
+- [A repository's agent settings](/repository-settings)
 - [Projects](/projects): grouping, ordering and moving sessions
 - [Workspace](/workspace): the conversation view
 - [Questions and approvals](/questions-approvals)
