@@ -81,6 +81,8 @@ Limits:
 | `session_list` | Lists this session's direct children |
 | `session_get` | Reads one session by id |
 | `session_wait` | Polls a session until it has `Succeeded` or `Failed`, or until a timeout (at most 24 hours) |
+| `session_pause` | Saves and pauses a running session. |
+| `session_resume` | Requests a restart of a paused or failed session. |
 | `session_delete` | Deletes a descendant session: pod and record. Its own children are not deleted. |
 | `session_convert` | Turns a finished or paused autonomous descendant into an interactive session that a person can take over |
 
@@ -120,6 +122,38 @@ Among its owner's own sessions, an agent can list, read and message:
 
 `session_delete` and `session_convert` work only on the session's own descendants. The agent
 never reaches another user's sessions, except shared ones in the Enterprise Edition (below).
+
+## Pause and resume
+
+Ask an agent to pause a child session when it has finished its turn, or resume
+one that needs to continue. Give a reason. Open the target session's actions menu
+to see who requested the change, when and why.
+
+These tools work in all editions. A session can act on its descendants and on
+other sessions in the same project. Both sessions must belong to you. Sharing
+a session does not grant this permission. An agent cannot pause itself or
+control a routine. External MCP clients act as their authenticated owner and
+can target that owner's sessions without a calling session.
+
+In **Project settings → Session controls**, clear **Allow agents to pause and
+resume your sessions in this project** and save to turn this off. The setting is
+on by default. Both projects must allow the action. Outside a project there is
+no switch, so a parent can still manage its descendants.
+
+**Pause** waits up to 30 seconds for an idle turn. If the agent cannot confirm
+that it is idle, decide whether to allow an interruption with `interrupt=true`.
+Even then, the current session must save successfully before it can pause.
+
+**Resume** needs a saved conversation unless AgentHub can confirm that a failed
+first start never reached the agent. After three resume attempts within an hour,
+including failed attempts, check the session yourself. The limit applies across
+callers for that session.
+
+If you paused the session, a calling session must ask you before resuming it.
+Only you can approve. **Allow one resume** applies to that pause for ten minutes
+after you answer. A change of owner or project cancels the request. Older pauses
+and pauses made through the script API also need your approval. For an external
+client, resume the session yourself in AgentHub.
 
 ## Messaging other agents
 
