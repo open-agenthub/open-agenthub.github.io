@@ -1,5 +1,0 @@
-<<<<<<<< HEAD:docs/assets/session-tools.md.Mt2y_4vh.lean.js
-import{_ as t,o as s,c as o,a2 as n}from"./chunks/framework.SiCi1vp-.js";const p=JSON.parse('{"title":"Built-in tools inside a session","description":"","frontmatter":{},"headers":[],"relativePath":"session-tools.md","filePath":"session-tools.md","lastUpdated":1798811178000}'),a={name:"session-tools.md"};function r(i,e,d,c,h,l){return s(),o("div",null,[...e[0]||(e[0]=[n("",64)])])}const g=t(a,[["render",r]]);export{p as __pageData,g as default};
-========
-import{_ as t,o as s,c as o,a2 as n}from"./chunks/framework.SiCi1vp-.js";const p=JSON.parse('{"title":"Built-in tools inside a session","description":"","frontmatter":{},"headers":[],"relativePath":"session-tools.md","filePath":"session-tools.md","lastUpdated":1798784181000}'),r={name:"session-tools.md"};function a(i,e,d,h,c,l){return s(),o("div",null,[...e[0]||(e[0]=[n("",56)])])}const g=t(r,[["render",a]]);export{p as __pageData,g as default};
->>>>>>>> origin/docs/mcp-server-names:docs/assets/session-tools.md.BwwXOWYi.lean.js
