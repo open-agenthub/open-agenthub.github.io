@@ -91,6 +91,7 @@ Roles used on these pages:
 | Secret store, project selection, session grants | Community | Owner | [Secrets](/secrets) |
 | Secret requests from the agent | Community | Agent asks, owner answers | [Secrets](/secrets#when-an-agent-asks-for-a-secret) |
 | Skill library, versions, live sync | Community | Everyone | [Skill library](/skills) |
+| Skills page: recently learned, search over all libraries, compare versions (from 1.48.0) | Community | Everyone | [Skill library](/skills#see-what-your-agents-know) |
 | Skill form notices a version saved meanwhile (from 1.46.0) | Community | Everyone for their own skills | [Skill library](/skills#when-somebody-saves-the-skill-while-you-edit-it) |
 | Share and publish skills | Enterprise | Admin; users if allowed | [Skill library](/skills#sharing-skills-enterprise) |
 
