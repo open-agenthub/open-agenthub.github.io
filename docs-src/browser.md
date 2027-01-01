@@ -308,7 +308,8 @@ can read selected files immediately and pass them on.
 
 - Additions apply from the next run. Remove a line and save to stop new
   uploads immediately. An upload already underway can finish. Saving with
-  the browser off clears the list.
+  the browser off clears the list. If the list changed while you were
+  editing, compare the saved websites with your draft before saving again.
 - Ask the agent to write the report in the fresh output folder named in
   the `browser_upload` tool description and supply its absolute path.
   The tool refuses Files IDs, other folders, hidden files and links.
@@ -316,7 +317,8 @@ can read selected files immediately and pass them on.
 - The run gets an immediate refusal for an unlisted website. No approval
   card appears. Check the conversation for file names, sizes and results.
   The run summary and any completion message count files by website
-  and flag refusals or uncertain deliveries. A run can still succeed
+  and flag refusals or uncertain deliveries. These counts reflect the end
+  of the run, even if a file is confirmed later. A run can still succeed
   after a refusal. Check the website before retrying an uncertain upload.
 
 **Routines that exist already:** saving the switch also updates the routine's runtime, from its next run. A run in
