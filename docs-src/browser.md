@@ -60,7 +60,7 @@ It can save a PDF even when the website opens it in a new tab. Each download
 gets a separate file, so a second invoice named `invoice.pdf` keeps the first one intact.
 
 To download a file yourself, press **Save next download** in the browser bar,
-then click the download link on the website. Press **Cancel save** to change
+then click the download link on the website. On a phone, the button shows a down arrow. Press **Cancel** to change
 your mind. If the browser is in a separate window, use the button in the
 session. Without that first step the file is discarded. The **↓ Downloaded**
 line in the conversation includes **Open in Files**.
