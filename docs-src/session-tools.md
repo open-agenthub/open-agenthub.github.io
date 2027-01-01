@@ -143,6 +143,13 @@ no switch, so a parent can still manage its descendants.
 **Pause** waits up to 30 seconds for an idle turn. If the agent cannot confirm
 that it is idle, decide whether to allow an interruption with `interrupt=true`.
 Even then, the current session must save successfully before it can pause.
+Pausing stops background processes. For an autonomous task, the agent must
+request an interruption and only you can resume it afterward. The agent can
+check the mode with `session_get`.
+
+An autonomous restart sends the original task again. An agent may retry it
+only if AgentHub can confirm the task never started. Once you convert it to
+an interactive session, the interactive rules apply.
 
 **Resume** needs a saved conversation unless AgentHub can confirm that a failed
 first start never reached the agent. After three resume attempts within an hour,
