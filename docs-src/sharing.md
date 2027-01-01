@@ -226,7 +226,7 @@ Collaborator, because a Viewer cannot answer.
 ## Telegram messages for Collaborators
 
 In Enterprise, if the owner shares a session directly with you as a **Collaborator**,
-you can receive results, failures and decision requests in your own private Telegram
+you can receive questions, results, failures and decision requests in your own private Telegram
 chat. Each message names the owner. This also applies to existing direct shares.
 Viewers, share links and access inherited from a parent session, group or project
 do not qualify.
@@ -237,6 +237,24 @@ direct share. To stop them for one session, tap **Turn off messages** in Telegra
 or change **Send me messages on Telegram** under **Inbox → Shared with you**. Use the same
 switch to turn them back on. This changes only your own notifications.
 
+For a single Claude Code question that takes one choice or a written answer,
+use Telegram’s **Reply** on the exact message that asks it. If you see
+**Please answer this one in AgentHub**, open the session link and answer
+there. This applies to multiple questions, multiple selections, other agents
+and older session runtimes that cannot identify the type of question.
+
+Your answer reaches the terminal with your account name, for example
+`[Reply from Alex] Use the blue version`. The name goes first, so a reply such
+as `/clear` arrives as text and does not run as a command. Starting a new turn
+or closing the dialog in AgentHub closes the copies. An old reply cannot
+answer the next question.
+
+Only one chat reply can win. If delivery fails before typing starts, you can
+try again while the question is open. After an interruption, allow up to a
+minute for the session to accept another reply. If AgentHub cannot tell whether the
+session received the answer, it closes the question. Check the session before
+sending anything else.
+
 For a decision, choose the numbered option or, when the request allows a written
 answer, use Telegram’s **Reply** on that exact message. A new message on its own
 does not go to the shared session. The first accepted answer counts. The agent
@@ -245,8 +263,9 @@ who answered. A command approval notice tells you the owner needs to act.
 You cannot approve commands from these copies.
 
 Messages already delivered stay in your chat after access ends. Their buttons
-stop working, even if the owner shares the session with you again. A hub restart
-or a full queue can drop a copy; the session itself always shows the result.
+and replies stop working, even if the owner shares the session with you again.
+A hub restart or a full queue can drop a notification. Open the session to
+check what the agent is waiting for.
 
 ## MCP restrictions for the whole session
 
