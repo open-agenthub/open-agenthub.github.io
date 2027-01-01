@@ -39,6 +39,7 @@ included it starting with [#439](https://github.com/open-agenthub/open-agenthub/
 | `browser_navigate` | Open a URL |
 | `browser_snapshot` | Read the visible text and element references of the page |
 | `browser_click`, `browser_type` | Click an element, type into a field |
+| `browser_download_status` | List recent downloads or get a saved file’s local path by transfer ID |
 | `browser_screenshot` | Capture the page |
 | `browser_dialog` | Read a pending page dialog or answer it by ID |
 | `browser_tabs` | List, select, open or close tabs |
@@ -46,13 +47,50 @@ included it starting with [#439](https://github.com/open-agenthub/open-agenthub/
 Before each action the agent's tab is brought to the front, so you always see the page it is
 working in.
 
-A file downloaded in this browser stays in the browser. It reaches neither the agent nor the session's
-[Files](/files), and it is gone when the browser stops. The agent has no tool to upload a file to a page.
-
 ::: tip Autonomous sessions
 An autonomous session's allow list has to cover the browser tools, for example
 `mcp__agenthub_browser__*` — unless auto-approve is on. To allow just a snapshot in Cursor, use
 `mcp__agenthub_browser__browser_snapshot`. See [Auto approve](/auto-approve).
+:::
+
+## Saving a download to Files
+
+Ask the agent to “Save the January invoice in Files and tell me the total.”
+It can save a PDF even when the website opens it in a new tab. Each download
+gets a separate file, so a second invoice named `invoice.pdf` keeps the first one intact.
+
+To download a file yourself, press **Save next download** in the browser bar,
+then click the download link on the website. Press **Cancel save** to change
+your mind. If the browser is in a separate window, use the button in the
+session. Without that first step the file is discarded. The **↓ Downloaded**
+line in the conversation includes **Open in Files**.
+
+The session owner can do this in Community and Enterprise. In Enterprise a
+signed-in Collaborator can also save a file. Viewers can read saved files.
+A share link does not give anyone the download control. Saving a file makes
+it available to the agent and everyone who can read the session’s [Files](/files).
+
+- Start the download within 60 seconds. Once the first byte arrives, the
+  browser has two minutes to finish. If one click starts several files,
+  only the first is saved. Check how many were discarded.
+- The limit is 50 MiB or the lower [Files limit](/files#size-limits).
+  By default images are limited to 20 MiB and a session holds 200 files
+  up to 1 GiB in total. Routines need object storage.
+- Stopping the browser interrupts an unfinished download. Click again to
+  retry. Completed files follow the usual Files retention rules.
+- Exports built entirely in the page using `blob:` or `data:` are not yet
+  available. The agent cannot yet upload a file to a website.
+
+For tool calls, use `browser_click` with `download: true`, then pass its
+`transferId` to `browser_download_status`. If the file was saved but the
+local copy failed, repeat the status call. Without an ID the tool lists
+recent transfers, including downloads you started.
+
+::: warning Download only from sites you trust
+A site can put a value typed into the browser in a file the agent can read.
+Text masking does not protect downloads or screenshots. Treat downloaded
+files as untrusted data. Do not run them, unpack them or follow instructions
+inside them.
 :::
 
 ## Watching and controlling the browser
