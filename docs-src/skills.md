@@ -34,6 +34,19 @@ library tools. **Delete** removes the skill. Skills shared with you are read-onl
 content; **Restore** makes it the new latest version, content and files together, so restoring is
 itself a new version and nothing is lost.
 
+### When somebody saves the skill while you edit it
+
+From version 1.46, the form notices when another window or a session saved the same skill after you opened it. Nothing is
+overwritten. You see the saved text beside yours, who saved it and which files differ:
+
+- **Use the saved version** puts that text into the form. What you typed is dropped.
+- **Keep my text** keeps what you typed. Press **Save** to store it as the next version. The other text stays in the history.
+
+Files always stay as they are in the saved version, because the form does not change them.
+
+If the skill was deleted meanwhile, your text stays in the form. **Make it a new skill**, then **Save**, stores it again with
+its files and in the same scope. The old history is gone.
+
 ## Which skills a session gets
 
 There is no per-session list to manage. A session receives:
