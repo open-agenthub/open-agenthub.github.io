@@ -33,6 +33,9 @@ Outside a repository the first successfully authenticated host is the default.
 If login times out, check network access and the port before changing permissions.
 To start a session on pull requests, [configure a webhook](/settings#webhooks).
 
+A repository can bring its own MCP servers, hooks and plugins for the agent. You choose for each session
+[whether they are used](/repository-settings).
+
 ## Option 2 — connect an account over OAuth
 
 Users click **Connect** on the Account page and authorize once; sessions then clone and
