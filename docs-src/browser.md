@@ -8,7 +8,7 @@ memory.
 **Edition:** Community · **Who:** session owner and Collaborators control it; Viewers watch;
 operators enable it and size it
 
-For sign-in, you can [allow a browser secret on specific sites](./secrets#signing-in-with-a-browser-secret)
+For sign-in, you can [allow a browser secret on specific sites](/secrets#signing-in-with-a-browser-secret)
 and tell the agent which name to use. Check the exact address before you approve.
 
 If you grant the first browser secret while the browser is running, the first

@@ -231,7 +231,7 @@ chat. Each message names the owner. This also applies to existing direct shares.
 Viewers, share links and access inherited from a parent session, group or project
 do not qualify.
 
-[Link your account](./chat.md#_4-link-your-account) in a private chat with the bot
+[Link your account](/chat.md#_4-link-your-account) in a private chat with the bot
 and enable **Send me Telegram notifications**. Messages are on by default for each
 direct share. To stop them for one session, tap **Turn off messages** in Telegram
 or change **Send me messages on Telegram** under **Inbox → Shared with you**. Use the same
