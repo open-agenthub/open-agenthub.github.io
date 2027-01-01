@@ -140,9 +140,12 @@ You cannot approve from a chat app.
 - Available in Community and Enterprise with the integrated browser.
   A Collaborator can ask the agent to upload a file. Only the owner can
   approve. Viewers and share links cannot approve. Routines cannot upload.
-- Choose up to ten files with a combined size of at most 49 MiB. The
+- Choose up to ten files with a combined size of at most 50 MiB. The
   [Files limits](/files#size-limits) also apply. The field must accept
   multiple files if you send more than one.
+- A website can read selected files later. The browser keeps up to
+  100 MiB across 32 selections. If upload space is full, finish any
+  forms first, then close their tabs or reload those pages to free space.
 - Use HTTPS. HTTP works only on loopback for local testing. Workspace
   files must be ordinary files. Hidden folders, credential paths and
   links are excluded.
