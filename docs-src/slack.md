@@ -93,16 +93,19 @@ is uncertain, check the session before sending the same message again.
 
 ### Who can answer
 
-Only the session's owner can reply in its thread, send `!status` or press the permission
-buttons. If the session is [shared](/sharing), its Collaborators can too; Viewers cannot.
-This matters when the thread is in a channel (a channel override, the fallback channel, or
-`!new` sent in a channel): everyone in the channel can read the thread, but nobody else can
-drive the session from it.
+In Enterprise, the owner and [Collaborators](/sharing) can reply in a session's
+thread, answer questions and send `!status`. Viewers cannot. Everyone in the
+channel can read the thread.
+
+**Only the session owner can allow or deny a command or network request**, just
+as in the web app. This includes **Allow (don't ask again)**. If you press a
+permission button as a Collaborator, Slack shows you a private note. The request
+stays open for the owner. Ask the owner to answer in the thread or in AgentHub.
 
 The bot recognises you by your Slack profile email, which must belong to exactly one
 AgentHub user; if two accounts share the email, nobody is recognised, the owner included. This
 works even when you have turned off **Send me Slack notifications**, so you can still answer your
-existing threads. Anyone else who replies or clicks gets a short note that only they can see,
+existing threads. Anyone without write access who replies or clicks gets a private note,
 once per session, and nothing they sent reaches the session. A Slack user whose email
 matches no AgentHub account is told once how the matching works.
 
