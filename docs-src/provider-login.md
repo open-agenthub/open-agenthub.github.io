@@ -95,6 +95,10 @@ on the account in the last seven days, AgentHub also sends you [one message](#us
 accepts the token, the list and the session say so, and you get one message. AgentHub does not move the session to another account for that reason,
 because you decide which plan pays.
 
+**Remove a token.** Running sessions on it go on until they are restarted or switched. After that, a
+session for which you chose this account needs a new choice. The others use your default account or
+another one that is available, and its plan pays.
+
 A setup token is not used for sessions with [your own model server](/sessions#own-endpoint).
 
 ## Several accounts per provider
