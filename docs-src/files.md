@@ -8,6 +8,37 @@ download what is there. Sessions of the same project can also read each other's 
 **Edition:** Community (collaborator access needs Enterprise sharing) · **Who:** session owner;
 Collaborators of a shared session; Viewers read only
 
+## Start a task with files
+
+In **New task**, select **+** below the description, paste an image into the description
+or drop files onto it. Check the names and sizes, then select **Start task**. The browser
+sends the files to the new session. The agent gets their names and locations with your
+first message. You can find them again in **Files**.
+
+![Choose plus to attach files. Select the cross beside a name to remove the file.](/img/start/task-files.svg)
+
+This works for one-time tasks with any agent in both editions. You can attach up to five
+files totalling 50 MiB, with up to 20 MiB per image. The usual file type and storage limits
+apply. Routines and webhooks need their own inputs for each run.
+
+The files stay in the draft while you visit another page in AgentHub. No file is sent
+before you start. Keep the tab open if the browser says it cannot save a local copy.
+Otherwise it keeps a copy for recovery until confirmation, sign-out or 24 hours.
+If you close the page during upload, open the same session again. Only its owner can
+finish the upload, including after a change of owner.
+
+If a file is missing, choose it again or select **Retry**. This uses the same session.
+**Start without the missing files** tells the agent which files are absent.
+**Delete** removes the session. After 30 minutes the task ends without starting if
+files are still missing. An upload in progress can finish within an hour of creation.
+Pausing the session does not stop the countdown. If you resume without a saved
+conversation, the new conversation needs the files again. If the agent received
+the task just before a connection failure, check what it did before you resume.
+
+Finish updating all hub replicas before starting or resuming tasks with attachments,
+because an older replica can resume a task without its files. If the runtime image
+is too old, ask your administrator to update it before trying again.
+
 ## Opening the Files pane
 
 Click **Files** in the session bar at the bottom. The pane opens beside the conversation, with the file
