@@ -156,13 +156,15 @@ If the connection breaks while a task starts, the page asks the hub for about 15
 If it still does not know, press **Start task** or **Save routine** again: the same start never counts twice. If
 you changed the task meanwhile and the first one had arrived, the page tells you and waits for another press.
 
-After reloading the page during a start, the hub opens the session if there is one. Otherwise it tells you that
-nothing was started, or that it does not know yet. The text of the task is not kept.
+After reloading the page during a start, the page opens the session if there is one. Otherwise it tells you that it is
+not known yet, and asks again when you reload or come back to the tab. You can start the task again in the same tab: it
+does not count twice. The text of the task is not kept.
 
 - This works in the same browser tab and for up to 7 days. Closing the tab ends it: look in the session list
   before you start the task again.
 - A routine can show that the cluster did not confirm its schedule. It may not run then. Press **Save routine** again on
-  the same page, or delete it and create it again.
+  the same page. If the notice stays, delete the routine and create it again.
+- While a hub is being updated from a version without this feature, pressing again can still start a second session.
 - It works the same in every edition, for everyone who can start sessions. Scripts can use it too: send a new UUID as the
   `Idempotency-Key` header with `POST /api/sessions`, and repeat the request with the same UUID and the same content.
 
