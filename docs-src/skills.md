@@ -88,6 +88,30 @@ Every session gets the built-in `skill-library` MCP server:
 
 Uploads go to the session's project, or to your personal library when the session has no project.
 
+## When two sessions edit the same skill
+
+In both editions, a downloaded skill in the session’s skill folder follows library updates.
+An unchanged older copy cannot roll the library back. The check includes helper files and
+their names. Local edits to a library copy stay in the session until you upload them.
+
+If the library has moved on, the agent gets the current version number. Your local edit
+and the library version are both kept.
+
+1. Ask the agent to read the latest version with `get_skill` into a **different directory**.
+2. Compare the instructions and helper files. Apply the changes you want to that fresh copy.
+3. Upload the combined copy with `upload_skill`. The session normally supplies the starting
+   version. For an inline edit you can give `base_version` explicitly.
+
+To deliberately replace the current version with your copy, use `replace: true` after
+comparing. To bring back a saved version of your own skill, use `restore_skill_version`.
+Both actions create a new version. Shared skills remain read-only for recipients.
+Use a new name to save a separate copy or recover an edit to a deleted skill.
+
+After a restart, a folder without version information that matches an earlier version
+gets the latest copy. If the contents differ and the name already exists, compare the
+local files before uploading. Older sessions without version tracking can still send
+edits without a conflict check. Restart on an updated runtime to get that check.
+
 ## Sharing skills (Enterprise)
 
 On the Enterprise edition, admins see **Sharing** on their own skills in Settings → Skills: **Share
