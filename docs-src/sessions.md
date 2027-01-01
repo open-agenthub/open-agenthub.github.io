@@ -357,6 +357,15 @@ with **Open workspace** or **Open terminal**, and **Keep auto-approve** to keep 
 without asking. Claude, Codex and OpenCode continue the same conversation. Cursor and OpenClaw start
 a new conversation in the same workspace: the files stay, the chat history does not.
 
+## Resuming an OpenClaw terminal
+
+In Community and Enterprise, the session owner can select **Resume** after a
+pause. OpenClaw reopens the most recently used chat, including a chat you
+started with `/new`. If an earlier restart left you with two chats, both are
+kept. Use `/session` in the terminal to switch chats. The same selection applies
+after a runtime update or an account switch that restarts the agent. If the
+saved state has no usable chat, check the session backup with your administrator.
+
 ## Runtime updates
 
 After an upgrade, sessions started from an older runtime image are marked **outdated image**.
