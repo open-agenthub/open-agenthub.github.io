@@ -37,7 +37,7 @@ Click a skill to read its guide. Its files are next to it. The page has its own 
 one before, or pick another one to compare with. Added lines are green, removed lines are red. Very long comparisons are shown
 in parts.
 
-![The tab "What changed" of one skill. On the left seven versions with time and author, version 7 is in use. On the right version 7 compared with version 6, the reason for the change, and the guide with two removed and five added lines.](/img/skills/compare-versions.png)
+![The tab "What changed" of one skill. On the left seven versions with time and author, version 7 is in use. On the right version 7 compared with version 6, the reason for the change, and the guide with removed lines in red and added lines in green.](/img/skills/compare-versions.png)
 
 **Restore this version** brings an older version of your own skill back. It becomes the newest version, with its text and
 files, and nothing is lost.
