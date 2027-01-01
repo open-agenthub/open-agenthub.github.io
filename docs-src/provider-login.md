@@ -54,6 +54,50 @@ key.
 Do not copy a workstation's credential files into the pod or paste login tokens into an agent
 chat.
 
+## Claude setup token
+
+**From version 1.49** in Community and Enterprise. A setup token belongs to your Claude plan and works
+for about a year without being renewed. You can store it as an account next to your sign-ins, for
+example for routines.
+
+1. On your own computer, run `claude setup-token` and sign in.
+2. In AgentHub, open **Settings → Credentials → Provider logins** and choose **Add setup token**
+   under Claude.
+3. Give it a name and paste the token. **Expires** is filled in with one year from today; change it
+   if you created the token earlier. AgentHub cannot read the date from the token.
+4. Choose **Store token**. Nobody can read the token on this page again, not even you.
+
+You then pick the account like any other, or **make default**.
+
+::: warning
+- A command that runs in the session can read the token, like the agent's other credentials. Use it
+  only for sessions whose code you trust. To make a token invalid, use your Claude account settings;
+  removing it from AgentHub does not do that.
+- When you update from an older version, store tokens only after the update is complete. A sign-in in
+  a session that the older version started can overwrite the token.
+:::
+
+What is different from a sign-in:
+
+- It can only ask Claude for answers. Remote Control and the name of your plan are not available.
+- Claude Code does not know your plan, so it may start with another default model. Choose the model in
+  the task if that matters.
+- It counts against the same usage limits as your plan.
+- If an organisation's policy or the token keeps AgentHub's extension for Claude Code from running,
+  messages from other sessions arrive when the agent has finished its turn. The session tells you
+  once.
+
+**Replace a token.** Choose **replace token** next to the account. Running sessions on it restart with
+the new token and go on with their conversation.
+
+**When it ends.** The list shows a warning from 30 days before the date you entered. If a session runs
+on the account in the last seven days, AgentHub also sends one event to the
+notification webhook, not to Slack, Telegram or Signal. When Claude no longer accepts the token, the
+list and the session say so. AgentHub does not move the session to another account for that reason,
+because you decide which plan pays.
+
+A setup token is not used for sessions with [your own model server](/sessions#own-endpoint).
+
 ## Several accounts per provider
 
 **Settings → Credentials → Provider logins** lists your stored logins per agent. For each one you
@@ -85,6 +129,7 @@ uses conservative output patterns that are not verified against the CLI.
 
 ## Troubleshooting
 
-Sign-in was tested with the pinned CLIs and test identities, not with real provider accounts. See
+Sign-in was tested with the pinned CLIs and test identities, not with real provider accounts; setup tokens
+were tested with made-up tokens. See
 [Troubleshooting](/troubleshooting#provider-login) if login is unavailable, and
 [MCP clients](/mcp) for signing an external client into AgentHub.
