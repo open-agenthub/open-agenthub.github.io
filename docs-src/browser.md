@@ -72,19 +72,22 @@ it available to the agent and everyone who can read the session’s [Files](/fil
 
 - Start the download within 60 seconds. Once the first byte arrives, the
   browser has two minutes to finish. If one click starts several files,
-  only the first is saved. Check how many were discarded.
+  only the first is saved. The discarded count covers files detected during
+  the transfer and the following 300 milliseconds. Check for later files separately.
 - The limit is 50 MiB or the lower [Files limit](/files#size-limits).
   By default images are limited to 20 MiB and a session holds 200 files
   up to 1 GiB in total. Routines need object storage.
-- Stopping the browser interrupts an unfinished download. Click again to
-  retry. Completed files follow the usual Files retention rules.
+- Stopping the browser interrupts an unfinished download. Check Files
+  before clicking again, especially if submitting a form would place another
+  order or start a new report. Completed files follow the usual Files retention rules.
 - Exports built entirely in the page using `blob:` or `data:` are not yet
   available. The agent cannot yet upload a file to a website.
 
 For tool calls, use `browser_click` with `download: true`, then pass its
 `transferId` to `browser_download_status`. If the file was saved but the
 local copy failed, repeat the status call. Without an ID the tool lists
-recent transfers, including downloads you started.
+recent transfers, including downloads you started. For routines, check the
+status or retry the local copy while the same browser is still running.
 
 ::: warning Download only from sites you trust
 A site can put a value typed into the browser in a file the agent can read.
