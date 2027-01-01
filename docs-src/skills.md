@@ -68,6 +68,10 @@ A skill the agent creates as a new directory under `~/.claude/skills` is importe
 automatically — within about a minute and when the session ends. It lands in the session's project,
 or in your personal library when the session has none. Unchanged skills do not create new versions.
 
+If a folder matches an earlier version, automatic sync leaves the library unchanged.
+To publish that undo, ask the agent to use `upload_skill`. A further edit still uses
+the version you started from.
+
 ### The end-of-turn reminder
 
 Claude Code, Codex and Cursor sessions get a reminder at the end of a turn that edited files or ran
@@ -88,6 +92,37 @@ Every session gets the built-in `skill-library` MCP server:
 
 Uploads go to the session's project, or to your personal library when the session has no project.
 
+## When two sessions edit the same skill
+
+In both editions, a downloaded skill in the session’s skill folder follows library updates.
+An unchanged older copy cannot roll the library back. The check includes helper files and
+their names. Local edits to a library copy stay in the session until you upload them.
+
+If the library has moved on, the agent gets the current version number. Your local edit
+and the library version are both kept. To discard your edit to a managed skill, delete
+that skill’s folder from the session’s skills directory and the next sync will restore
+the current library version.
+
+1. Ask the agent to read the latest version with `get_skill` into a **different directory**.
+2. Compare the instructions and helper files. Apply the changes you want to that fresh copy.
+3. Upload the combined copy with `upload_skill`. The session normally supplies the starting
+   version. If it cannot identify the copy, give `base_version` explicitly after comparing.
+
+A comparison folder keeps its starting version across proxy restarts. Downloading into
+it again replaces an untouched copy, including renamed helpers. If you edited or added
+files, choose an empty folder instead. A skill created in the session also receives
+updates while unchanged and continues to upload your next edit automatically.
+
+To deliberately replace the current version with your copy, use `replace: true` after
+comparing. To bring back a saved version of your own skill, use `restore_skill_version`.
+Both actions create a new version. Shared skills remain read-only for recipients.
+Use a new name to save a separate copy or recover an edit to a deleted skill.
+
+After a restart, a folder without version information that matches an earlier version
+gets the latest copy. If the contents differ and the name already exists, compare the
+local files before uploading. Older sessions without version tracking can still send
+edits without a conflict check. Restart on an updated runtime to get that check.
+
 ## Sharing skills (Enterprise)
 
 On the Enterprise edition, admins see **Sharing** on their own skills in Settings → Skills: **Share
@@ -99,6 +134,14 @@ everyone**. Users then see **Publish to everyone** on their own skills. Without 
 licence these controls show a licence notice instead.
 
 ## For operators
+
+Update the hub first, then the sessions. Until a session runs the new runtime,
+it can send changed text without the starting version needed for conflict checks.
+
+With object storage, the hub also writes a copy
+for older hub versions. If that copy fails or is still being written, an older
+hub can show stale instructions or missing helpers. Read the skill on the
+updated hub before editing it.
 
 | Value | Default | Meaning |
 | --- | --- | --- |

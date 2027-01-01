@@ -50,7 +50,7 @@ sites, including in other tabs. Text on other sites is outside that protection.
 A site that repeats what you enter can reveal clues about the value. A
 screenshot can still show a value displayed elsewhere on the page.
 
-If you grant access after the browser starts, [the first use can restart it](./browser).
+If you grant access after the browser starts, [the first use can restart it](/browser).
 Save unfinished work before you continue.
 
 Pausing keeps sign-in cookies. If you change or delete a secret while the
