@@ -105,7 +105,7 @@ some of them. It cannot be given a library server the parent does not have, see
 Whether a child uses a repository's own MCP servers, hooks and plugins depends on its parent and on
 [what you allowed](/repository-settings#sessions-that-an-agent-starts).
 
-`session_convert` keeps the conversation for Claude, Codex and OpenCode. Cursor and OpenClaw start a new
+`session_convert` keeps the conversation for Claude, Codex, OpenCode and OpenClaw. Cursor starts a new
 conversation in the same workspace. It fails while the session is running or when the session
 is not autonomous.
 
