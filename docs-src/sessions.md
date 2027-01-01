@@ -354,13 +354,13 @@ the system prompt or the agent: duplicate it, adjust the copy, then delete the o
 
 When an autonomous run has finished or stopped, the session offers **Continue it interactively?**
 with **Open workspace** or **Open terminal**, and **Keep auto-approve** to keep approving tools
-without asking. Claude, Codex, OpenCode and OpenClaw continue the conversation.
+without asking. From version 1.48, Claude, Codex, OpenCode and OpenClaw continue the conversation.
 Cursor starts a new conversation in the same workspace and keeps your files.
 
 ## Resuming an OpenClaw terminal
 
-In Community and Enterprise, the session owner can select **Resume** after a
-pause. OpenClaw reopens the most recently used chat, including a chat you
+From version 1.48, in Community and Enterprise, the session owner can select **Resume** after a
+pause. OpenClaw reopens the most recently used chat whose history is available, including a chat you
 started with `/new`. If an earlier restart left you with two chats, both are
 kept. Use `/session` in the terminal to switch chats. The same selection applies
 after a runtime update or an account switch that restarts the agent. If you paused
