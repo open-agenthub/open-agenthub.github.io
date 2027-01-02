@@ -17,7 +17,7 @@ network policy and credentials. This page covers creating a session, the choices
 
 ## Stop a run
 
-From 1.51, open the conversation of a task working on its own or a running routine.
+From 1.52, open the conversation of a task working on its own or a running routine.
 Choose **Stop run** next to the activity line and confirm. Owners can do this in both
 editions. In Enterprise, a signed-in Collaborator can also stop the run. Viewers and
 people using a share link cannot.
