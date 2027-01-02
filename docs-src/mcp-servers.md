@@ -15,20 +15,35 @@ session already has, see [Built-in tools inside a session](/session-tools).
 
 ## Your library: Settings → MCP servers
 
-Open **Settings → MCP servers** and click **Add MCP server**. Give the entry a **Name** and,
-if you like, a **Description**, then pick one of two tabs:
+Open **Settings → MCP servers** and click **Add MCP server**.
 
-| Tab | What you enter | What the session gets |
+**From 1.53: paste what the server's instructions give you.** The field at the top takes a whole configuration with
+`mcpServers`, also with the text around it, a single entry, or just an address. Your browser reads it and fills in the form. Nothing is
+started, no address is opened, and nothing is saved until you click **Save**.
+
+- **Several servers** in one paste appear as a list. Untick what you do not want, then save them together.
+- **Still to fill in** names examples such as `YOUR_KEY`. Click one to go to its field. You can save without it; the list of
+  servers then shows **1 to fill in**.
+- If you have entered something already, you are asked before the paste replaces it.
+
+Or fill in the form yourself:
+
+| Choice | What you enter | What the session gets |
 | --- | --- | --- |
-| **From API URL** | **Spec URL** of an OpenAPI or GraphQL API, **Spec type** (`auto`, `openapi`, `graphql`), an optional **Base URL** and an optional **Secret** (a token, or a JSON object) | An MCP server run by the hub, with one tool for each API operation, or each GraphQL query and mutation |
-| **Raw MCP config** | One server entry as a JSON object, for example `{ "type": "http", "url": "https://mcp.example.com/mcp" }`. Not a whole `.mcp.json`. | That entry, copied unchanged into the session's MCP config |
+| **Address** | The address of a remote server, and its headers | That server |
+| **Command** | The command, its arguments (one per line) and its variables | A server that runs inside the session pod, so the program has to be in the session image |
+| **API** | **Spec URL** of an OpenAPI or GraphQL API, **Spec type** (`auto`, `openapi`, `graphql`), an optional **Base URL** and an optional **Secret** (a token, or a JSON object) | An MCP server run by the hub, with one tool for each API operation, or each GraphQL query and mutation |
+| **JSON** | One server entry as a JSON object, for example `{ "type": "http", "url": "https://mcp.example.com/mcp" }` | That entry |
+
+Fields the form does not know stay in the entry, and you can change them under **JSON**. Before 1.53 there are two tabs:
+**From API URL**, and **Raw MCP config** for the JSON of one entry.
+
+**Values are stored as you write them.** The agent of every session with the server can read them, and so can the agents of
+people you share it with. For a token in a header, use a [session secret](/secrets) instead: write `Bearer ${NAME}` and select a secret
+that is delivered as the variable `NAME` for the session.
 
 A new name can have letters (a to z), digits, `.`, `-` and `_`, but not two underscores in a row. An
 entry you saved earlier keeps its name. See [Names in a session](#names-in-a-session).
-
-A raw entry can describe any server the agent's CLI understands: a remote HTTP server with a
-`url` and `headers`, or a local stdio server with `command`, `args` and `env`. A stdio server
-runs inside the session pod, so the program has to exist in the session image.
 
 The list shows each entry's kind (`api` or `raw`), a **has secret** tag when it has a stored
 secret, and **shared ·** and the owner's name for entries other users shared with you. You can edit and
@@ -71,6 +86,9 @@ the correction. For a routine, check the next run.
   unless another setting disables it.
 - An `autoApprove` list grants no approvals. A notice explains that the
   session's approval settings apply. The server can still be used.
+- From 1.53, other keys beside `mcpServers`, such as `inputs`, have no effect. The notice names them once. Before, Codex,
+  Cursor and OpenClaw did not start with them.
+- From 1.53, a server with `${input:…}` is skipped. An editor would ask you for that value; enter it yourself.
 - Built-in server names are reserved. Give your own server a different name.
 
 The notice covers up to 50 entries. It describes startup configuration only.
