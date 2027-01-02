@@ -517,6 +517,11 @@ your own message; tick **priority** to deliver it into the running prompt now, a
 to stop the current work first. How sessions message each other is described in
 [Built-in tools inside a session](/session-tools).
 
+An autonomous session or a routine works without a person. With Claude Code you can still use
+**priority** and **interrupt**: the run reads your message and goes on. Codex, Cursor, OpenClaw
+and OpenCode can't take a message while they work, so the panel offers only a plain message.
+The run sees it only if it checks its messages. To stop an autonomous session, pause or delete it.
+
 ## Files, Changes and the browser
 
 - **Files**: the session's files, with previews. See [Session files](/files).
