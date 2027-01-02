@@ -283,8 +283,10 @@ The owner sets these Enterprise restrictions under **MCP security** in the **Sha
 They apply to everyone using the session, including its owner and inherited child sessions.
 Auto approve does not override them.
 
-1. Enter **Blocked servers**, one configured server name per line, to omit those servers from
-   the session's MCP configuration.
+1. Under **Block servers**, select the servers to leave out. The list includes the session’s
+   configured servers, project servers and built-ins. Enter any other names under **Other
+   servers to block**, one per line. A saved block stays checked even if the server is no
+   longer listed in the session. Clear its checkbox to remove the block.
 2. For a supported agent, enter **Blocked exact tool names**, one per line, in the form
    `mcp__server__tool`.
 3. Click **Save MCP policy**. After changing blocked servers, restart the session (pause and
