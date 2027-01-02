@@ -90,6 +90,9 @@ tool call while it runs. In a session without auto approve:
   not `.` or `scripts/server.js`. The terminal names a server with such a path.
 - Your own plugins and hooks, and settings in `openclaw.json` that can start something, are set
   aside. They come back when you turn on auto approve.
+- In `~/.openclaw/.env` only provider keys count, that is names ending in `_API_KEY`. The other
+  variables are set aside and come back with auto approve. If you need one of them, save it as a
+  secret of the session.
 - Models that run in another agent's command line (`claude-cli`, `google-gemini-cli`) do not start.
 
 With auto approve, nothing of this applies, and commands run without a question, also in an
@@ -101,7 +104,9 @@ Good to know:
   programs that Git starts from a repository's settings.
 - Keep MCP servers and allowed programs outside the project. The agent can change files in it.
 - If `openclaw.json` cannot be read, or has comments, it is kept as `openclaw.json.unreadable` and
-  not used.
+  not used. A `.env` that cannot be read or merged without doubt is kept next to it as
+  `.env.unreadable` or `.env.replaced`. The terminal names these files. Delete them if you do not
+  need them: they can contain keys.
 
 ### When Claude Code asks in its terminal
 
