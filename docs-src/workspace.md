@@ -261,6 +261,10 @@ Either way the file is uploaded to the session and its path is pasted into the C
 without pressing Enter, so you can add your words and send. People who may only read the session see
 **Read along** there.
 
+The agent terminal fits the smallest width and height among people who have it open and can type.
+When you return to the conversation, your screen no longer sets the terminal size. If nobody has the terminal open,
+it returns to its normal size after a few seconds. Your unsent text stays in the prompt.
+
 With the keyboard, **F6** leaves the terminal for the **Terminal** button in the session bar; Tab and Esc go
 to the CLI. The top of the pane says **F6 to controls** while you type there, on a touch device once you
 use a key that an on-screen keyboard does not have. In **Your shell**, a program that uses F6 itself gets it
