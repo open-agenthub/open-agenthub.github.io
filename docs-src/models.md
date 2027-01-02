@@ -85,6 +85,29 @@ A switch that happens right away is done by the agent's own CLI, and the picker 
 confirmation, for example *Now on gpt-6-luna. The agent said: "Model changed to gpt-6-luna"*. The
 model is also stored with the session, so a later restart stays on it.
 
+### Thinking effort
+
+In a running Claude Code terminal or Codex session, open the model beside the message
+field and choose **Thinking effort**. The session owner or a Collaborator can do this
+between turns with an empty prompt. Higher levels take longer and use more of your
+allowance. Levels above High can use much more. A higher setting does not guarantee
+a better answer.
+
+The list depends on the active model and account. If you also want another model,
+switch models first, then choose its effort. The two changes are separate. If the
+second fails, the first still stands. The displayed level comes from the current
+terminal and may disappear when the agent hides it.
+
+AgentHub remembers a choice made here for this session, including after a pause or
+runtime update. It checks the account's model list again before resuming. If it cannot
+verify the level, the agent starts with its default and shows a notice. Switching
+models clears the saved level. A change made directly in the terminal does not
+replace the saved choice.
+
+The control requires an updated hub and session runtime. It is unavailable in chat
+mode, with custom endpoints, in scheduled runs and for agents without a confirmed
+live switch. The same account pays for the session as before.
+
 ### OpenCode on restricted networks
 
 OpenCode's two background installs of its plugin SDK, in `~/.config/opencode` and
