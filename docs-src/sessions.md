@@ -401,6 +401,13 @@ default off). Per session, **Edit session → Automatic runtime image updates** 
 its runtime confirms that the agent has finished its turn and the hub verifies a fresh save.
 Otherwise the session keeps running. Sessions with a custom image keep that image.
 
+## Delete a session
+
+As the session owner, choose **Delete session** in the sidebar. Check the name
+and choose **Delete session** to stop its work and remove its conversation and
+files. Child sessions stay. Deleting a routine also removes its schedule.
+Choose **Keep** or press Escape to cancel.
+
 ## Sessions that delete themselves
 
 Sessions can clean up after themselves: set a time under **Auto-delete**, and a session is deleted once
