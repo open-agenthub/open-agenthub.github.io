@@ -342,6 +342,31 @@ which people you do not trust can change. Read the
 - People you share a skill with see its versions from the start of the sharing. For existing shares, the version that
   is current at the update counts as the first.
 
+### 1.52.0
+
+**Only if you set `chat.signal.image` yourself,** for example to go back to the old Signal service: the chart no longer
+runs `signal-cli-rest-api` images up to 0.100. With one of them Signal stays off after the update. Your account is not
+changed. Check what you have set:
+
+```bash
+helm -n agenthub get values agenthub -o yaml | grep -A5 signal:
+```
+
+Set the new image with the update. If you use a values file, write the new image there instead. Only removing the line
+is not enough with `--reset-then-reuse-values`, which keeps the old value:
+
+```bash
+helm upgrade agenthub agenthub/open-agenthub -n agenthub --reset-then-reuse-values \
+  --set chat.signal.image=bbernhard/signal-cli-rest-api:0.102@sha256:6b35b3527459aec9c459398de33f4f229239b3f17b0989d4bceb5191ad71fca9
+```
+
+An image of your own that has a file `/entrypoint.sh` is stopped as well. Give the file another path. The reason is in
+the log:
+
+```bash
+kubectl -n agenthub logs deploy/agenthub-signal-cli -c keep-account
+```
+
 ### Archive cleanups after 1.3.0 and 1.4.0
 
 Releases up to 1.3.0 could store provider login data in session state archives in object storage:

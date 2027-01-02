@@ -329,16 +329,17 @@ Signal program inside the service restarts, messages can come up to 15 minutes l
    kubectl -n agenthub delete pod signal-way-back
    ```
 
-3. Set the old image. This also starts the service again. It works only until the release after 1.51, which no longer
-   accepts the old image:
+3. Set the old image. This also starts the service again. From 1.52 the chart no longer accepts an image up to 0.100, so
+   the command stays on 1.51. If you already run 1.52 or later, it takes all of AgentHub back to 1.51. First read
+   [what that means for the database](/upgrading#schema-changes-at-startup):
 
    ```bash
-   helm upgrade agenthub agenthub/open-agenthub -n agenthub --reset-then-reuse-values \
+   helm upgrade agenthub agenthub/open-agenthub -n agenthub --version 1.51.0 --reset-then-reuse-values \
      --set chat.signal.image=bbernhard/signal-cli-rest-api:0.94@sha256:e4bc92213b2a4da10fc429d16ed1754e90c2c169f186efbb9ce5f04da5322771
    ```
 
-The old version lacks the security fixes of the new one, so use it only for as long as you need to. To update again, set
-`chat.signal.image` to the image of the chart.
+The old version lacks the security fixes of the new one, so use it only for as long as you need to. Before you update to
+1.52 or later, [change the image](/upgrading#_1-52-0).
 
 The account of the newer version stays in a folder that starts with `data-after-`. Delete it when you no longer need it.
 

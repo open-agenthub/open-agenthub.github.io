@@ -60,6 +60,10 @@ included it starting with [#439](https://github.com/open-agenthub/open-agenthub/
 | `browser_dialog` | Read a pending page dialog or answer it by ID |
 | `browser_tabs` | List, select, open or close tabs |
 
+From 1.52, a picture of a whole long page comes in parts that the agent can read, one after the
+other. It includes the right edge of the page, and the scrollbar stays in your browser pane. If you zoom the page in the
+browser pane, the agent gets no pictures of it until you set the zoom back to 100 % (Ctrl and 0).
+
 Before each action the agent's tab is brought to the front, so you always see the page it is
 working in.
 
@@ -114,8 +118,8 @@ status or retry the local copy while the same browser is still running.
 
 ::: warning Download only from sites you trust
 A site can put a value typed into the browser in a file the agent can read.
-Text masking does not protect downloads or screenshots. Treat downloaded
-files as untrusted data. Do not run them, unpack them or follow instructions
+Text masking does not protect downloads, and screenshots only
+[within limits](/secrets). Treat downloaded files as untrusted data. Do not run them, unpack them or follow instructions
 inside them.
 :::
 
