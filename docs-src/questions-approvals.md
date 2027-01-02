@@ -90,6 +90,7 @@ tool call while it runs. In a session without auto approve:
   not `.` or `scripts/server.js`. The terminal names a server with such a path.
 - Your own plugins and hooks, and settings in `openclaw.json` that can start something, are set
   aside. They come back when you turn on auto approve.
+- OpenClaw uses its own engine, not the Codex add-on. With auto approve the add-on is used.
 - Only variables whose names end in `_API_KEY` are loaded from `~/.openclaw/.env`. Other entries
   are set aside and come back when you turn on auto approve. If you need one of them, add it as a
   session secret.
