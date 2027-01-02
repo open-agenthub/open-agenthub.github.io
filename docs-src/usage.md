@@ -23,6 +23,7 @@ models by tokens.
 - The history begins when recording is switched on after the upgrade. **All time** includes the totals from before.
 - Deleted sessions keep their last title.
 - The monthly API budget always shows the current budget month, whatever range you choose.
+- While the session still exists, API costs reported late after a handover count toward the current owner’s budget for the month when the hub receives the report.
 
 ## What the page shows
 
