@@ -215,6 +215,10 @@ shared session. Even erasing a line can leave the agent unsure whether the promp
   types again before you confirm, you may be asked once more. File attachments still require
   an empty prompt.
 
+Conversation mode ends and reads the warning once if reading aloud is on and a local voice is available.
+Drafts, queued messages and the warning stay in this tab when you switch sessions, but closing or reloading
+the tab clears them.
+
 This applies to anyone who can send a message, including Collaborators. Cursor, OpenClaw and
 older session runtimes send as before, without this warning.
 
