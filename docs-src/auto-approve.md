@@ -36,7 +36,9 @@ this session. The agents' own checks and configured MCP restrictions still apply
 **For a session that is already running** — the *Auto approve* toggle in *Edit session*.
 
 Claude Code, Codex and OpenCode check the setting on each request. Cursor and
-OpenClaw need a restart for a change to take effect. See [Questions and approvals](/questions-approvals).
+OpenClaw need a restart for a change to take effect. Without auto approve, OpenClaw refuses what is
+not on the session's list, because it cannot ask. See
+[OpenClaw without auto approve](/questions-approvals#openclaw-without-auto-approve).
 
 Switching it on also clears the prompts that are already waiting. Without that they would
 keep the agent blocked for the rest of its poll window, because auto approve only
