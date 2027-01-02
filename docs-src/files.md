@@ -165,6 +165,22 @@ page of the app.
 
 ## Deleting a file
 
+At 80% of the session limit, Files shows how many slots are in use, for
+example **180 of 200 files**. Pending and failed uploads also count,
+so the number can exceed the visible list. The next cleanup after 24 hours
+from the start of a failed upload frees its slot and tries to remove any remaining
+content. The agent can remove its own failed uploads sooner. To free space, delete files you no longer need or ask the agent to remove its
+own old uploads.
+
+Choose **Select** and mark individual files or use **Select all shown**.
+With a search active, this selects only matching files you can delete.
+**Clear shown** keeps selections outside the search.
+
+Choose **Delete**. Check the names, including any hidden by your search, then
+confirm **Delete** or choose **Keep** to go back. With a keyboard, use
+Space to mark a file and Escape to leave the confirmation. If only some
+files could be deleted, the rest stay selected for another try.
+
 Click **×** on a completed file. The row asks for confirmation — *Delete* followed by the file name and *It is removed for everyone
 with access to this session.* — with **Keep** and **Delete**; Esc keeps the file.
 The row also tells you if the file is being presented, has a PDF preview, or is visible to other
@@ -186,6 +202,19 @@ open presentation of it.
 **What it does not remove:** copies the agent already has in its workspace, copies other sessions
 of the project already fetched, older object versions on a versioned bucket, and backups.
 
+### When the agent removes files
+
+When the session reaches a limit or you ask for cleanup, the agent can permanently
+remove up to 50 of its own uploads by id at a time, including failed uploads.
+It should keep results you have not had a chance to fetch. It cannot remove a
+person’s upload, a chat attachment, a browser download or another session’s file.
+If the file or its preview is being shown, end the presentation first.
+
+Removal is immediate and cannot be undone. Everyone who can see Files can see
+the deletion time, count and up to ten shortened names. The conversation
+shows each entry for 24 hours. Files keeps the history. Expand **Earlier deletions** for previous batches. Copies already
+sent to a chat or saved elsewhere remain.
+
 ## Files from the agent
 
 Every supported agent gets the same `agenthub_files` MCP tools:
@@ -193,7 +222,8 @@ Every supported agent gets the same `agenthub_files` MCP tools:
 | Tool | What it does |
 | --- | --- |
 | `list_display_capabilities` | Which types can be previewed, and the active limits and storage mode |
-| `list_files` | The session's ready files: id, name, type, size |
+| `list_files` | Ready files and the agent's failed uploads, with id, name, type and size |
+| `delete_files` | Permanently removes specified uploads by this session’s agent and reports each result |
 | `read_file` | Copies a file onto the pod's disk and returns its path; small images and text also come back inline |
 | `upload_file` | Uploads a file from the workspace into the Files pane |
 | `present_file` | Shows a file to everyone watching — uploads it first if given a local path |

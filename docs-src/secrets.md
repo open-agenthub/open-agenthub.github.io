@@ -49,8 +49,8 @@ the field in tool screenshots and masks the value in page text on allowed
 sites, including in other tabs. Text on other sites is outside that protection.
 A site that repeats what you enter can reveal clues about the value.
 
-**Screenshots.** Up to 1.50, a screenshot can show a value displayed elsewhere on
-the page. From 1.51, AgentHub also covers it there, on every site, with a grey box.
+**Screenshots.** Up to 1.51, a screenshot can show a value displayed elsewhere on
+the page. From 1.52, AgentHub also covers it there, on every site, with a grey box.
 If it cannot check a picture, the agent gets a message instead. It does not find a
 value in an image, a canvas, a video or a PDF, in letters that a style sheet draws,
 or in a spelling it does not know. It does not cover what you type into the browser

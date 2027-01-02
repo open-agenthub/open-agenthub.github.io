@@ -85,7 +85,10 @@ tool call while it runs. In a session without auto approve:
 
 - Only the commands on the session's list run. The list counts by program: `git status` allows `git`.
 - The agent's file tools write only in the project, in its own notes, in skills, and for temporary
-  files in `/tmp/work` and `~/tmp/work`.
+  files in `/tmp/work` and `~/tmp/work`. From version 1.51, sub-agents name the full path of a file they
+  write.
+- From version 1.51, the agent cannot give a command its own variables (`env`). Set what a command
+  needs, for example `CI=1`, as a variable of the session.
 - Your own [MCP servers](/mcp-servers) start in an empty folder. Use full paths in their arguments,
   not `.` or `scripts/server.js`. The terminal names a server with such a path.
 - Your own plugins and hooks, and settings in `openclaw.json` that can start something, are set
