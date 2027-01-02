@@ -102,9 +102,10 @@ AgentHub remembers a choice made here for this session, including after a pause 
 runtime update. Choosing a level also saves the current model for future starts.
 If the account changes during a session or its recent model list no longer offers the
 level at startup, the agent uses its default level and shows a notice. With no recent
-list it tries the saved level. If the terminal is too small, close the keyboard or
-enlarge the terminal before choosing a level. Switching
-models clears the saved level. A change made directly in the terminal does not
+list it tries the saved level. On a small screen the terminal may briefly redraw
+while the agent changes the level. If the picker still needs more room, open
+**Terminal**, close the keyboard and try again. Switching models clears the saved
+level. A change made directly in the terminal does not
 replace the saved choice.
 
 The control requires an updated hub and session runtime. It is unavailable in chat
