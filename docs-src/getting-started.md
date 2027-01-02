@@ -158,6 +158,30 @@ is an admin until one is named. Later admins can be promoted in the app. Data cr
 key stays with its user and becomes visible to the OIDC user with the same username — read
 [Switching from the API key to OIDC](/admin#switching-from-the-api-key-to-oidc) before you switch.
 
+#### Confirmed email addresses {#confirmed-email-addresses}
+
+AgentHub takes each person's email address from your provider. It finds people by it in the
+[share dialog](/sharing#share-with-a-named-user) and matches it with their [Slack](/slack#who-can-answer)
+account. **From version 1.49** it also reads whether the provider has confirmed the address. Set up two
+things at your provider:
+
+- Require people to confirm their email address, also after they change it.
+- Send the claim `email_verified` in the **access token**, next to `email`. The ID token alone is not enough.
+
+| `email_verified` | What works |
+| --- | --- |
+| `true` | Everything. If several accounts have the same address, it belongs to the one with the confirmed address. |
+| `false` | Sign-in and sessions work as usual. The person is found by name or username only, gets no direct messages in Slack and cannot answer there. |
+| not sent | Everything, as long as only one account has the address. |
+
+**Does my provider send it?** After people have signed in, open **Settings → Users & seats**. If the page
+says "AgentHub does not know whether the email address is confirmed" for people who have used AgentHub since
+the update, the provider does not send the claim. Nothing stops working then. That is fine if your
+organisation manages the addresses itself. If people can register or change their address themselves, set up
+both points above.
+
+A changed setting at the provider counts from the person's next sign-in.
+
 ### 3. Follow the guide in the app
 
 After you sign in for the first time, the app opens a short guide: what you want to get done, how

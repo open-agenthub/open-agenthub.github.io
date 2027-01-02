@@ -82,7 +82,8 @@ token. The tab only appears when the operator has configured a git provider. See
 ## Credentials
 
 Provider logins and API keys for the agents, git tokens and your SSH key. Values are write-only:
-the page only shows whether something is stored. See [Provider login](/provider-login) and [Git](/git).
+the page only shows whether something is stored. From version 1.49 you can also store a
+[Claude setup token](/provider-login#claude-setup-token). See [Provider login](/provider-login) and [Git](/git).
 
 ## Connect to AgentHub
 
