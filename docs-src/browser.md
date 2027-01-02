@@ -61,7 +61,7 @@ included it starting with [#439](https://github.com/open-agenthub/open-agenthub/
 | `browser_tabs` | List, select, open or close tabs |
 
 From 1.51, a picture of a whole long page comes in parts that the agent can read, one after the
-other.
+other. It includes the right edge of the page, and the scrollbar stays in your browser pane.
 
 Before each action the agent's tab is brought to the front, so you always see the page it is
 working in.
