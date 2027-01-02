@@ -121,7 +121,7 @@ Generate link code**, then click **Open in Telegram**, or send `/link <code>` to
 directly. The code expires after 10 minutes.
 
 In Enterprise, you can also receive [messages for sessions shared directly with
-you as a Collaborator](/sharing.md#telegram-messages-for-collaborators) in a private chat.
+you as a Collaborator](/sharing.md#messages-for-collaborators) in a private chat.
 
 ### Completion messages
 
@@ -242,7 +242,9 @@ a secondary device by QR code. The exact commands are in the comment block of
 [`templates/signal-cli.yaml`](https://github.com/open-agenthub/open-agenthub/blob/main/helm/open-agenthub/templates/signal-cli.yaml).
 
 The image tag is pinned on purpose — the account registration and keys live on the PVC, so
-check the signal-cli-rest-api release notes for migration steps before bumping it.
+check the signal-cli-rest-api release notes for migration steps before bumping it. Use a newer
+image than the one in the chart only from version 1.50 on, and copy the account folder first: after the
+first start of a newer version, the old one can no longer read it.
 
 ### 3. Link your account
 
@@ -267,6 +269,10 @@ Signal accepts commands with the `!` prefix only:
 | `!status` | Show the session's status |
 
 Deleted sessions work as they do on Telegram.
+
+In Enterprise, from version 1.50, you can also receive [messages for sessions shared directly with you as a
+Collaborator](/sharing.md#messages-for-collaborators). Quote such a message to answer it, or quote it with `!off`
+to turn the messages of that session off.
 
 Not tested: delivery through a real Telegram or Signal account. These features were
 tested against a recorded stand-in of the Telegram Bot API, and Signal's `!use` only in

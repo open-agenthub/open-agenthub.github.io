@@ -88,9 +88,11 @@ Roles used on these pages:
 | Send files to a website after the owner approves the selection (from 1.45.0) | Community | Owner approves; Owner, Collaborator ask | [Integrated browser](/browser#sending-files-to-a-website) |
 | Allow uploads to a website until the session restarts (from 1.46.0) | Community | Owner | [Integrated browser](/browser) |
 | Websites a routine may send its files to without asking (from 1.46.0) | Community | Owner | [Integrated browser](/browser#routine-uploads) |
+| A routine that stops at a sign-in, code or captcha ends as failed (from 1.50) | Community | Owner | [Integrated browser](/browser#routines) |
 | Pop the browser out, drag tear-off | Community | Owner, Collaborator, Viewer | [Integrated browser](/browser#pop-out-into-its-own-window) |
 | Network port requests | Community | Agent asks, owner approves | [Network ports](/network-ports) |
 | Secret store, project selection, session grants | Community | Owner | [Secrets](/secrets) |
+| Add a secret in the project's settings (from 1.50) | Community | Owner | [Secrets](/secrets#for-a-project) |
 | Secret requests from the agent | Community | Agent asks, owner answers | [Secrets](/secrets#when-an-agent-asks-for-a-secret) |
 | Skill library, versions, live sync | Community | Everyone | [Skill library](/skills) |
 | Skills page: recently saved, search over all libraries, compare versions (from 1.48.0) | Community | Everyone | [Skill library](/skills#see-what-your-agents-know) |
@@ -126,6 +128,7 @@ Roles used on these pages:
 | Telegram and Signal relays, desktop notifications | Community | Linked user | [Chat](/chat) |
 | `/use`, `/unpin`, session names, deleted-session notices | Community | Linked user | [Chat](/chat#which-session-a-message-goes-to) |
 | Slack relay, `!new`, `!repos` | Enterprise | Linked user, operator | [Slack](/slack) |
+| Messages about directly shared sessions in Telegram, Slack and Signal (Slack and Signal from 1.50) | Enterprise | Collaborator | [Share a session](/sharing#messages-for-collaborators) |
 | Slack thread replies, `!status` and permission buttons restricted to the owner or a Collaborator, matched by unique email | Enterprise | Owner, Collaborator | [Slack](/slack#who-can-answer) |
 | Built-in tools inside a session: child sessions, messaging, `context_clear`, accounts, helper containers | Community | Agent | [Built-in tools](/session-tools) |
 | Reach sessions shared with the owner through the sessions MCP | Enterprise | Agent | [Built-in tools](/session-tools#sessions-shared-by-other-users-enterprise) |

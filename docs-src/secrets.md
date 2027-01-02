@@ -47,8 +47,14 @@ grant the secret and allow its sites before the run starts.
 **Allow only sites you trust.** The site receives the value. AgentHub covers
 the field in tool screenshots and masks the value in page text on allowed
 sites, including in other tabs. Text on other sites is outside that protection.
-A site that repeats what you enter can reveal clues about the value. A
-screenshot can still show a value displayed elsewhere on the page.
+A site that repeats what you enter can reveal clues about the value.
+
+**Screenshots.** Up to 1.50, a screenshot can show a value displayed elsewhere on
+the page. From 1.51, AgentHub also covers it there, on every site, with a grey box.
+If it cannot check a picture, the agent gets a message instead. It does not find a
+value in an image, a canvas, a video or a PDF, in letters that a style sheet draws,
+or in a spelling it does not know. It does not cover what you type into the browser
+yourself. You still see the page as it is.
 
 If you grant access after the browser starts, [the first use can restart it](/browser).
 Save unfinished work before you continue.
@@ -132,6 +138,21 @@ Selection works on two levels: the project picks, and each session can narrow it
 Open **⋯ → Project settings** on a project in the sidebar. Under **Secrets**, each secret is either **Not
 allowed** or **Sessions in this project**. Sessions in the project — and the child sessions they
 start in it — receive what is allowed here, including secrets you add to the project later.
+
+From version 1.50, the project owner can choose **Add secret** to create one here. Enter a name, choose
+an environment variable or a file, and enter the value. For a file, paste several
+lines or use **Load from file**. You can add a description. If the name already
+exists, **Add existing secret** lets you reuse it. Two secrets cannot provide the
+same variable or the same file in one project.
+
+**Save and add** stores the secret in your library and adds it to the project
+immediately. Other edits still need **Save**. **Cancel** does not undo the addition.
+If the secret was saved but the project update failed, choose **Retry adding**.
+You do not need to enter the value again.
+
+The form shows how many running sessions follow the project. They receive files
+within about a minute and variables at their next start. Sessions with their own
+selection keep it. Sharing a project does not let others add secrets to it.
 
 ### For a session
 

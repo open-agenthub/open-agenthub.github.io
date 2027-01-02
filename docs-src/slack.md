@@ -38,7 +38,8 @@ Autonomous and scheduled runs, including OpenClaw, send a completion even if
 the agent never asked a question. Look in the session thread, your configured
 Slack conversation or your DM. A new job summary does not use the instance
 fallback channel. Only the owner's notification settings are used. Sharing a
-session does not sign up collaborators or viewers.
+session does not add anyone to this thread. From version 1.50, people with a direct share as
+Collaborator get [messages of their own](#sessions-shared-with-you).
 
 After you reply in a thread, an interactive agent with a turn hook can finish
 without answering there. AgentHub then posts **done**, **failed** or **waiting
@@ -149,11 +150,19 @@ The operator can also set a fallback channel (`ee.slack.channel`). It is used on
 whose account has no email and who set no override. An address that is not confirmed does not send
 messages there.
 
+## Sessions shared with you {#sessions-shared-with-you}
+
+From version 1.50, the bot also sends you a direct message about sessions that somebody shares directly with
+you as a **Collaborator**. You answer with the buttons or in the thread of the message. See
+[Messages for Collaborators](/sharing#messages-for-collaborators) for what you need and how to turn
+them off. Your **Channel override** does not count for these messages.
+
 ## Deleted sessions
 
 Deleting a session removes its Slack thread link. Afterwards, a reply in the old thread gets
 "This session was deleted. This thread remains as its history." The hub remembers old threads
-for up to 30 days. After that, replies in them are ignored.
+for up to 30 days. From version 1.50, a reply after that in your direct messages with the bot gets "This
+message is no longer valid." In a channel, such replies are ignored.
 
 ## Setting it up
 
@@ -182,7 +191,7 @@ helm upgrade agenthub agenthub/open-agenthub -n agenthub --reset-then-reuse-valu
 | --- | --- | --- |
 | `ee.slack.enabled` | `false` | Turns the integration on |
 | `ee.slack.botToken` | `""` | Bot token. Without it, nothing is posted. |
-| `ee.slack.appToken` | `""` | App-level token. Without it, notifications go out but replies, buttons and `!new` do nothing. |
+| `ee.slack.appToken` | `""` | App-level token. Without it, notifications go out but replies, buttons and `!new` do nothing, and Collaborators get no messages about shared sessions. |
 | `ee.slack.channel` | `""` | Optional fallback channel id |
 
 The tokens are stored in the chart's Secret. Slack also needs an active Enterprise licence,
