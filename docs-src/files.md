@@ -165,6 +165,17 @@ page of the app.
 
 ## Deleting a file
 
+At 80% of the session limit, Files shows how many slots are in use, for
+example **180 of 200 files**. Pending and failed uploads also count. To
+free space, delete files you no longer need or ask the agent to remove its
+own old uploads.
+
+To remove several files, choose **Select**, mark the files and choose
+**Delete**. Check the names, including any hidden by your search, then
+confirm **Delete** or choose **Keep** to go back. With a keyboard, use
+Space to mark a file and Escape to leave the confirmation. If only some
+files could be deleted, the rest stay selected for another try.
+
 Click **×** on a completed file. The row asks for confirmation — *Delete* followed by the file name and *It is removed for everyone
 with access to this session.* — with **Keep** and **Delete**; Esc keeps the file.
 The row also tells you if the file is being presented, has a PDF preview, or is visible to other
@@ -195,8 +206,8 @@ person’s upload, a chat attachment, a browser download or another session’s 
 If the file or its preview is being shown, end the presentation first.
 
 Removal is immediate and cannot be undone. Everyone who can see Files can see
-the deletion time, count and up to ten shortened names in Files and the
-conversation. Expand **Earlier deletions** for previous batches. Copies already
+the deletion time, count and up to ten shortened names. The conversation
+shows each entry for 24 hours. Files keeps the history. Expand **Earlier deletions** for previous batches. Copies already
 sent to a chat or saved elsewhere remain.
 
 ## Files from the agent
