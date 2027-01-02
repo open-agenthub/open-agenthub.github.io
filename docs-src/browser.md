@@ -356,12 +356,18 @@ The browser is on by default (`browser.enabled: true`) and costs nothing until u
 | --- | --- | --- |
 | `browser.resources` | 250m / 512Mi requested, 1 CPU / 2Gi limit | Per browser pod |
 | `browser.screen` | `2560x1600` | Desktop size |
-| `browser.startupTimeoutSeconds` | `90` | How long a start may take |
+| `browser.startupTimeoutSeconds` | `90` | Seconds to wait for the browser to become ready |
 | `browser.cookieCheckpointSeconds` | `60` | Cookie save interval |
 | `browser.extraEgressPorts` | `[]` | Destination ports beyond 80/443 |
 | `browser.previewPorts` | `[3000, 4173, 5173, 8000, 8080]` | Session ports the browser may open |
 | `browser.scheduled.enabled` | `true` | Owners may allow the browser in their routines. `false`: no run gets one, and running ones are stopped within minutes |
 | `browser.scheduled.maxRunning` | `5` | How many runs may have a browser at the same time, for the whole instance |
+
+If a start is interrupted, try starting the browser again. AgentHub can reuse the same
+browser and gives the new attempt the full wait time. A cleanup check runs every five
+minutes. With the default timeout, it normally removes a browser that never becomes ready
+6½ to 11½ minutes after the latest start. During a rolling update, a retry handled by an
+older hub may still use the original cleanup deadline.
 
 Browsers of routines come on top of the runs' own pods, and routines often start at the same minute. Five of them
 reserve 2.5 GiB of memory and may use up to 10 GiB with the default resources.
