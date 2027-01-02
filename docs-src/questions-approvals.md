@@ -84,6 +84,8 @@ From version 1.50, AgentHub writes the rules anew before every start of OpenClaw
 tool call while it runs. In a session without auto approve:
 
 - Only the commands on the session's list run. The list counts by program: `git status` allows `git`.
+  From version 1.52, `npm` and `python3` on the list work too. For `awk`, list `/usr/bin/mawk`. `npx` does
+  not work: list the program it would start, or use a script with `npm run`.
 - The agent's file tools write only in the project, in its own notes, in skills, and for temporary
   files in `/tmp/work` and `~/tmp/work`. From version 1.51, sub-agents name the full path of a file they
   write.
