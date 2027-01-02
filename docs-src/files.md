@@ -166,12 +166,17 @@ page of the app.
 ## Deleting a file
 
 At 80% of the session limit, Files shows how many slots are in use, for
-example **180 of 200 files**. Pending and failed uploads also count. To
-free space, delete files you no longer need or ask the agent to remove its
+example **180 of 200 files**. Pending and failed uploads also count,
+so the number can exceed the visible list. The next cleanup after 24 hours
+from the start of a failed upload frees its slot and tries to remove any remaining
+content. The agent can remove its own failed uploads sooner. To free space, delete files you no longer need or ask the agent to remove its
 own old uploads.
 
-To remove several files, choose **Select**, mark the files and choose
-**Delete**. Check the names, including any hidden by your search, then
+Choose **Select** and mark individual files or use **Select all shown**.
+With a search active, this selects only matching files you can delete.
+**Clear shown** keeps selections outside the search.
+
+Choose **Delete**. Check the names, including any hidden by your search, then
 confirm **Delete** or choose **Keep** to go back. With a keyboard, use
 Space to mark a file and Escape to leave the confirmation. If only some
 files could be deleted, the rest stay selected for another try.
