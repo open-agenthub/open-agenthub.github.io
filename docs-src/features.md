@@ -126,7 +126,7 @@ Roles used on these pages:
 | Telegram and Signal relays, desktop notifications | Community | Linked user | [Chat](/chat) |
 | `/use`, `/unpin`, session names, deleted-session notices | Community | Linked user | [Chat](/chat#which-session-a-message-goes-to) |
 | Slack relay, `!new`, `!repos` | Enterprise | Linked user, operator | [Slack](/slack) |
-| Messages about directly shared sessions in Telegram and Slack (Slack from 1.50) | Enterprise | Collaborator | [Share a session](/sharing#messages-for-collaborators) |
+| Messages about directly shared sessions in Telegram, Slack and Signal (Slack and Signal from 1.50) | Enterprise | Collaborator | [Share a session](/sharing#messages-for-collaborators) |
 | Slack thread replies, `!status` and permission buttons restricted to the owner or a Collaborator, matched by unique email | Enterprise | Owner, Collaborator | [Slack](/slack#who-can-answer) |
 | Built-in tools inside a session: child sessions, messaging, `context_clear`, accounts, helper containers | Community | Agent | [Built-in tools](/session-tools) |
 | Reach sessions shared with the owner through the sessions MCP | Enterprise | Agent | [Built-in tools](/session-tools#sessions-shared-by-other-users-enterprise) |
