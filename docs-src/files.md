@@ -186,6 +186,19 @@ open presentation of it.
 **What it does not remove:** copies the agent already has in its workspace, copies other sessions
 of the project already fetched, older object versions on a versioned bucket, and backups.
 
+### When the agent removes files
+
+When the session reaches a limit or you ask for cleanup, the agent can permanently
+remove up to 50 of its own uploads by id at a time, including failed uploads.
+It should keep results you have not had a chance to fetch. It cannot remove a
+person’s upload, a chat attachment, a browser download or another session’s file.
+If the file or its preview is being shown, end the presentation first.
+
+Removal is immediate and cannot be undone. Everyone who can see Files can see
+the deletion time, count and up to ten shortened names in Files and the
+conversation. Expand **Earlier deletions** for previous batches. Copies already
+sent to a chat or saved elsewhere remain.
+
 ## Files from the agent
 
 Every supported agent gets the same `agenthub_files` MCP tools:
@@ -193,7 +206,8 @@ Every supported agent gets the same `agenthub_files` MCP tools:
 | Tool | What it does |
 | --- | --- |
 | `list_display_capabilities` | Which types can be previewed, and the active limits and storage mode |
-| `list_files` | The session's ready files: id, name, type, size |
+| `list_files` | Ready files and the agent's failed uploads, with id, name, type and size |
+| `delete_files` | Permanently removes specified uploads by this session’s agent and reports each result |
 | `read_file` | Copies a file onto the pod's disk and returns its path; small images and text also come back inline |
 | `upload_file` | Uploads a file from the workspace into the Files pane |
 | `present_file` | Shows a file to everyone watching — uploads it first if given a local path |
