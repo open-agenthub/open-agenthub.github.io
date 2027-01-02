@@ -206,6 +206,18 @@ or select the round **Send** button (an up-arrow, **↑**) at the end of the row
 still starting, the same button queues your message: its tooltip says **Queue** and it carries a
 small dot.
 
+In an interactive Claude Code, Codex or OpenCode session, the composer can warn you that
+the terminal may already contain unsent text. This includes text another person typed in a
+shared session. Even erasing a line can leave the agent unsure whether the prompt is empty.
+
+- **Open terminal** to check the prompt. Your message and attachments stay in the composer.
+- **Send anyway** to add your message to the terminal text and send both together. If someone
+  types again before you confirm, you may be asked once more. File attachments still require
+  an empty prompt.
+
+This applies to anyone who can send a message, including Collaborators. Cursor, OpenClaw and
+older session runtimes send as before, without this warning.
+
 - **Slash commands:** type `/` to list the commands of the session's agent CLI, including custom
   commands and, where the CLI offers them, skills. Up and Down move the highlight, Tab or Enter
   complete it, Escape closes the list.
