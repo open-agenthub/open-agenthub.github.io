@@ -129,6 +129,10 @@ If the agent cannot confirm the level at the start of a scheduled run, it
 uses its default and shows a notice in that run's terminal. The next run
 checks again. A child task does not inherit the parent's level.
 
+**Duplicate** keeps the level when the agent, account and model stay the same
+and the account still lists that level. Otherwise the copy uses the default
+level and AgentHub shows a notice.
+
 ### OpenCode on restricted networks
 
 OpenCode's two background installs of its plugin SDK, in `~/.config/opencode` and
