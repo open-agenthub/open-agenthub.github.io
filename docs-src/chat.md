@@ -268,6 +268,10 @@ Signal accepts commands with the `!` prefix only:
 
 Deleted sessions work as they do on Telegram.
 
+In Enterprise, from version 1.50, you can also receive [messages for sessions shared directly with you as a
+Collaborator](/sharing.md#messages-for-collaborators). Quote such a message to answer it, or quote it with `!off`
+to turn the messages of that session off.
+
 Not tested: delivery through a real Telegram or Signal account. These features were
 tested against a recorded stand-in of the Telegram Bot API, and Signal's `!use` only in
 unit tests.
