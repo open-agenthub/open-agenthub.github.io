@@ -99,8 +99,11 @@ second fails, the first still stands. The displayed level comes from the current
 terminal and may disappear when the agent hides it.
 
 AgentHub remembers a choice made here for this session, including after a pause or
-runtime update. It checks the account's model list again before resuming. If it cannot
-verify the level, the agent starts with its default and shows a notice. Switching
+runtime update. Choosing a level also saves the current model for future starts.
+If the account changes during a session or its recent model list no longer offers the
+level at startup, the agent uses its default level and shows a notice. With no recent
+list it tries the saved level. If the terminal is too small, close the keyboard or
+enlarge the terminal before choosing a level. Switching
 models clears the saved level. A change made directly in the terminal does not
 replace the saved choice.
 
