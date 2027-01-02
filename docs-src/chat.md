@@ -251,6 +251,18 @@ first start of a newer version, the old one can no longer read it.
 Each user enters their number under **Settings → Notifications → Signal** and confirms the
 six-digit code sent via Signal.
 
+### When a Signal message does not arrive
+
+Open the session in AgentHub. If Signal reports that a question, decision request or result
+could not reach you, a notice appears above the conversation. You can answer a pending
+question there. If delivery is **unconfirmed**, check Signal before answering again.
+Other people and your other chats may still have received the message.
+
+The notice is personal. It also applies to Collaborators who receive copies on Enterprise.
+It clears after a successful notification or after an hour. Question notices also clear
+when the question ends. If failures continue, check your linked number in Settings.
+Older Signal services before 0.101 may omit delivery failures.
+
 ### Reply routing
 
 **Quote** a session message to answer that session. Unquoted messages go to the session you
