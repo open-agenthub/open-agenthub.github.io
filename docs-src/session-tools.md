@@ -190,8 +190,8 @@ in Enterprise keeps its limited view.
 For a normal message, call `agent_send` with the destination and message text. The
 receiver’s runtime determines when it picks up the message. Two flags change the timing.
 
-- **`priority: true`** pushes the message straight into the receiver's running agent.
-- **`interrupt: true`** first stops the receiver's current work, then pushes the message.
+- **`priority: true`** requests delivery during the current turn.
+- **`interrupt: true`** asks to stop the receiver's current work before delivery.
   It implies `priority`.
 
 The result's `deliveredVia` says where the message ended up:
@@ -202,6 +202,12 @@ The result's `deliveredVia` says where the message ended up:
 | `injected` | Typed or written straight into the running agent |
 | `mod` | Handed to Claude Code's fleet mod, which adds it to the running turn or submits it as the next prompt |
 | `next_turn` | Queued for the next turn, which can start immediately at an idle prompt |
+
+From 1.52, `agent_send` includes a `deliveryNote` for `mod` and `next_turn`.
+A plain message accepted by the mod can wait until the current turn ends.
+If it is urgent, use `priority: true` when sending. A running tool may still
+have to finish first. An interruption request does not guarantee that the
+work has stopped. An answer is the only proof that it was read.
 
 In Community and Enterprise, a normal message sent to an interactive Claude Code
 terminal with the updated runtime and hub waits in the hub while the agent works.
