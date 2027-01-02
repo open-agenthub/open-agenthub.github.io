@@ -15,6 +15,25 @@ network policy and credentials. This page covers creating a session, the choices
 | **Autonomous** | Works through the **Task** on its own and ends when it is done. | A well-described task you hand off |
 | **Scheduled** | Runs the task on a cron schedule in a time zone you choose as a Kubernetes CronJob. Each run works like an autonomous session. | Nightly dependency updates, reports |
 
+## Stop a run
+
+From 1.51, open the conversation of a task working on its own or a running routine.
+Choose **Stop run** next to the activity line and confirm. Owners can do this in both
+editions. In Enterprise, a signed-in Collaborator can also stop the run. Viewers and
+people using a share link cannot.
+
+Only this run ends. A routine keeps its schedule. You cannot continue the run from the
+point where you stopped it. AgentHub keeps the files and conversation saved so far,
+but the last output may be missing. Stopping does not undo changes the agent already made.
+
+After the stop is confirmed, the conversation and session list say **Stopped by**
+followed by the name of the first person who asked, even if someone else retried the stop.
+If you receive completion messages in chat, the message
+also names that person. If the run finished on its own first, you see its usual result.
+
+If AgentHub asks you to update the session runtime, the running image is too old for
+**Stop run**. You can still try **Ctrl+C** in the terminal. The agent may report that as a failure.
+
 ## Scheduled sessions
 
 A scheduled session is called a **routine** in the web app. **Routines** in the sidebar lists yours;
