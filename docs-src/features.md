@@ -24,6 +24,7 @@ Roles used on these pages:
 | --- | --- | --- | --- |
 | Interactive, Autonomous and Scheduled sessions | Community | Owner | [Sessions](/sessions#session-modes) |
 | Claude Code, Codex, Cursor, OpenClaw and OpenCode; subscription, API key or own model endpoint | Community | Owner | [Sessions](/sessions#agent-and-billing) |
+| Stop an unattended run in the conversation (from 1.52) | Community | Owner, also Collaborators in Enterprise | [Sessions](/sessions#stop-a-run) |
 | Tool policy for unattended sessions | Community | Owner | [Sessions](/sessions#tool-policy-for-unattended-sessions) |
 | Own container image, run as root, CPU and memory limits | Community | Owner; root can be disabled by the operator | [Sessions](/sessions#container-image-and-root-mode) |
 | Edit, pause, resume, restart a running session | Community | Owner | [Sessions](/sessions#changing-a-running-session) |
