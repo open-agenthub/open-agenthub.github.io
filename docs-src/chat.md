@@ -259,8 +259,8 @@ question there. If delivery is **unconfirmed**, check Signal before answering ag
 Other people and your other chats may still have received the message.
 
 The notice is personal. It also applies to Collaborators who receive copies on Enterprise.
-It clears after a successful notification or after an hour. Question notices also clear
-when the question ends. If failures continue, check your linked number in Settings.
+It clears after a successful notification or after an hour. Question and decision notices also clear
+when that question or decision ends. If failures continue, check your linked number in Settings.
 Older Signal services before 0.101 may omit delivery failures.
 
 ### Reply routing
