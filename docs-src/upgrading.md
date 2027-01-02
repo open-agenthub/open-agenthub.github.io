@@ -352,8 +352,8 @@ changed. Check what you have set:
 helm -n agenthub get values agenthub -o yaml | grep -A5 signal:
 ```
 
-Before you update, remove the line `image` under `chat.signal` from your values file. If you do not use a values file,
-set the new image with the update:
+Set the new image with the update. If you use a values file, write the new image there instead. Only removing the line
+is not enough with `--reset-then-reuse-values`, which keeps the old value:
 
 ```bash
 helm upgrade agenthub agenthub/open-agenthub -n agenthub --reset-then-reuse-values \
