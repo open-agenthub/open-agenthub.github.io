@@ -323,7 +323,8 @@ Signal program inside the service restarts, messages can come up to 15 minutes l
    kubectl -n agenthub delete pod signal-way-back
    ```
 
-3. Set the old image. This also starts the service again:
+3. Set the old image. This also starts the service again. It works only until the release after 1.51, which no longer
+   accepts the old image:
 
    ```bash
    helm upgrade agenthub agenthub/open-agenthub -n agenthub --reset-then-reuse-values \
