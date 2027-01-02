@@ -274,6 +274,79 @@ In Enterprise, from version 1.50, you can also receive [messages for sessions sh
 Collaborator](/sharing.md#messages-for-collaborators). Quote such a message to answer it, or quote it with `!off`
 to turn the messages of that session off.
 
+### Update of the Signal service {#signal-update}
+
+Version 1.51 of AgentHub brings `signal-cli-rest-api` 0.102. You do not have to do anything for it. At the first
+start, the new service changes the files of your Signal account, and the old service can no longer read them. So the
+chart copies the account before that.
+
+- The copy is the folder `data-before-0.14.8` on the same volume. It needs as much room as the account and 10 MB more.
+- The copy is a way back only for an account that the old service could still read. If you had set a newer image yourself
+  before, the account may already be changed, and so is its copy.
+- If the copy fails, the service does not start and your account stays as it was. The reason is in the log:
+
+  ```bash
+  kubectl -n agenthub logs deploy/agenthub-signal-cli -c keep-account
+  ```
+
+- Delete the copy when Signal has worked for some days. It contains the keys of the account, and it gets less useful
+  with every message.
+
+**While AgentHub restarts,** messages now wait at Signal and arrive afterwards. Before, they were lost. If only the
+Signal program inside the service restarts, messages can come up to 15 minutes late.
+
+#### Go back to the old service
+
+1. Stop the service and wait until its pod is gone:
+
+   ```bash
+   kubectl -n agenthub scale deploy/agenthub-signal-cli --replicas=0
+   kubectl -n agenthub wait --for=delete pod -l app=agenthub-signal-cli --timeout=120s
+   ```
+
+2. Put the copy in place of the changed account. If there is no usable copy, this changes nothing and `kubectl wait`
+   ends with a timeout. Do not go on with step 3 then:
+
+   ```bash
+   kubectl -n agenthub apply -f - <<'EOF'
+   apiVersion: v1
+   kind: Pod
+   metadata: { name: signal-way-back }
+   spec:
+     restartPolicy: Never
+     securityContext: { runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000 }
+     containers:
+       - name: move
+         image: busybox:1.37
+         command: [sh, -c, "cd /account && test -s data-before-0.14.8/accounts.json && mv data data-after-`date +%s` && mv data-before-0.14.8 data"]
+         securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: [ALL] } }
+         volumeMounts: [{ name: account, mountPath: /account }]
+     volumes:
+       - name: account
+         persistentVolumeClaim: { claimName: agenthub-signal-cli }
+   EOF
+   kubectl -n agenthub wait --for=jsonpath='{.status.phase}'=Succeeded pod/signal-way-back --timeout=120s
+   kubectl -n agenthub delete pod signal-way-back
+   ```
+
+3. Set the old image. This also starts the service again. It works only until the release after 1.51, which no longer
+   accepts the old image:
+
+   ```bash
+   helm upgrade agenthub agenthub/open-agenthub -n agenthub --reset-then-reuse-values \
+     --set chat.signal.image=bbernhard/signal-cli-rest-api:0.94@sha256:e4bc92213b2a4da10fc429d16ed1754e90c2c169f186efbb9ce5f04da5322771
+   ```
+
+The old version lacks the security fixes of the new one, so use it only for as long as you need to. To update again, set
+`chat.signal.image` to the image of the chart.
+
+The account of the newer version stays in a folder that starts with `data-after-`. Delete it when you no longer need it.
+
+After you go back, some chats may be unreadable for a while, because messages since the update have changed the keys.
+
+Not tested: the update and the way back with a registered number. They were tested with a made-up account that cannot
+sign in.
+
 Not tested: delivery through a real Telegram or Signal account. These features were
 tested against a recorded stand-in of the Telegram Bot API, and Signal's `!use` only in
 unit tests.
