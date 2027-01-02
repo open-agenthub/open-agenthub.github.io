@@ -39,6 +39,12 @@ A Viewer's session view is marked **Read-only**, and a Viewer's connection sends
 agent, not even terminal resizes. Only the uploader or the owner can cancel an unfinished
 upload.
 
+From 1.51, Viewers also see **Waiting for the owner to approve a tool** in a running
+session, including through a read-only link. The session list says **Waiting for owner
+approval**. Only the owner sees the approval card and can respond. The notice adds no
+command or arguments. If the agent disconnects while asking, the notice can stay until
+the request expires. Older requests and runs the hub cannot identify show no notice.
+
 ::: warning
 Anyone who can type into a session can read whatever it holds, including the files in
 `~/.secrets` and its secret environment variables. Give Collaborator only to people you would
