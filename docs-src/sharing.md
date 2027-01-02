@@ -233,22 +233,39 @@ Status filters such as **Your turn** and **Question open** find shared sessions 
 The number next to **Inbox** counts a shared session only if you are
 Collaborator, because a Viewer cannot answer.
 
-## Telegram messages for Collaborators
+## Messages for Collaborators in Telegram and Slack {#messages-for-collaborators}
 
-In Enterprise, if the owner shares a session directly with you as a **Collaborator**,
-you can receive questions, results, failures and decision requests in your own private Telegram
-chat. Each message names the owner. This also applies to existing direct shares.
+In Enterprise, if the owner shares a session directly with you as a **Collaborator**, you can
+receive its questions, decision requests, results and failures in your own private chat: in
+Telegram and, **from version 1.50**, in Slack. If you use both, you get them in both. Each message names
+the owner. This also applies to existing direct shares, but nothing from before the update is sent.
 Viewers, share links and access inherited from a parent session, group or project
 do not qualify.
 
-[Link your account](/chat.md#_4-link-your-account) in a private chat with the bot
-and enable **Send me Telegram notifications**. Messages are on by default for each
-direct share. To stop them for one session, tap **Turn off messages** in Telegram
-or change **Send me messages on Telegram** under **Inbox → Shared with you**. Use the same
-switch to turn them back on. This changes only your own notifications.
+### What you need
 
-For a single Claude Code question that takes one choice or a written answer,
-use Telegram’s **Reply** on the exact message that asks it. If you see
+- **Telegram:** [link your account](/chat.md#_4-link-your-account) in a private chat with the bot
+  and enable **Send me Telegram notifications**.
+- **Slack:** leave **Send me Slack notifications** enabled. Your sign-in provider must have
+  [confirmed your email address](/getting-started#confirmed-email-addresses), no other account may have the
+  same confirmed address, and you must be a member of the bot's Slack workspace with this address. The
+  messages always come as a direct message from the bot. They never go to a channel, also not to
+  your own **Channel override**.
+
+**Inbox → Shared with you** says in which chats messages arrive. If Slack is set up but you get no
+messages there, it gives the reason.
+
+### Turn messages off
+
+Messages are on by default for each direct share. To stop them for one session, tap **Turn off messages**
+in the chat or change **Send me messages** under **Inbox → Shared with you**. This counts for
+Telegram and Slack together. Use the same switch to turn them back on. It changes only your own
+notifications.
+
+### Answer a question
+
+For a single Claude Code question that takes one choice or a written answer, answer on the exact
+message that asks it: use **Reply** in Telegram, or reply in the thread of the message in Slack. If you see
 **Please answer this one in AgentHub**, open the session link and answer
 there. This applies to multiple questions, multiple selections, other agents
 and older session runtimes that cannot identify the type of question.
@@ -265,17 +282,25 @@ minute for the session to accept another reply. If AgentHub cannot tell whether 
 session received the answer, it closes the question. Check the session before
 sending anything else.
 
-For a decision, choose the numbered option or, when the request allows a written
-answer, use Telegram’s **Reply** on that exact message. A new message on its own
-does not go to the shared session. The first accepted answer counts. The agent
-receives the name of the person who answered, and the decision messages show
-who answered. A command approval notice tells you the owner needs to act.
-You cannot approve commands from these copies.
+### Answer a decision
+
+Choose the numbered option or, when the request allows a written answer, reply as for a question. A
+new message on its own does not go to the shared session. The first accepted answer counts, from any
+chat or the web app. The agent receives the name of the person who answered, and the decision
+messages show who answered.
+
+A command approval notice only tells you that the owner needs to act. You cannot approve commands from these
+copies.
+
+### When access ends
 
 Messages already delivered stay in your chat after access ends. Their buttons
 and replies stop working, even if the owner shares the session with you again.
 A hub restart or a full queue can drop a notification. Open the session to
 check what the agent is waiting for.
+
+Not tested: the Slack messages were checked with a local stand-in for Slack, not with a real workspace or
+Enterprise Grid.
 
 ## MCP restrictions for the whole session
 

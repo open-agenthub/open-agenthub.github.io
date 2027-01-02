@@ -121,7 +121,7 @@ Generate link code**, then click **Open in Telegram**, or send `/link <code>` to
 directly. The code expires after 10 minutes.
 
 In Enterprise, you can also receive [messages for sessions shared directly with
-you as a Collaborator](/sharing.md#telegram-messages-for-collaborators) in a private chat.
+you as a Collaborator](/sharing.md#messages-for-collaborators) in a private chat.
 
 ### Completion messages
 
