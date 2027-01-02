@@ -100,6 +100,28 @@ deploy into whatever cluster your current kubectl context points at. To deploy i
 existing cluster instead, set `AGENTHUB_KUBE_CONTEXT=<context>` (Linux/macOS).
 `AGENTHUB_OBJECT_STORAGE=0` skips object storage, which is not recommended.
 
+## The installation stops with "not ready" {#image-pull-limit}
+
+If `kubectl -n agenthub get pods` shows `ImagePullBackOff`, run `kubectl -n agenthub describe pod postgres-0`. The error
+`429 Too Many Requests` means that Docker Hub refuses more downloads for now. PostgreSQL and Garage come from there,
+and Docker Hub counts downloads without a sign-in by internet address, so a company behind one address shares the
+limit. Wait and run the installation again, or avoid the limit:
+
+- **k3s (Linux quickstart):** sign in to Docker Hub. Create `/etc/rancher/k3s/registries.yaml` on every node with the
+  lines below, then run `sudo systemctl restart k3s`. The same file can name a mirror instead, see the
+  [k3s documentation](https://docs.k3s.io/installation/private-registry).
+
+  ```yaml
+  configs:
+    registry-1.docker.io:
+      auth:
+        username: your-docker-id
+        password: "replace-with-an-access-token"
+  ```
+
+- **Your own cluster:** copy both images to a registry that your nodes can read, and name them in your values file as
+  `postgres.image` and `objectStorage.image`.
+
 ## First steps
 
 ### 1. Open the UI
