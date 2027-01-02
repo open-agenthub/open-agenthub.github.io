@@ -133,7 +133,7 @@ Open **⋯ → Project settings** on a project in the sidebar. Under **Secrets**
 allowed** or **Sessions in this project**. Sessions in the project — and the child sessions they
 start in it — receive what is allowed here, including secrets you add to the project later.
 
-As the project owner, choose **Add secret** to create one here. Enter a name, choose
+From version 1.50, the project owner can choose **Add secret** to create one here. Enter a name, choose
 an environment variable or a file, and enter the value. For a file, paste several
 lines or use **Load from file**. You can add a description. If the name already
 exists, **Add existing secret** lets you reuse it. Two secrets cannot provide the

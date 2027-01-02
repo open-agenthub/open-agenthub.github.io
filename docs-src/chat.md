@@ -242,7 +242,9 @@ a secondary device by QR code. The exact commands are in the comment block of
 [`templates/signal-cli.yaml`](https://github.com/open-agenthub/open-agenthub/blob/main/helm/open-agenthub/templates/signal-cli.yaml).
 
 The image tag is pinned on purpose — the account registration and keys live on the PVC, so
-check the signal-cli-rest-api release notes for migration steps before bumping it.
+check the signal-cli-rest-api release notes for migration steps before bumping it. Use a newer
+image than the one in the chart only from version 1.50 on, and copy the account folder first: after the
+first start of a newer version, the old one can no longer read it.
 
 ### 3. Link your account
 
