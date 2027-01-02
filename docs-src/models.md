@@ -108,9 +108,26 @@ while the agent changes the level. If the picker still needs more room, open
 level. A change made directly in the terminal does not
 replace the saved choice.
 
-The control requires an updated hub and session runtime. It is unavailable in chat
+The live control requires an updated hub and session runtime. It is unavailable in chat
 mode, with custom endpoints, in scheduled runs and for agents without a confirmed
 live switch. The same account pays for the session as before.
+
+### Starting a task or routine with a thinking level
+
+In **New task** or **New routine**, choose a named Claude Code or Codex model.
+If the account lists thinking levels for it, choose **Thinking effort**.
+**CLI default** leaves the choice to the agent. The level is saved with the
+model. Choosing another model or account clears the level.
+
+Higher levels take longer and use more of your allowance. A routine uses this
+allowance every time it runs, even when nobody is watching. People who can view
+the routine can see the saved level in its session menu. If you can edit the
+routine, open **Edit session** to change the level for future runs. The current
+run keeps its original setting.
+
+If the agent cannot confirm the level at the start of a scheduled run, it
+uses its default and shows a notice in that run's terminal. The next run
+checks again. A child task does not inherit the parent's level.
 
 ### OpenCode on restricted networks
 
