@@ -8,6 +8,11 @@ later sessions. Signing in to the AgentHub web app is a separate login.
 
 You need no provider login for a session on [your own model server](/sessions#own-endpoint).
 
+When you pause or stop a session, Claude Code, Codex, OpenCode and Cursor check
+once more for a renewed subscription sign-in. This happens automatically and
+can take up to six seconds. If the session ends abruptly or the hub is unreachable,
+you may need to sign in again the next time you start.
+
 ## Sign in from the Workspace
 
 For **Claude Code** and **Codex**, the sign-in happens in the Workspace of an Interactive session:

@@ -225,7 +225,9 @@ recovery. You can leave the terminal closed. You don’t need to press Enter or 
 If the agent is working, the message waits for the turn to finish. A draft or an open
 menu can delay delivery so the message doesn’t overwrite your input.
 
-In autonomous sessions without the Claude mod, messages wait in the inbox. Delivery
+In autonomous sessions and routines, only Claude Code takes `priority` and `interrupt`. With the
+other agents nothing is stopped: the message waits in the inbox, and the sender gets `inbox`
+with the reason `non_interactive`. Delivery
 doesn’t guarantee that the receiving model acts on the message.
 
 ### The ✉ Messages panel
