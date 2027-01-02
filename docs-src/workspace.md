@@ -520,7 +520,8 @@ to stop the current work first. How sessions message each other is described in
 An autonomous session or a routine works without a person. With Claude Code you can still use
 **priority** and **interrupt**: the run reads your message and goes on. Codex, Cursor, OpenClaw
 and OpenCode can't take a message while they work, so the panel offers only a plain message.
-The run sees it only if it checks its messages. To stop an autonomous session, pause or delete it.
+The run sees it only if it checks its messages. To stop it, choose **Stop run**
+in the chat (from 1.52). Before 1.52, pause or delete an autonomous session.
 
 ## Files, Changes and the browser
 
