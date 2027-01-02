@@ -275,6 +275,8 @@ start, the new service changes the files of your Signal account, and the old ser
 chart copies the account before that.
 
 - The copy is the folder `data-before-0.14.8` on the same volume. It needs as much room as the account and 10 MB more.
+- The copy is a way back only for an account that the old service could still read. If you had set a newer image yourself
+  before, the account may already be changed, and so is its copy.
 - If the copy fails, the service does not start and your account stays as it was. The reason is in the log:
 
   ```bash
@@ -296,7 +298,8 @@ Signal program inside the service restarts, messages can come up to 15 minutes l
    kubectl -n agenthub wait --for=delete pod -l app=agenthub-signal-cli --timeout=120s
    ```
 
-2. Put the copy in place of the changed account:
+2. Put the copy in place of the changed account. If there is no usable copy, this changes nothing and `kubectl wait`
+   ends with a timeout. Do not go on with step 3 then:
 
    ```bash
    kubectl -n agenthub apply -f - <<'EOF'
@@ -309,7 +312,7 @@ Signal program inside the service restarts, messages can come up to 15 minutes l
      containers:
        - name: move
          image: busybox:1.37
-         command: [sh, -c, "cd /account && test -d data-before-0.14.8 && test ! -e data-after && mv data data-after && mv data-before-0.14.8 data && ls"]
+         command: [sh, -c, "cd /account && test -s data-before-0.14.8/accounts.json && mv data data-after-`date +%s` && mv data-before-0.14.8 data"]
          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: [ALL] } }
          volumeMounts: [{ name: account, mountPath: /account }]
      volumes:
@@ -330,8 +333,7 @@ Signal program inside the service restarts, messages can come up to 15 minutes l
 The old version lacks the security fixes of the new one, so use it only for as long as you need to. To update again, set
 `chat.signal.image` to the image of the chart.
 
-The account of the newer version stays in `data-after`. Delete this folder when you no longer need it, and before you go
-back another time.
+The account of the newer version stays in a folder that starts with `data-after-`. Delete it when you no longer need it.
 
 After you go back, some chats may be unreadable for a while, because messages since the update have changed the keys.
 
