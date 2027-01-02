@@ -115,6 +115,7 @@ Access follows membership, on every request:
   (at most every 5 minutes by default). If the provider cannot be reached for longer than
   `ee.groups.maxStaleMinutes` (60 by default), the member's identity-provider groups are dropped
   and the session closes until the provider answers again.
+  If your sign-in provider never reports that someone left and rejoined between checks, AgentHub cannot tell that their membership was interrupted.
 
 You can only pick groups you belong to, so you cannot hand a session to a group you have nothing to
 do with. People who share a session with you through a group find it under
