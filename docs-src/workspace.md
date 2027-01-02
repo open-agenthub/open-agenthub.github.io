@@ -277,7 +277,7 @@ message field only.
 
 In Workspace, select the microphone beside the message field. On a keyboard,
 Tab to **Dictate message** and press Space or Enter. On a phone, tap it. Read
-the processing notice before you agree, then allow microphone access. Speak
+the processing notice and choose **Start dictation** before allowing microphone access. **Cancel** leaves the microphone off. Speak
 in your browser’s language.
 
 Select the microphone again to finish. With browser recognition, pausing can
