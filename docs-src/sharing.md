@@ -3,7 +3,7 @@
 Sharing lets other people open a session you own: they follow what the agent does and, if you
 allow it, type into it as well. You can share one session with a named user or a group, hand out
 a secret link, or share a whole project, so that every session in it opens for a user or a group. Child
-sessions follow their parent's share. You stay the owner either way: settings, lifecycle and
+sessions follow their parent's share. You stay the owner either way: settings, account and
 sharing remain yours.
 
 **Edition:** Enterprise · **Who:** the session or project owner shares; recipients act as
@@ -32,8 +32,14 @@ Sharing needs an active Enterprise licence. Without one:
 | Control the integrated browser, use its clipboard | — | ✓ | ✓ |
 | Upload files, paste attachments, delete ready files | — | ✓ | ✓ |
 | Tool approval prompts (**Allow** / **Deny**), secret requests, **Messages**, auto approve | — | — | ✓ |
-| **Edit session**, shell, pause, resume, delete, duplicate, organize | — | — | ✓ |
+| Stop the current unattended run (from 1.52) | — | ✓ if signed in with named access | ✓ |
+| Pause a session or change when a routine runs | — | — | ✓ |
+| **Edit session**, shell, resume, delete, duplicate, organize | — | — | ✓ |
 | Manage sharing, the git identity and the MCP restrictions | — | — | ✓ |
+
+**Stop run** ends the current task or one occurrence of a routine. Future runs
+stay scheduled. A Collaborator cannot disable future runs. A share link alone
+does not give anyone the Stop run button.
 
 A Viewer's session view is marked **Read-only**, and a Viewer's connection sends nothing to the
 agent, not even terminal resizes. Only the uploader or the owner can cancel an unfinished
