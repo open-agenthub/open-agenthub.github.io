@@ -135,6 +135,7 @@ cannot reach storage cannot save or restore their state.
 | --- | --- | --- |
 | `oidc.authority` | empty | Issuer URL of your OIDC provider. Empty means the API key below guards the instance. |
 | `oidc.clientId` / `oidc.audience` | `agenthub` / `agenthub` | Client and expected `aud` claim. Empty audience skips that check. |
+| `oidc.emailsManaged` | `false` | From version 1.50. States that your organisation assigns the email addresses, for providers that never send `email_verified`. Used only for [messages about shared sessions in Slack](/getting-started#confirmed-email-addresses). |
 | `auth.apiKey.existingSecret` | empty | Empty: the chart generates the key into Secret `agenthub-api-key`. Set it for GitOps (`helm template`). |
 | `auth.apiKey.owner` | empty | The user the key acts as, always an admin. |
 | `auth.insecureDevMode` | `false` | No login at all. Local development only. |

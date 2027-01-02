@@ -172,13 +172,18 @@ things at your provider:
 | --- | --- |
 | `true` | Everything. If several accounts have the same address, it belongs to the one with the confirmed address. |
 | `false` | Sign-in and sessions work as usual. The person is found by name or username only, gets no direct messages in Slack and cannot answer there. |
-| not sent | Everything, as long as only one account has the address. |
+| not sent | Everything, as long as only one account has the address. The exception is [messages about shared sessions in Slack](/sharing#messages-for-collaborators) (from version 1.50): they are not sent. |
 
 **Does my provider send it?** After people have signed in, open **Settings → Users & seats**. If the page
 says "AgentHub does not know whether the email address is confirmed" for people who have used AgentHub since
 the update, the provider does not send the claim. Nothing stops working then. That is fine if your
 organisation manages the addresses itself. If people can register or change their address themselves, set up
 both points above.
+
+**Your organisation assigns the addresses, and the provider does not send the claim?** From version 1.50 you can
+state that with the Helm value `oidc.emailsManaged=true` (default `false`). People without the claim then also get
+messages about shared sessions in Slack. `email_verified: false` still means no. Do not set it if
+people can register or change their address themselves.
 
 A changed setting at the provider counts from the person's next sign-in.
 
