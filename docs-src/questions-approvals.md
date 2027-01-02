@@ -75,8 +75,39 @@ Where requests are raised depends on the agent:
   `permission`, OpenCode does not start to work.
 - **Cursor** and **OpenClaw** read the auto-approve setting once at start; changing it needs a
   restart.
-- **OpenClaw** has no per-call hook: an interactive OpenClaw session asks in its own terminal only,
-  and its requests do not reach the web app's buttons or the chat.
+- **OpenClaw** cannot ask. Without auto approve it runs the commands on the session's list and
+  refuses the rest, in every mode. See [OpenClaw without auto approve](#openclaw-without-auto-approve).
+
+### OpenClaw without auto approve
+
+From version 1.50, AgentHub writes the rules anew before every start of OpenClaw and checks every
+tool call while it runs. In a session without auto approve:
+
+- Only the commands on the session's list run. The list counts by program: `git status` allows `git`.
+- The agent's file tools write only in the project, in its own notes, in skills, and for temporary
+  files in `/tmp/work` and `~/tmp/work`.
+- Your own [MCP servers](/mcp-servers) start in an empty folder. Use full paths in their arguments,
+  not `.` or `scripts/server.js`. The terminal names a server with such a path.
+- Your own plugins and hooks, and settings in `openclaw.json` that can start something, are set
+  aside. They come back when you turn on auto approve.
+- OpenClaw uses its own engine, not the Codex add-on. With auto approve the add-on is used.
+- Only variables whose names end in `_API_KEY` are loaded from `~/.openclaw/.env`. Other entries
+  are set aside and come back when you turn on auto approve. If you need one of them, add it as a
+  session secret.
+- Models that run in another agent's command line (`claude-cli`, `google-gemini-cli`) do not start.
+
+With auto approve, nothing of this applies, and commands run without a question, also in an
+interactive session. A change counts after you pause and resume the session.
+
+Good to know:
+
+- An allowed command may do everything that program can do. If you allow `git`, you also allow the
+  programs that Git starts from a repository's settings.
+- Keep MCP servers and allowed programs outside the project. The agent can change files in it.
+- If `openclaw.json` cannot be read, or has comments, it is kept as `openclaw.json.unreadable` and
+  not used. A `.env` that cannot be read or merged without doubt is kept next to it as
+  `.env.unreadable` or `.env.replaced`. The terminal names these files. Delete them if you do not
+  need them: they can contain keys.
 
 ### When Claude Code asks in its terminal
 

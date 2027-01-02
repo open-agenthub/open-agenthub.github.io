@@ -29,7 +29,7 @@ arrive with each upgrade. See [Upgrading](/upgrading).
 | --- | --- | --- |
 | `backend.replicas` | `2` | Backend pods. Telegram or Signal ([Chat](/chat)) need exactly `1`; the chart refuses to render otherwise. |
 | `backend.database.maxPoolSize` | `20` | Shared Postgres pool per replica. Overrides a `Maximum Pool Size` in `externalDatabase.connectionString`. |
-| `backend.database.lockPoolSize` | `10` | Separate pool for connections that hold a database lock (integrated browser starts, token refreshes, sweeps, role changes). |
+| `backend.database.lockPoolSize` | `8` | Separate pool for connections that hold a database lock (token refreshes, callbacks, role changes). |
 | `externalDatabase.connectionString` | empty | Your own Postgres, used when `postgres.enabled=false`, e.g. `Host=db.your-org.example;Database=agenthub;Username=agenthub;Password=...`. |
 | `postgres.enabled` | `true` | Runs the bundled Postgres. Requires `postgres.password`. |
 | `postgres.persistence` / `postgres.storage` | `true` / `5Gi` | PVC for the bundled database. `persistence: false` uses an emptyDir and loses data on restart: testing only. |
@@ -78,18 +78,19 @@ See [upgrade recovery](/upgrading#shared-protection-keys-and-secret-recovery).
 
 ### The connection budget
 
-Each replica uses at most `maxPoolSize + lockPoolSize + 2` connections: one for change
-notifications, and one for the schema migration lock during startup. With the defaults that is 32 per
-replica, **64 for two replicas, and briefly 96** while a rolling update runs one extra (surge) pod.
-In practice a replica holds about 3 connections after startup and about 20 under load, but the
-database has to allow for the ceiling.
+Allow up to `maxPoolSize + lockPoolSize + 4` connections per replica. The four extra connections
+cover session locks, browser locks, change notifications and the migration lock during startup.
+Browser starts and stops share one dedicated connection per replica. Increasing `lockPoolSize`
+will not speed them up.
 
-Many managed Postgres plans allow only `max_connections=100`, a few of them reserved by the
-provider. Backups, migrations and other clients come on top. On such a plan, lower `maxPoolSize`
-(say to 15) or raise `max_connections` **before** you add a replica.
+With the defaults, budget for **32 per replica, 64 for two replicas and 96 during a rolling
+update** that adds one temporary replica. Include any connections reserved by the database
+provider and leave room for backups and other clients.
 
-`lockPoolSize` caps how many locked operations one replica can run at the same moment. A request
-that finds the lock pool full waits up to 15 seconds, then fails.
+If your plan allows 100 connections, check that budget **before upgrading or adding replicas**.
+For example, lowering `maxPoolSize` to 15 reduces the three-replica ceiling to 81. You can also
+raise `max_connections`. A request that needs a pooled lock waits up to 15 seconds by default
+when that pool is full.
 
 ### Bundled Postgres
 

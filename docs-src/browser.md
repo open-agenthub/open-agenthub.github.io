@@ -286,12 +286,16 @@ browser** when you create the routine or later in **Edit session**. It applies f
 - **Every run starts signed out.** Nothing is kept from one run to the next, so there are no saved sign-ins.
   The agent can sign in with a [session secret](/secrets) where a user name and password are enough.
 - **Nobody helps.** If a site asks for a code or a captcha, the run cannot go on there. The agent is told not to
-  guess, and to begin its result with *Stopped at a sign-in:* and what the site asked for. The run still counts as
-  finished, so read the result and not only the status.
+  guess, and to begin its result with *Stopped at a sign-in:* and what the site asked for.
+- **A run that cannot do its task ends as failed** (from version 1.50). The session, your inbox and the chat message
+  name the site and what to do, for example: *The run stopped: example.com asks for a code. Do the task in a session and
+  enter the code in its browser.* For a sign-in, you can also give the routine a [browser secret](/secrets#signing-in-with-a-browser-secret). What the
+  agent did before is in its result. The next run starts normally. The agent decides this, so read the
+  result of a finished run as well. Before version 1.50, such a run always counted as finished.
 - **You can watch.** During a run the browser appears beside the conversation as in any other session. People who
   can open the routine see the pages too.
 - **Auto approve** is a separate choice. If it is off, `mcp__agenthub_browser__*` has to be on the list of allowed
-  tools, or the browser tools are denied.
+  tools, or the browser tools are denied. That includes the one that ends a run as failed.
 
 Allow it for sites you trust: a page can try to give the agent instructions, and nobody is there to notice.
 
@@ -356,12 +360,18 @@ The browser is on by default (`browser.enabled: true`) and costs nothing until u
 | --- | --- | --- |
 | `browser.resources` | 250m / 512Mi requested, 1 CPU / 2Gi limit | Per browser pod |
 | `browser.screen` | `2560x1600` | Desktop size |
-| `browser.startupTimeoutSeconds` | `90` | How long a start may take |
+| `browser.startupTimeoutSeconds` | `90` | Seconds to wait for the browser to become ready |
 | `browser.cookieCheckpointSeconds` | `60` | Cookie save interval |
 | `browser.extraEgressPorts` | `[]` | Destination ports beyond 80/443 |
 | `browser.previewPorts` | `[3000, 4173, 5173, 8000, 8080]` | Session ports the browser may open |
 | `browser.scheduled.enabled` | `true` | Owners may allow the browser in their routines. `false`: no run gets one, and running ones are stopped within minutes |
 | `browser.scheduled.maxRunning` | `5` | How many runs may have a browser at the same time, for the whole instance |
+
+If a start is interrupted, try starting the browser again. AgentHub can reuse the same
+browser and gives the new attempt the full wait time. A cleanup check runs every five
+minutes. With the default timeout, it normally removes a browser that never becomes ready
+6½ to 11½ minutes after the latest start. During a rolling update, a retry handled by an
+older hub may still use the original cleanup deadline.
 
 Browsers of routines come on top of the runs' own pods, and routines often start at the same minute. Five of them
 reserve 2.5 GiB of memory and may use up to 10 GiB with the default resources.

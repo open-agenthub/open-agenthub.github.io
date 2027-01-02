@@ -88,9 +88,11 @@ Roles used on these pages:
 | Send files to a website after the owner approves the selection (from 1.45.0) | Community | Owner approves; Owner, Collaborator ask | [Integrated browser](/browser#sending-files-to-a-website) |
 | Allow uploads to a website until the session restarts (from 1.46.0) | Community | Owner | [Integrated browser](/browser) |
 | Websites a routine may send its files to without asking (from 1.46.0) | Community | Owner | [Integrated browser](/browser#routine-uploads) |
+| A routine that stops at a sign-in, code or captcha ends as failed (from 1.50) | Community | Owner | [Integrated browser](/browser#routines) |
 | Pop the browser out, drag tear-off | Community | Owner, Collaborator, Viewer | [Integrated browser](/browser#pop-out-into-its-own-window) |
 | Network port requests | Community | Agent asks, owner approves | [Network ports](/network-ports) |
 | Secret store, project selection, session grants | Community | Owner | [Secrets](/secrets) |
+| Add a secret in the project's settings (from 1.50) | Community | Owner | [Secrets](/secrets#for-a-project) |
 | Secret requests from the agent | Community | Agent asks, owner answers | [Secrets](/secrets#when-an-agent-asks-for-a-secret) |
 | Skill library, versions, live sync | Community | Everyone | [Skill library](/skills) |
 | Skills page: recently saved, search over all libraries, compare versions (from 1.48.0) | Community | Everyone | [Skill library](/skills#see-what-your-agents-know) |

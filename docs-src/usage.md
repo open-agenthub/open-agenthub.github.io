@@ -23,6 +23,7 @@ models by tokens.
 - The history begins when recording is switched on after the upgrade. **All time** includes the totals from before.
 - Deleted sessions keep their last title.
 - The monthly API budget always shows the current budget month, whatever range you choose.
+- While the session still exists, API costs reported late after a handover count toward the current owner’s budget for the month when the hub receives the report.
 
 ## What the page shows
 
@@ -142,3 +143,8 @@ followed by the title at deletion. Older entries and sessions without a saved ti
 show only **Deleted session**. Each entry still counts toward the original owner's
 usage and spend. Deleting a session does not reset a limit or make its history available
 to other users.
+
+If a cost report arrives after deletion, the hub uses the saved billing details.
+API charges count toward the budget for the month the report arrives. Subscription
+estimates stay out of the budget. Without saved billing details, the hub cannot
+tell whether a reported cost was an API charge.
