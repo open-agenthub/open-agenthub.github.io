@@ -116,18 +116,19 @@ succeeds. The hub retries pending updates every minute and checks all configured
   has entries.
 - **API URL — OpenAPI/GraphQL for this session**: an API for this session only. Tick
   **Save to my library** to keep it as an entry too.
-- **Extra tools — MCP servers the agent can use (.mcp.json)**: a full `.mcp.json` with an
-  `mcpServers` object, for servers you want in this one session only.
+- **For this session only** (from 1.53): **Add an MCP server** opens the same form as in Settings. A paste adds to the
+  servers that are there. **Edit all as JSON** shows the whole `.mcp.json`. Before 1.53 this is the text field **Extra tools**.
 
 The hub merges all three into the session's MCP config. When a name appears twice, the
-inline `.mcp.json` entry wins over a library entry. That way you can override a saved
+server entered for this session only wins over a library entry. That way you can override a saved
 definition for one session.
 
 ### For a project
 
 To give every session of a [project](/projects) the same servers, open **⋯ → Project settings** on the project
 in the sidebar and tick them under **MCP servers**. Only entries of your library can be chosen, and only the
-project's owner sees and changes them.
+project's owner sees and changes them. From 1.53, **Add MCP server** there puts a new one into your library and ticks
+it; click **Save** to give it to the project.
 
 - The sessions get them **at their next start**, in addition to their own. Running sessions keep the servers they
   started with; the next run of a routine has the new ones.
@@ -156,19 +157,19 @@ session to a project yourself. See
 
 The two kinds of entry handle credentials very differently:
 
-- **From API URL**: the **Secret** is stored encrypted and stays in the hub. The session gets
+- **API** (before 1.53 **From API URL**): the **Secret** is stored encrypted and stays in the hub. The session gets
   only the hub's address and a token bound to this session. The agent never sees the API
   secret.
-- **Raw MCP config** and **Extra tools**: every value is copied as written into a file the
+- **Every other server**, from your library or for one session: every value is copied as written into a file the
   agent can read. That includes header values such as `Authorization` and `env` values.
   The agent can read a token you put there, and so can any code it runs.
 
 ::: warning
 Treat a literal token in a raw config as handed to the agent. If you share a raw entry with
 other users, their sessions get the token too. Recipients cannot see the values in the UI,
-but their agents can read them from the session's MCP config. The raw-entry editor and
-**Sharing** control warn when header or environment values are literal; the warning does
-not block saving or sharing and does not change delivery. Prefer **From API URL** for an
+but their agents can read them from the session's MCP config. The form and the
+**Sharing** control say so when header or environment values are literal; this does
+not block saving or sharing and does not change delivery. Prefer an **API** entry for an
 API with a secret, or a secret reference supported by the selected agent. The hub copies
 raw references unchanged; the agent must support resolving them. Otherwise use a token
 with narrow permissions that you can revoke.
