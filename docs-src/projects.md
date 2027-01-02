@@ -10,7 +10,7 @@ an Enterprise feature, see [Sharing](/sharing#share-a-whole-project).
 
 ## Create a project
 
-- In the sidebar, click **+ New project** and enter a name.
+- In the sidebar, click **+ New project**, enter a name and choose **Create project**.
 - Or, while creating a session, choose **Project → New project…** on **New task**
   and enter a **Project name**. The project is created with no colour and no selected secrets.
   If the session itself then fails to start, the project is kept and stays selected, so a retry
@@ -31,7 +31,7 @@ Click the project name to collapse or expand it. Open **⋯** beside **+** for t
 | --- | --- |
 | **Move up** or **Move down** | Change the order of the projects |
 | **Rename** | Rename the project |
-| **Color** | Pick a colour for the project marker |
+| **Color** | Pick a named colour or enter a six-digit hex colour such as `#15803d`. Choose **Clear** to remove the marker. Finish with **Save color**. |
 | **Project settings** | Choose which stored [secrets](/secrets) and which [MCP servers](/mcp-servers#for-a-project) the project's sessions get. |
 | **Share project** | Share the project with a user or group (Enterprise). See [Sharing](/sharing). |
 | **Delete project** | Delete the project. Its sessions stay, ungrouped. If a step fails, the project shows *Being deleted*: **Finish deleting** tries again, **Keep project** stops the deletion. |

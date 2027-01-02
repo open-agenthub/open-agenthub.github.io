@@ -25,7 +25,8 @@ with redirect URL `https://hub.example.com/api/git/callback/forgejo` (replace th
 host). Set the provider ID and type to `forgejo`, display name to `Forgejo` and
 base URL to a dedicated HTTPS origin without a path. Supply the client ID, client
 secret and shared `Git:StateKey` through deployment secrets. Then each user can
-choose **Connect** in **Settings → Git accounts**. A connected account takes precedence
+choose **Connect** in **Settings → Git accounts**. Review the access notice and choose
+**Connect** to continue in the same tab, or **Cancel** to stay here. A connected account takes precedence
 over a manual token on the same host.
 
 Packaged sessions sign in to `gt` automatically. Run `gt api user` to check the account.

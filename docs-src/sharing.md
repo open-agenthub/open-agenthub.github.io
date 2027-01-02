@@ -39,6 +39,12 @@ A Viewer's session view is marked **Read-only**, and a Viewer's connection sends
 agent, not even terminal resizes. Only the uploader or the owner can cancel an unfinished
 upload.
 
+From 1.51, Viewers also see **Waiting for the owner to approve a tool** in a running
+session, including through a read-only link. The session list says **Waiting for owner
+approval**. Only the owner sees the approval card and can respond. The notice adds no
+command or arguments. If the agent disconnects while asking, the notice can stay until
+the request expires. The notice is unavailable for routines and for older requests without a launch ID.
+
 ::: warning
 Anyone who can type into a session can read whatever it holds, including the files in
 `~/.secrets` and its secret environment variables. Give Collaborator only to people you would
@@ -239,8 +245,8 @@ In Enterprise, if the owner shares a session directly with you as a **Collaborat
 receive its questions, decision requests, results and failures in your own private chat: in
 Telegram and, **from version 1.50**, in Slack and Signal. You get them in every chat you use. Each message names
 the owner. This also applies to existing direct shares, but nothing from before the update is sent.
-Viewers, share links and access inherited from a parent session, group or project
-do not qualify.
+Viewers and share links do not qualify. If you have access through a group, a project or a parent session, you
+can [switch messages on yourself](#messages-groups-projects) **from version 1.51**.
 
 ### What you need
 
@@ -263,6 +269,28 @@ Messages are on by default for each direct share. To stop them for one session, 
 messages** under **Inbox → Shared with you**. In Telegram and Slack you can also tap **Turn off messages**.
 In Signal, quote a message of the session with `!off`. This counts for all your chats together. Use the
 switch under **Shared with you** to turn them back on. It changes only your own notifications.
+
+### Access through a group, a project or a parent session {#messages-groups-projects}
+
+**From version 1.51.** As a Collaborator you can also get messages for sessions that were not shared with you
+directly. They are off until you switch them on under **Inbox → Shared with you**. Only you can do this, and the
+owner does not see it.
+
+- **One session:** switch on **Send me messages**. You get its questions, decision requests, results and failures.
+- **A whole project:** switch on **Questions and failures from all sessions in** the project. You get questions,
+  decision requests and failures, but no results. Sessions added to the project later are included.
+
+When a project is switched on, each of its sessions has a choice of its own: **Questions and failures**,
+**Everything** or **Nothing**. A session that the owner shared with you directly keeps its own switch.
+
+Sessions that the agent starts from a shared session are not included. Switch them on one by one.
+
+**Turn off messages** in the chat counts for that one session. You switch off the project under **Shared with you**.
+
+When your access ends, AgentHub forgets that you switched messages on. If you get access again later, switch them on again.
+
+Telegram and Slack accept only about one message a second in a chat. If many sessions write at the same time, messages
+about shared sessions can arrive a few minutes late. Messages of your own sessions come first.
 
 ### Answer a question
 
